@@ -14,7 +14,7 @@ page: reference
 
 > **ExtrusionOptions** = `object`
 
-GeoloniaMapOptions.extrusion の詳細な指定。
+[GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions) の `extrusion` の詳細な指定。
 
 ## Properties
 

@@ -14,7 +14,7 @@ page: reference
 
 > **RasterTilesOptions** = `object`
 
-GeoloniaMapOptions.rasterTiles の指定。
+[GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions) の `rasterTiles` の指定。
 
 ## Example
 
@@ -33,7 +33,9 @@ GeoloniaMapOptions.rasterTiles の指定。
 
 > `optional` **attribution?**: `string`
 
-地図の出典表示に加える出典。HTML として表示するので、URL のパラメータなど信頼できない入力を渡さない。
+地図の出典表示に加える出典。HTML で書けるが、表示の前にサニタイズする。
+リンク（`<a>`）や書式のタグなど、許可したタグと属性だけが残り、スクリプトやイベントハンドラーは取り除かれる。
+`href` に使えるのは `http:`、`https:`、`mailto:` だけ。
 
 ***
 

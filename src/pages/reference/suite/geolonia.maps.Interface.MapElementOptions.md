@@ -26,7 +26,7 @@ Geolonia の API キーです。
 
 ### center?
 
-> `optional` **center?**: [`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral)
+> `optional` **center?**: [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)
 
 地図の初期中心です。
 

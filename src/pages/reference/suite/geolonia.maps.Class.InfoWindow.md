@@ -220,27 +220,47 @@ marker.addListener("click", () => {
 
 ### open()
 
+#### Call Signature
+
 > **open**(`map`, `anchor?`): `void`
 
 地図上でウィンドウを開きます。マーカーに紐付けて開いた場合は、そのマーカーの
 すぐ上に配置されます。それ以外の場合は地図の中心に開きます。このウィンドウが
 すでに開かれている場合は、先に閉じられます。
 
-#### Parameters
+`open(map, anchor)` と `open({ map, anchor })` のどちらの形式でも呼び出せます。
 
-##### map
+##### Parameters
+
+###### map
 
 [`Map`](/reference/suite/geolonia.maps.Class.Map)
 
 ウィンドウを開く対象の地図です。
 
-##### anchor?
+###### anchor?
 
 [`Marker`](/reference/suite/geolonia.maps.Class.Marker)
 
 ウィンドウを紐付ける [Marker](/reference/suite/geolonia.maps.Class.Marker)（省略可能）です。
 
-#### Returns
+##### Returns
+
+`void`
+
+#### Call Signature
+
+> **open**(`options`): `void`
+
+##### Parameters
+
+###### options
+
+[`InfoWindowOpenOptions`](/reference/suite/geolonia.maps.Interface.InfoWindowOpenOptions)
+
+開く対象の地図と、紐付ける [Marker](/reference/suite/geolonia.maps.Class.Marker)（省略可能）を持つオブジェクトです。
+
+##### Returns
 
 `void`
 

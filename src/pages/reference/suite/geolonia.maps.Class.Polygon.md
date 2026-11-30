@@ -243,6 +243,18 @@ const donut = new geolonia.maps.Polygon({
 
 ***
 
+### getZIndex()
+
+> **getZIndex**(): `number`
+
+ポリゴンの重なり順を返します。
+
+#### Returns
+
+`number`
+
+***
+
 ### notify()
 
 > **notify**(`key`): `void`
@@ -419,6 +431,26 @@ const donut = new geolonia.maps.Polygon({
 `boolean`
 
 `true` で表示、`false` で非表示になります。
+
+#### Returns
+
+`void`
+
+***
+
+### setZIndex()
+
+> **setZIndex**(`zIndex`): `void`
+
+ポリゴンの重なり順を設定します。値が大きいほど手前に描画されます。
+
+#### Parameters
+
+##### zIndex
+
+`number`
+
+重なり順です。
 
 #### Returns
 

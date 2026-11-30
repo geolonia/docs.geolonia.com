@@ -14,7 +14,7 @@ page: reference
 
 > **ChoroplethOptions** = `object`
 
-GeoloniaMapOptions.choropleth の詳細な指定。
+[GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions) の `choropleth` の詳細な指定。
 
 ## Properties
 

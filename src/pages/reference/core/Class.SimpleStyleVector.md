@@ -12,22 +12,6 @@ page: reference
 
 # Class: SimpleStyleVector
 
-ベクトルタイル（tiles.json / TileJSON）を simplestyle の規約に沿って地図に表示するヘルパーです。
-
-GeoJSON を対象とする SimpleStyle のベクトルタイル版に相当します。TileJSON の URL を渡すと、
-`g-simplestyle-v1` という source-layer に含まれるポリゴン、ライン、ポイントの各ジオメトリを、
-フィーチャーが持つ simplestyle プロパティ（`fill`、`stroke`、`marker-color`、`marker-size`、`title` など）
-に従って描画します。フィーチャーが該当プロパティを持たない場合は、既定の色やサイズが適用されます。
-ポリゴン、ライン、ポイントの各ジオメトリレイヤー上でクリックすると、`description` プロパティを持つ
-フィーチャーについて、その内容を HTML としてポップアップ表示します（ポリゴンやラインのラベル用
-シンボルレイヤーにはポップアップを登録しません）。
-
-## Example
-
-```typescript
-new SimpleStyleVector(url).addTo(map);
-```
-
 ## Constructors
 
 ### Constructor
@@ -80,6 +64,22 @@ new SimpleStyleVector(url).addTo(map);
 ```typescript
 new SimpleStyleVector(url).addTo(map);
 ```
+
+***
+
+### remove()
+
+> **remove**(): `this`
+
+[addTo](#addto) で地図に登録したリスナー（ポップアップ、カーソル、表示範囲を合わせる処理）を外し、
+追加したレイヤーとソースのうち地図のスタイルにあるものを取り除きます。カーソルのスタイルも元に戻します。
+まだ地図に追加していないときと、取り除いた後に呼んだときは何もしません。
+
+#### Returns
+
+`this`
+
+メソッドチェーンのための `this` を返します。
 
 ***
 

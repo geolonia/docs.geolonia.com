@@ -18,12 +18,14 @@ page: reference
 - [Circle](/reference/suite/geolonia.maps.Class.Circle)
 - [Data](/reference/suite/geolonia.maps.Class.Data)
 - [DataFeature](/reference/suite/geolonia.maps.Class.DataFeature)
+- [Geocoder](/reference/suite/geolonia.maps.Class.Geocoder)
 - [InfoWindow](/reference/suite/geolonia.maps.Class.InfoWindow)
 - [LatLng](/reference/suite/geolonia.maps.Class.LatLng)
 - [LatLngBounds](/reference/suite/geolonia.maps.Class.LatLngBounds)
 - [Map](/reference/suite/geolonia.maps.Class.Map)
 - [MapCanvasProjection](/reference/suite/geolonia.maps.Class.MapCanvasProjection)
 - [MapElement](/reference/suite/geolonia.maps.Class.MapElement)
+- [MapsRequestError](/reference/suite/geolonia.maps.Class.MapsRequestError)
 - [Marker](/reference/suite/geolonia.maps.Class.Marker)
 - [MarkerClusterer](/reference/suite/geolonia.maps.Class.MarkerClusterer)
 - [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray)
@@ -43,6 +45,12 @@ page: reference
 - [DataFeatureOptions](/reference/suite/geolonia.maps.Interface.DataFeatureOptions)
 - [DataOptions](/reference/suite/geolonia.maps.Interface.DataOptions)
 - [DataStyleOptions](/reference/suite/geolonia.maps.Interface.DataStyleOptions)
+- [GeocoderAddressComponent](/reference/suite/geolonia.maps.Interface.GeocoderAddressComponent)
+- [GeocoderGeometry](/reference/suite/geolonia.maps.Interface.GeocoderGeometry)
+- [GeocoderRequest](/reference/suite/geolonia.maps.Interface.GeocoderRequest)
+- [GeocoderResponse](/reference/suite/geolonia.maps.Interface.GeocoderResponse)
+- [GeocoderResult](/reference/suite/geolonia.maps.Interface.GeocoderResult)
+- [InfoWindowOpenOptions](/reference/suite/geolonia.maps.Interface.InfoWindowOpenOptions)
 - [InfoWindowOptions](/reference/suite/geolonia.maps.Interface.InfoWindowOptions)
 - [LatLngBoundsLiteral](/reference/suite/geolonia.maps.Interface.LatLngBoundsLiteral)
 - [LatLngLiteral](/reference/suite/geolonia.maps.Interface.LatLngLiteral)
@@ -50,6 +58,7 @@ page: reference
 - [MapOptions](/reference/suite/geolonia.maps.Interface.MapOptions)
 - [MapPanes](/reference/suite/geolonia.maps.Interface.MapPanes)
 - [MarkerClustererOptions](/reference/suite/geolonia.maps.Interface.MarkerClustererOptions)
+- [MarkerLabel](/reference/suite/geolonia.maps.Interface.MarkerLabel)
 - [MarkerOptions](/reference/suite/geolonia.maps.Interface.MarkerOptions)
 - [Padding](/reference/suite/geolonia.maps.Interface.Padding)
 - [PolygonOptions](/reference/suite/geolonia.maps.Interface.PolygonOptions)
@@ -61,6 +70,8 @@ page: reference
 
 - [DataStyleFunction](/reference/suite/geolonia.maps.TypeAlias.DataStyleFunction)
 - [EventHandler](/reference/suite/geolonia.maps.TypeAlias.EventHandler)
+- [GeocoderLocationType](/reference/suite/geolonia.maps.TypeAlias.GeocoderLocationType)
+- [GeocoderStatus](/reference/suite/geolonia.maps.TypeAlias.GeocoderStatus)
 - [LatLngBoundsLiteralOrLatLngBounds](/reference/suite/geolonia.maps.TypeAlias.LatLngBoundsLiteralOrLatLngBounds)
 - [LatLngLiteralOrLatLng](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)
 - [MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
@@ -70,6 +81,8 @@ page: reference
 ## Variables
 
 - [event](/reference/suite/geolonia.maps.Variable.event)
+- [GeocoderLocationType](/reference/suite/geolonia.maps.Variable.GeocoderLocationType)
+- [GeocoderStatus](/reference/suite/geolonia.maps.Variable.GeocoderStatus)
 - [SymbolPath](/reference/suite/geolonia.maps.Variable.SymbolPath)
 
 ## Functions

@@ -35,7 +35,7 @@ page: reference
 
 ### position?
 
-> `optional` **position?**: [`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral)
+> `optional` **position?**: [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)
 
 マーカーを配置する位置です。
 

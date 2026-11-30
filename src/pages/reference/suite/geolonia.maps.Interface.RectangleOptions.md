@@ -80,3 +80,12 @@ page: reference
 > `optional` **visible?**: `boolean`
 
 矩形の可視性です。`false` の場合は非表示になります。デフォルトは `true` です。
+
+***
+
+### zIndex?
+
+> `optional` **zIndex?**: `number`
+
+重なり順です。値が大きい図形ほど手前に描画されます。同じ値の図形は、
+地図に追加された順に重なります。デフォルトは `0` です。

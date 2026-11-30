@@ -23,7 +23,8 @@ page: reference
 | ---------- | -------------------------------------------------------------------------------------- |
 | `"maps"`   | `Map`, `MapElement`, `OverlayView`, `Polyline`, `Polygon`, `Rectangle`, `Circle`, `InfoWindow`, `Data` |
 | `"marker"` | `Marker`, `AdvancedMarkerElement`, `MarkerClusterer`                                   |
-| `"core"`   | `LatLng`, `LatLngBounds`, `Point`, `Size`, `MVCObject`, `event`                        |
+| `"core"`   | `LatLng`, `LatLngBounds`, `Point`, `Size`, `MVCObject`, `event`, `MapsRequestError`    |
+| `"geocoding"` | `Geocoder`, `GeocoderStatus`, `GeocoderLocationType`                                |
 
 `"places"`、`"geometry"`、`"drawing"`、`"visualization"` という名前は
 認識されますが、まだ実装されていません。これらは空のオブジェクトを返し、

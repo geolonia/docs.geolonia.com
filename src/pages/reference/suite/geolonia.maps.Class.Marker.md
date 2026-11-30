@@ -181,6 +181,18 @@ marker.addListener("click", () => console.log("clicked!"));
 
 ***
 
+### getLabel()
+
+> **getLabel**(): `string` \| [`MarkerLabel`](/reference/suite/geolonia.maps.Interface.MarkerLabel) \| `null`
+
+マーカーのラベルを返します。設定されていない場合は `null` を返します。
+
+#### Returns
+
+`string` \| [`MarkerLabel`](/reference/suite/geolonia.maps.Interface.MarkerLabel) \| `null`
+
+***
+
 ### getMap()
 
 > **getMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
@@ -229,6 +241,18 @@ SDK がカバーしていないマーカーの機能に直接アクセスする�
 #### Returns
 
 `string`
+
+***
+
+### getZIndex()
+
+> **getZIndex**(): `number` \| `null`
+
+マーカーの重なり順を返します。設定されていない場合は `null` を返します。
+
+#### Returns
+
+`number` \| `null`
 
 ***
 
@@ -304,6 +328,27 @@ SDK がカバーしていないマーカーの機能に直接アクセスする�
 [`MarkerIcon`](/reference/suite/geolonia.maps.TypeAlias.MarkerIcon) \| `null`
 
 アイコン定義、または `null` です。
+
+#### Returns
+
+`void`
+
+***
+
+### setLabel()
+
+> **setLabel**(`label`): `void`
+
+マーカー上に表示するラベルを設定します。文字列、[MarkerLabel](/reference/suite/geolonia.maps.Interface.MarkerLabel)、
+または `null`（ラベルを消す）を渡します。
+
+#### Parameters
+
+##### label
+
+`string` \| [`MarkerLabel`](/reference/suite/geolonia.maps.Interface.MarkerLabel) \| `null`
+
+ラベル、または `null` です。
 
 #### Returns
 
@@ -393,6 +438,27 @@ SDK がカバーしていないマーカーの機能に直接アクセスする�
 #### Inherited from
 
 [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject#setvalues)
+
+***
+
+### setZIndex()
+
+> **setZIndex**(`zIndex`): `void`
+
+マーカーの重なり順を設定します。値が大きいほど手前に表示されます。
+`null` を渡すと既定の重なり順に戻ります。
+
+#### Parameters
+
+##### zIndex
+
+`number` \| `null`
+
+重なり順、または `null` です。
+
+#### Returns
+
+`void`
 
 ***
 

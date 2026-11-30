@@ -14,7 +14,7 @@ page: reference
 
 > **HeatmapOptions** = `object`
 
-GeoloniaMapOptions.heatmap の詳細な指定。
+[GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions) の `heatmap` の詳細な指定。
 
 ## Properties
 

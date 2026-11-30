@@ -218,6 +218,18 @@ rectangle.setBounds({
 
 ***
 
+### getZIndex()
+
+> **getZIndex**(): `number`
+
+長方形の重なり順を返します。
+
+#### Returns
+
+`number`
+
+***
+
 ### notify()
 
 > **notify**(`key`): `void`
@@ -374,6 +386,26 @@ rectangle.setBounds({
 `boolean`
 
 `true` で表示、`false` で非表示になります。
+
+#### Returns
+
+`void`
+
+***
+
+### setZIndex()
+
+> **setZIndex**(`zIndex`): `void`
+
+長方形の重なり順を設定します。値が大きいほど手前に描画されます。
+
+#### Parameters
+
+##### zIndex
+
+`number`
+
+重なり順です。
 
 #### Returns
 
