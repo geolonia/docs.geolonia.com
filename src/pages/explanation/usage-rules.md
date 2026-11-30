@@ -28,7 +28,7 @@ Geolonia のスタイルを使う地図には、右下に「© Geolonia」「© 
 
 条件は、出典を示すことです。地図の右下の出典が写っていれば、それが出典の表示になります。写っていない場合は、画像の近く（キャプションなど）に、撮ったときに地図の右下に出ていた出典をすべて書いてください。たとえば「© Geolonia © OpenStreetMap」のように書きます。自分で重ねたデータの出典も、右下に出ていればそのまま含まれます。
 
-そのうえで、載せる媒体に応じて次のようにしてください。OpenStreetMap の[帰属表示のガイドライン](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines)による決まりです。
+そのうえで、OpenStreetMap のライセンスの情報にたどり着ける手段も用意してください。写真の中の出典はクリックできないので、媒体に応じて次のようにします。OpenStreetMap の[帰属表示のガイドライン](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines)による決まりです。
 
-- **Web の記事**：画像の近くに書く出典の「© OpenStreetMap」を、`https://www.openstreetmap.org/copyright` へのリンクにすることをおすすめします。
+- **Web の記事**：写真に出典が写っていても、画像の近くに「© OpenStreetMap」と書き、`https://www.openstreetmap.org/copyright` へのリンクにしてください。
 - **印刷物、PDF、電子書籍**：写真の中に出典が写っていても、`openstreetmap.org/copyright` の URL を印字してください。書く場所は、画像の近く、または脚注や謝辞など、ほかの出典を書いている場所です。
