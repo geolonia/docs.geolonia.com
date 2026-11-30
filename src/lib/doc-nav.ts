@@ -140,6 +140,8 @@ const EXPLANATION_PAGES: [string, string][] = [
   ['free-referers', 'デモキーで無料で試せる環境'],
   ['cli', 'Geolonia CLI とは'],
   ['agent-skills', 'Geolonia Agent Skills とは'],
+  ['usage-rules', '利用のルール'],
+  ['faq', 'よくある質問'],
 ];
 
 /** 料金。ページ数が少ないのでフラットに並べる。先頭は料金表（/pricing/）。 */

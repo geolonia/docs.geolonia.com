@@ -3544,6 +3544,14 @@ The names writable in the GeoJSON `marker-symbol` are decided by the icons conta
 
 A Claude Code plugin for having an AI coding agent help with development that uses Geolonia Maps.
 
+### Usage rules
+
+What support covers, which attribution to show, and when screenshots of the map may be published.
+
+### FAQ
+
+Short answers to frequently asked questions.
+
 ---
 
 ## What a Map Style Is
@@ -3908,6 +3916,57 @@ Restarting Claude Code applies edits to the skill files. The structure can be va
 ```bash
 claude plugin validate /path/to/geolonia-agent-skills
 ```
+
+---
+
+## Usage Rules
+
+URL: https://docs.geolonia.com/explanation/usage-rules/
+
+### Support scope
+
+Support covers using Geolonia Maps through the official libraries (embed, maps-suite and maps-react). Loading Geolonia styles or tiles directly from other libraries or tools, such as MapLibre GL JS, is outside support: it is not guaranteed to work and questions about it are not answered. To use the underlying library's features directly, take the map instance out of an official library (https://docs.geolonia.com/howto/maps-core-access/).
+
+### Attribution
+
+Maps that use a Geolonia style show attribution at the bottom right. Which entries appear depends on the style and on the data visible on the map; the standard style, for example, shows "© Geolonia" and "© OpenStreetMap", and the attribution of the Geospatial Information Authority of Japan elevation data (© GSI Japan) is added at some zoom levels. The official libraries add this automatically when they create the map, so you do not need to write it yourself.
+
+- Do not remove or hide it. The terms of the map data providers require it.
+- Each entry links to the provider's copyright page. The full list of data used in the map is on the credit page (https://geolonia.com/credit/).
+- When you overlay your own data or tiles from another provider, put that data's attribution in the source's `attribution`. It is shown in the same place at the bottom right.
+
+### Publishing screenshots of the map
+
+Screenshots of the map may be published in articles, documents and print, including for commercial purposes, without asking for permission. The condition is that the attribution is shown. If the attribution at the bottom right of the map is in the image, that is enough. If it is not, write near the image, for example in a caption, every entry that was shown at the bottom right of the map when you took it, such as "© Geolonia © OpenStreetMap". The attribution of data you overlaid is included if it was shown there.
+
+When the map is 640px wide or narrower, the attribution may be collapsed into an "i" button at the bottom right so that its text is not visible. Press the button to open it before taking the screenshot, or open it and check every entry before writing the caption.
+
+When the map uses OpenStreetMap data (when OpenStreetMap appears in the attribution at the bottom right, or when data you overlaid was taken from OpenStreetMap), it is also a condition to provide a way to reach the OpenStreetMap licence information. Attribution inside a screenshot cannot be clicked, so it is not enough on its own. Example methods per medium (these rules come from the OpenStreetMap Attribution Guidelines, https://osmfoundation.org/wiki/Licence/Attribution_Guidelines):
+
+- Web articles: write "© OpenStreetMap" near the image as a link to `https://www.openstreetmap.org/copyright`.
+- Print, PDF and e-books: print the URL `openstreetmap.org/copyright`, which the guidelines require for these media, either near the image or where other credits appear, such as a footnote or acknowledgements.
+
+---
+
+## FAQ
+
+URL: https://docs.geolonia.com/explanation/faq/
+
+### Is using Geolonia Maps from something other than the official libraries supported?
+
+No. Support covers the official libraries (embed, maps-suite and maps-react). Loading Geolonia styles or tiles directly from other libraries or tools, such as MapLibre GL JS, is outside support.
+
+### What attribution should be shown?
+
+On maps that use a Geolonia style, attribution appears automatically at the bottom right (with the standard style, "© Geolonia", "© OpenStreetMap" and so on). Keep it as it is; you do not need to add it yourself. When you overlay your own data, put its attribution in the source's `attribution`.
+
+### May screenshots of the map be published in articles?
+
+Yes, including for commercial purposes and without asking for permission, as long as the attribution is shown. If the attribution at the bottom right is in the image, that serves as the attribution; otherwise write every entry that was shown at the bottom right near the image, for example in a caption. If the attribution is collapsed into an "i" button, open it to check. When the map uses OpenStreetMap data (when OpenStreetMap appears in the attribution at the bottom right, or when data you overlaid was taken from OpenStreetMap), a way to reach the OpenStreetMap licence information is also needed: in web articles, for example, make the "© OpenStreetMap" near the image a link to `https://www.openstreetmap.org/copyright`; in print, PDF and e-books, print the URL `openstreetmap.org/copyright`.
+
+### Is a map that shows only an external map billed?
+
+No. A map display is counted when the map loads Geolonia tiles. A map drawn with an external style only, without loading Geolonia tiles, is not counted. An external style that loads Geolonia tiles inside it is counted.
 
 ---
 

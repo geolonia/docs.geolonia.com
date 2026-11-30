@@ -70,6 +70,8 @@ For full documentation content, see: https://docs.geolonia.com/llms-full.txt
 - [Environments Where the Demo Key Works](https://docs.geolonia.com/explanation/free-referers/): Which hosts render maps without issuing a key
 - [What the Geolonia CLI Is](https://docs.geolonia.com/explanation/cli/): Installing, logging in, the full command list and where credentials live
 - [What Geolonia Agent Skills Is](https://docs.geolonia.com/explanation/agent-skills/): The Claude Code plugin that teaches coding agents how to write Geolonia Maps code
+- [Usage Rules](https://docs.geolonia.com/explanation/usage-rules/): What support covers, which attribution to show, and when screenshots of the map may be published
+- [FAQ](https://docs.geolonia.com/explanation/faq/): Short answers on support scope, attribution, screenshots, and maps that are not counted for billing
 
 ## API Reference
 
