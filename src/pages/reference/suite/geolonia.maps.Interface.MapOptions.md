@@ -26,7 +26,7 @@ page: reference
 
 ### center?
 
-> `optional` **center?**: [`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral)
+> `optional` **center?**: [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)
 
 地図の初期中心です。デフォルトは `{ lat: 0, lng: 0 }` (経度 0 / 緯度 0)
 です。
@@ -45,12 +45,47 @@ page: reference
 
 ***
 
+### gestureHandling?
+
+> `optional` **gestureHandling?**: `"auto"` \| `"none"` \| `"cooperative"` \| `"greedy"`
+
+地図の操作に対するジェスチャーの扱いです。互換対象の地図 SDK の
+`gestureHandling` に相当します。
+
+- `"cooperative"` / `"auto"`: ページがスクロール可能な場合、スクロールや
+  1 本指のドラッグでは地図が反応せず、Ctrl キー（macOS では ⌘）を押しながらの
+  スクロールや 2 本指の操作で地図を操作します。これが既定の挙動です
+- `"greedy"`: すべてのスクロールやドラッグに地図が直接反応します
+- `"none"`: 地図へのユーザー操作をすべて無効にします
+
+デフォルトは `"auto"` と同じ挙動です。
+
+***
+
 ### heading?
 
 > `optional` **heading?**: `number`
 
 初期の方位角（度単位）です。北から時計回りの角度で、`0` が北向きです。
 デフォルトは `0` です。内部的には MapLibre の bearing にマッピングされます。
+
+***
+
+### maxZoom?
+
+> `optional` **maxZoom?**: `number`
+
+ズームレベルの上限です。これより拡大できなくなります。
+省略した場合は MapLibre の既定値が使われます。
+
+***
+
+### minZoom?
+
+> `optional` **minZoom?**: `number`
+
+ズームレベルの下限です。これより縮小できなくなります。
+省略した場合は MapLibre の既定値が使われます。
 
 ***
 

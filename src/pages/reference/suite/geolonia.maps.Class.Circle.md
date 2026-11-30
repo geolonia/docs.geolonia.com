@@ -235,6 +235,18 @@ circle.setRadius(1000);
 
 ***
 
+### getZIndex()
+
+> **getZIndex**(): `number`
+
+円の重なり順を返します。
+
+#### Returns
+
+`number`
+
+***
+
 ### notify()
 
 > **notify**(`key`): `void`
@@ -411,6 +423,26 @@ circle.setRadius(1000);
 `boolean`
 
 `true` で表示、`false` で非表示になります。
+
+#### Returns
+
+`void`
+
+***
+
+### setZIndex()
+
+> **setZIndex**(`zIndex`): `void`
+
+円の重なり順を設定します。値が大きいほど手前に描画されます。
+
+#### Parameters
+
+##### zIndex
+
+`number`
+
+重なり順です。
 
 #### Returns
 

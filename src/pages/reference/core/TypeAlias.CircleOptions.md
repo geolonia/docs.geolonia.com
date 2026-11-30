@@ -14,7 +14,7 @@ page: reference
 
 > **CircleOptions** = `object`
 
-GeoloniaMapOptions.circle の指定。
+[GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions) の `circle` の指定。
 
 ## Properties
 

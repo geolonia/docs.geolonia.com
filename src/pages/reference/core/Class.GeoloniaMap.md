@@ -248,7 +248,7 @@ map.remove();
 直接渡した場合は、`projection` オプションが無ければそのまま適用します。
 
 `projection` オプションを指定した地図では、スタイルの投影をオプションの値にします（渡したオブジェクトは変えません）。
-詳しくは GeoloniaMapOptions.projection を参照してください。
+詳しくは [GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions) の `projection` を参照してください。
 
 #### Parameters
 

@@ -218,6 +218,18 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 ***
 
+### getZIndex()
+
+> **getZIndex**(): `number`
+
+折れ線の重なり順を返します。
+
+#### Returns
+
+`number`
+
+***
+
 ### notify()
 
 > **notify**(`key`): `void`
@@ -375,6 +387,26 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 `boolean`
 
 `true` で表示、`false` で非表示になります。
+
+#### Returns
+
+`void`
+
+***
+
+### setZIndex()
+
+> **setZIndex**(`zIndex`): `void`
+
+折れ線の重なり順を設定します。値が大きいほど手前に描画されます。
+
+#### Parameters
+
+##### zIndex
+
+`number`
+
+重なり順です。
 
 #### Returns
 

@@ -2916,7 +2916,7 @@ Raster tiles can be laid with `data-raster-tiles` and a template URL (embed 6.1.
 <script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
 ```
 
-`data-raster-tiles-attribution` is rendered as HTML, so put only text you wrote yourself there. Opacity is `data-raster-tiles-opacity`, and the served zoom range is `data-raster-tiles-min-zoom` / `data-raster-tiles-max-zoom`. One raster layer can be laid this way.
+`data-raster-tiles-attribution` accepts some HTML, such as links (`<a>`) and basic formatting tags; other elements are removed together with their text, and scripts and attributes such as `onclick` are removed as well, before it is shown. Opacity is `data-raster-tiles-opacity`, and the served zoom range is `data-raster-tiles-min-zoom` / `data-raster-tiles-max-zoom`. One raster layer can be laid this way.
 
 Vector tiles in SimpleStyle Vector form (a layer named `g-simplestyle-v1` whose features carry simplestyle properties such as colours) can be added by putting the absolute `https://` URL of their TileJSON (`tiles.json`) in `data-simple-vector`; a relative URL such as `/tiles.json` or a template URL such as `{z}/{x}/{y}.pbf` does not work there (a value that starts with none of `http://`, `https://` and `geolonia://` is treated as a Geolonia custom tile ID). Other vector tiles, including ones whose features sit in a layer with another name such as `roads`, cannot be added with attributes; for those, create the map with `new geolonia.Map()`, wait for `load`, and call `addSource` and `addLayer` as in the maps-suite code.
 
@@ -3165,6 +3165,7 @@ function App() {
       <div role="status">{note}</div>
       <Map apiKey="YOUR-API-KEY" center={[139.76, 35.68]} zoom={8} containerStyle={{ flex: 1 }}>
         <GeocoderControl
+          onSearch={() => setNote("検索しています…")}
           onResult={(result) => setNote(`${result.address}（位置情報レベル ${result.level}）`)}
           onError={(error) => {
             if (!MESSAGES[error.code]) console.error(error);
@@ -3179,8 +3180,10 @@ function App() {
 
 - **`<GeocoderControl>`**: handles the search box, moving the map and the marker. The map moves to the `bounds` of the result, so a municipal office shows a wide area and a house number a narrow one. One marker is moved, so markers do not accumulate. When searches overlap, only the latest one changes the map.
 - **`onResult`**: called when an address is found. `result.level` is how precise the coordinates are, the same value as NJA's `point.level`. When NJA returns no `point` but read the municipality, the municipal office is returned with `level: 2`. `result.address` is the address down to what the coordinates stand for, so a district representative point leaves out the house number. `result.partial` is `true` when the coordinates are a coarser representative point than the input, or when text that is not an address, such as a building name, was left over.
+- **`onSearch`**: called with the typed text when a search starts. The first search can take a few seconds while the address data loads, so use it to show that a search is in progress. It is called for an empty input too, which is then followed by `onError`. Available from maps-react 0.8.0.
 - **`onError`**: called when a search fails. `error.code` is `ZERO_RESULTS` when the address cannot be identified, `INVALID_REQUEST` when the input is empty, and `ERROR` when fetching the address data throws, such as on a network error, or there is no answer within 10 seconds. After a failure, the previous marker and map position stay.
 - **`placeholder`**: the faint text in the input, also used as its accessible label. The default is 「住所を入力」.
+- **`aria-busy`**: the search form has `aria-busy="true"` from submitting until the latest search ends, so `form[aria-busy="true"]` in CSS can style the searching state. The button is not disabled, so you can search again right away. Added in maps-react 0.8.0.
 
 To build your own search box, call `geocode()`. `bounds` of the result is `[[west, south], [east, north]]`, ready for `fitBounds()`, and `center` is `[longitude, latitude]`. On failure it rejects with an error carrying the same `code` as `onError`. When you call it repeatedly, results do not always come back in order; as in the maps-suite code, use only the result of the last call.
 
