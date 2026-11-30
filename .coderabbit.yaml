@@ -41,7 +41,8 @@ reviews:
         そのため、デザインシステムのトークンの色そのもの（オレンジ地と白文字の組み合わせを含む）について、コントラスト比の不足を指摘しないでください。配色を見直す場合はデザインシステム側で扱います。
         一方、デザインシステムに無い生のカラーコードを直書きしている、トークンを本来の役割と違う用途に使っている、といった点は指摘してください。
     # API リファレンスは、各パッケージのタグの TSDoc から TypeDoc で生成したもの
-    # （npm run docs:sync:*）。手で直しても次の再生成で上書きされる。
+    # （VENDOR_REF=<リリースのタグ> npm run docs:sync:*。VENDOR_REF を省くと
+    # 既定ブランチの先頭から生成してしまう）。手で直しても次の再生成で上書きされる。
     - path: "src/pages/reference/**"
       instructions: |
         このディレクトリのページは、手書きの src/pages/reference/index.md を除き、@geolonia/maps-core、@geolonia/maps-suite、@geolonia/embed の各リリースのタグの TSDoc から、TypeDoc と scripts/to-reference.mjs で生成したものです。ここを手で直しても、次の再生成で上書きされます。
