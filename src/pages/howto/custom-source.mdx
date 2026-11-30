@@ -36,7 +36,7 @@ GeoJSON では収まらない大きなデータや、他所が配信している
 </LiveCode>
 
 - **`data-raster-tiles`**：タイルのテンプレート URL。`{z}/{x}/{y}` の部分が実際のタイル座標に置き換えられます。地図のラベル（地名など）の下に重なります。
-- **`data-raster-tiles-attribution`**：データの出典表示。配信元の利用規約が求める表記を必ず入れます。HTML として表示されるので、自分で書いた文字列だけを入れてください。
+- **`data-raster-tiles-attribution`**：データの出典表示。配信元の利用規約が求める表記を必ず入れます。リンク（`<a>`）や簡単な書式のタグなど、一部の HTML を書けます。それ以外の要素とスクリプト、`onclick` などの属性は、表示する前に取り除かれます。
 - 不透明度は `data-raster-tiles-opacity`、配信されているズームの範囲は `data-raster-tiles-min-zoom` と `data-raster-tiles-max-zoom` で指定します。重ねられるのは 1 枚です。
 
 この属性は embed 6.1.0 以降で使えます。
