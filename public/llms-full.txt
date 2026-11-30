@@ -3929,7 +3929,7 @@ Support covers using Geolonia Maps through the official libraries (embed, maps-s
 
 ### Attribution
 
-Maps that use a Geolonia style show attribution such as "© Geolonia" and "© OpenStreetMap" at the bottom right. Which entries appear depends on the data visible on the map; with the standard style, for example, the attribution of the Geospatial Information Authority of Japan elevation data (© GSI Japan) is added at some zoom levels. The official libraries add this automatically when they create the map, so you do not need to write it yourself.
+Maps that use a Geolonia style show attribution at the bottom right. Which entries appear depends on the style and on the data visible on the map; the standard style, for example, shows "© Geolonia" and "© OpenStreetMap", and the attribution of the Geospatial Information Authority of Japan elevation data (© GSI Japan) is added at some zoom levels. The official libraries add this automatically when they create the map, so you do not need to write it yourself.
 
 - Do not remove or hide it. The terms of the map data providers require it.
 - Each entry links to the provider's copyright page. The full list of data used in the map is on the credit page (https://geolonia.com/credit/).
@@ -3941,7 +3941,7 @@ Screenshots of the map may be published in articles, documents and print, includ
 
 When the map is 640px wide or narrower, the attribution may be collapsed into an "i" button at the bottom right so that its text is not visible. Press the button to open it before taking the screenshot, or open it and check every entry before writing the caption.
 
-It is also a condition to provide a way to reach the OpenStreetMap licence information. Attribution inside a screenshot cannot be clicked, so it is not enough on its own. Example methods per medium (these rules come from the OpenStreetMap Attribution Guidelines, https://osmfoundation.org/wiki/Licence/Attribution_Guidelines):
+When the map uses OpenStreetMap data (when OpenStreetMap appears in the attribution at the bottom right), it is also a condition to provide a way to reach the OpenStreetMap licence information. Attribution inside a screenshot cannot be clicked, so it is not enough on its own. Example methods per medium (these rules come from the OpenStreetMap Attribution Guidelines, https://osmfoundation.org/wiki/Licence/Attribution_Guidelines):
 
 - Web articles: write "© OpenStreetMap" near the image as a link to `https://www.openstreetmap.org/copyright`.
 - Print, PDF and e-books: print the URL `openstreetmap.org/copyright`, which the guidelines require for these media, either near the image or where other credits appear, such as a footnote or acknowledgements.
@@ -3958,11 +3958,11 @@ No. Support covers the official libraries (embed, maps-suite and maps-react). Lo
 
 ### What attribution should be shown?
 
-On maps that use a Geolonia style, attribution such as "© Geolonia" and "© OpenStreetMap" appears automatically at the bottom right. Keep it as it is; you do not need to add it yourself. When you overlay your own data, put its attribution in the source's `attribution`.
+On maps that use a Geolonia style, attribution appears automatically at the bottom right (with the standard style, "© Geolonia", "© OpenStreetMap" and so on). Keep it as it is; you do not need to add it yourself. When you overlay your own data, put its attribution in the source's `attribution`.
 
 ### May screenshots of the map be published in articles?
 
-Yes, including for commercial purposes and without asking for permission, as long as the attribution is shown. If the attribution at the bottom right is in the image, that is enough; otherwise write every entry that was shown at the bottom right near the image, for example in a caption. If the attribution is collapsed into an "i" button, open it to check. A way to reach the OpenStreetMap licence information is also needed: in web articles, for example, make the "© OpenStreetMap" near the image a link to `https://www.openstreetmap.org/copyright`; in print, PDF and e-books, print the URL `openstreetmap.org/copyright`.
+Yes, including for commercial purposes and without asking for permission, as long as the attribution is shown. If the attribution at the bottom right is in the image, that serves as the attribution; otherwise write every entry that was shown at the bottom right near the image, for example in a caption. If the attribution is collapsed into an "i" button, open it to check. When the map uses OpenStreetMap data (when OpenStreetMap appears in the attribution at the bottom right), a way to reach the OpenStreetMap licence information is also needed: in web articles, for example, make the "© OpenStreetMap" near the image a link to `https://www.openstreetmap.org/copyright`; in print, PDF and e-books, print the URL `openstreetmap.org/copyright`.
 
 ### Is a map that shows only an external map billed?
 

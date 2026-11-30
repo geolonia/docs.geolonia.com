@@ -14,11 +14,11 @@ badge: explanation
 
 ## 出典として何を表示すればよいですか
 
-Geolonia のスタイルを使う地図では、右下に「© Geolonia」「© OpenStreetMap」などの出典が自動で表示されます。消さずにそのまま表示してください。自分で書き足す必要はありません。自分のデータを重ねたときは、そのデータの出典をソースの `attribution` に書きます（[利用のルール](/explanation/usage-rules/#出典の表示)）。
+Geolonia のスタイルを使う地図では、右下に出典が自動で表示されます（標準のスタイルなら「© Geolonia」「© OpenStreetMap」など）。消さずにそのまま表示してください。自分で書き足す必要はありません。自分のデータを重ねたときは、そのデータの出典をソースの `attribution` に書きます（[利用のルール](/explanation/usage-rules/#出典の表示)）。
 
 ## 地図の画面写真を記事に載せてもよいですか
 
-載せてかまいません。商用の目的でも申請は要りません。出典を示すことが条件で、地図の右下の出典が写っていれば足ります。写っていない場合は、キャプションなど画像の近くに、右下に出ていた出典をすべて書いてください。出典が「i」のボタンに折りたたまれているときは、開いて確かめます。あわせて、OpenStreetMap のライセンスの情報にたどり着ける手段も必要です。たとえば Web の記事では、画像の近くの「© OpenStreetMap」を `https://www.openstreetmap.org/copyright` へのリンクにします。印刷物、PDF、電子書籍では `openstreetmap.org/copyright` の URL を印字してください（[利用のルール](/explanation/usage-rules/#地図の画面写真を載せる)）。
+載せてかまいません。商用の目的でも申請は要りません。出典を示すことが条件で、地図の右下の出典が写っていれば、それが出典の表示になります。写っていない場合は、キャプションなど画像の近くに、右下に出ていた出典をすべて書いてください。出典が「i」のボタンに折りたたまれているときは、開いて確かめます。地図に OpenStreetMap のデータが使われているとき（右下の出典に OpenStreetMap があるとき）は、あわせて、OpenStreetMap のライセンスの情報にたどり着ける手段も必要です。たとえば Web の記事では、画像の近くの「© OpenStreetMap」を `https://www.openstreetmap.org/copyright` へのリンクにします。印刷物、PDF、電子書籍では `openstreetmap.org/copyright` の URL を印字してください（[利用のルール](/explanation/usage-rules/#地図の画面写真を載せる)）。
 
 ## 外部の地図だけを表示するときも課金されますか
 
