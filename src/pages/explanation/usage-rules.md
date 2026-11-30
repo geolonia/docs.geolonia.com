@@ -30,7 +30,7 @@ Geolonia のスタイルを使う地図には、右下に出典が表示され�
 
 地図を幅 640px 以下で表示すると、出典は右下の「i」のボタンに折りたたまれ、文字は見えなくなることもあります。ボタンを押して出典を開いてから撮るか、開いてすべての項目を確かめてから書いてください。
 
-地図に OpenStreetMap のデータが使われているとき（右下の出典に OpenStreetMap があるとき）は、そのうえで、OpenStreetMap のライセンスの情報にたどり着ける手段を用意することも条件です。写真の中の出典はクリックできないので、それだけでは足りません。媒体ごとの方法の例は次のとおりです。OpenStreetMap の[帰属表示のガイドライン](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines)による決まりです。
+地図に OpenStreetMap のデータが使われているとき（右下の出典に OpenStreetMap があるときや、自分で重ねたデータが OpenStreetMap から取ったものであるとき）は、そのうえで、OpenStreetMap のライセンスの情報にたどり着ける手段を用意することも条件です。写真の中の出典はクリックできないので、それだけでは足りません。媒体ごとの方法の例は次のとおりです。OpenStreetMap の[帰属表示のガイドライン](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines)による決まりです。
 
 - **Web の記事**：画像の近くに「© OpenStreetMap」と書き、`https://www.openstreetmap.org/copyright` へのリンクにします。
 - **印刷物、PDF、電子書籍**：`openstreetmap.org/copyright` の URL を印字します。ガイドラインはこの媒体では URL の印字を求めています。書く場所は、画像の近く、または脚注や謝辞など、ほかの出典を書いている場所です。
