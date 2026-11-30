@@ -3939,6 +3939,11 @@ Maps that use a Geolonia style show attribution such as "© Geolonia" and "© Op
 
 Screenshots of the map may be published in articles, documents and print, including for commercial purposes, without asking for permission. The condition is that the attribution is shown. If the attribution at the bottom right of the map is in the image, that is enough. If it is not, write near the image, for example in a caption, every entry that was shown at the bottom right of the map when you took it, such as "© Geolonia © OpenStreetMap". The attribution of data you overlaid is included if it was shown there.
 
+In addition, depending on the medium (these rules come from the OpenStreetMap Attribution Guidelines, https://osmfoundation.org/wiki/Licence/Attribution_Guidelines):
+
+- Web articles: making the "© OpenStreetMap" in the attribution near the image a link to `https://www.openstreetmap.org/copyright` is recommended.
+- Print, PDF and e-books: print the URL `openstreetmap.org/copyright` even if the attribution is in the screenshot, either near the image or where other credits appear, such as a footnote or acknowledgements.
+
 ---
 
 ## FAQ
@@ -3955,7 +3960,7 @@ On maps that use a Geolonia style, attribution such as "© Geolonia" and "© Ope
 
 ### May screenshots of the map be published in articles?
 
-Yes, including for commercial purposes and without asking for permission, as long as the attribution is shown. If the attribution at the bottom right is in the image, that is enough; otherwise write every entry that was shown at the bottom right near the image, for example in a caption.
+Yes, including for commercial purposes and without asking for permission, as long as the attribution is shown. If the attribution at the bottom right is in the image, that is enough; otherwise write every entry that was shown at the bottom right near the image, for example in a caption. In print, PDF and e-books, also print the URL `openstreetmap.org/copyright`. In web articles, making the attribution a link to that URL is recommended.
 
 ### Is a map that shows only an external map billed?
 
