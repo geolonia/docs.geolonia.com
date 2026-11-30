@@ -3966,7 +3966,7 @@ Yes, including for commercial purposes and without asking for permission, as lon
 
 ### Is a map that shows only an external map billed?
 
-No. A map that uses no Geolonia style, tiles or sprite (icon images) and is drawn with an external style only is not counted as a map display. An external style that loads Geolonia tiles inside it is counted.
+No. A map display is counted when the map loads Geolonia tiles. A map drawn with an external style only, without loading Geolonia tiles, is not counted. An external style that loads Geolonia tiles inside it is counted.
 
 ---
 
