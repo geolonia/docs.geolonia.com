@@ -1876,7 +1876,7 @@ impl.addControl(new maplibregl.ScaleControl(), "bottom-left");
 ```
 
 - **`addControl(control, position)`**: omitting the second argument attaches at `top-right`.
-- **`gestureHandling`**: how the map responds to gestures. When omitted, and with `"cooperative"` or `"auto"`, scrolling and one-finger dragging do not move the map while the page can scroll; the map needs `Ctrl` (`⌘` on macOS) with the scroll wheel, or two fingers. `"greedy"` makes the map react to every scroll and drag (like embed's `data-gesture-handling="off"`). `"none"` disables all user interaction with the map.
+- **`gestureHandling`**: how the map responds to gestures. When omitted, and with `"cooperative"` or `"auto"`, scrolling and one-finger dragging do not move the map; the map needs `Ctrl` (`⌘` on macOS) with the scroll wheel, or two fingers. This applies only if the page can scroll when the map finishes loading; if the page grows taller later, the map does not switch to this behaviour. `"greedy"` makes the map react to every scroll and drag (like embed's `data-gesture-handling="off"`). `"none"` ignores gestures on the map itself, such as dragging and scrolling. The default zoom buttons remain and still zoom the map, so to fix the map completely also set `disableDefaultUI: true` to remove the default controls.
 - **`minZoom` / `maxZoom`**: the zoom range. In this example the map cannot be zoomed out below level 8 or zoomed in beyond level 16.
 - `NavigationControl` is present by default, so it is not added here; adding it would show two sets of buttons. To move it, remove all default controls with `disableDefaultUI: true` as above, then add the ones you need where you want them with `addControl`.
 
