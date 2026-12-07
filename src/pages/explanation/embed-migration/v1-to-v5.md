@@ -28,7 +28,7 @@ Embed API を読み込んでいる `<script>` タグの URL を置き換えま�
 
 URL の形が v1 と違います。`https://cdn.geolonia.com/v5/embed` ではないので注意してください。
 
-API キーの部分が `YOUR-API-KEY` のままなら、[Geolonia のダッシュボード](https://app.geolonia.com/)で API キーを発行し、地図を表示するサイトの URL を登録してから置き換えてください。`YOUR-API-KEY` はキーを発行せずに地図を試すためのデモキーで、地図が表示されるのは [デモキーで無料で試せる環境](/explanation/free-referers/)に限られます。それ以外のサイトでは、`YOUR-API-KEY` のままだと地図が表示されません。キーの発行から置き換えまでの手順は、[embed の Step 5: API キーの設定と本番公開](/tutorials/embed/publish/)にあります。
+API キーの部分が `YOUR-API-KEY` のままなら、[Geolonia のダッシュボード](https://app.geolonia.com/)で API キーを発行し、地図を表示するサイトの URL を登録してから置き換えてください。`YOUR-API-KEY` は、キーを発行せずに地図を試すためのデモキーです。地図が表示されるのは [デモキーで無料で試せる環境](/explanation/free-referers/)に限られます。それ以外のサイトでは、`YOUR-API-KEY` のままだと地図が表示されません。キーの発行から置き換えまでの手順は、[embed の Step 5: API キーの設定と本番公開](/tutorials/embed/publish/)にあります。
 
 地図を表示する要素（`class="geolonia"` の要素）と `data-*` 属性は、書き換えなくてかまいません。v1 で使えた `data-*` 属性は、v5 でもすべて使えます。ただし、v6 で加わった `data-choropleth` などの属性は v5 では使えません。
 
