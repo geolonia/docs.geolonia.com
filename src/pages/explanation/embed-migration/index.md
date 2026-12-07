@@ -6,7 +6,7 @@ page: explanation
 badge: explanation
 ---
 
-以前のドキュメントでは、Embed API の読み込み先として `https://cdn.geolonia.com/v1/embed` を案内していました。この URL を使っているサイトは、v5 か v6 に移ってください。
+以前のドキュメントでは、Embed API の読み込み先として `https://cdn.geolonia.com/v1/embed` を案内していました。この URL からの配信はいまも続いていますが、使っているサイトは v5 か v6 に移ってください。
 
 ## v1 を使っているかを確かめる
 
@@ -22,19 +22,20 @@ v1 の Embed API は、地図の描画に MapLibre GL JS の 3 系を使って�
 
 ## v5 と v6 のどちらを選ぶか
 
-違いは、地図を表示するブラウザに求める描画機能と、使える `data-*` 属性の 2 つです。
+主な違いは、地図を表示するブラウザに求める描画機能と、使える `data-*` 属性です。
 
 | | v5 | v6 |
 | --- | --- | --- |
 | 描画に使う機能 | WebGL 2、使えなければ WebGL 1 | WebGL 2 だけ |
 | WebGL 1 しか使えない環境 | 地図を表示する | 地図を表示せず、案内のメッセージを出す |
+| `data-api-url`（Geolonia API の接続先を変える） | 効く | 効かない |
 | v6 で加わった属性（`data-choropleth`、`data-heatmap`、`data-extrusion`、`data-mask`、`data-raster-tiles`、`data-projection` など） | 使えない | 使える |
 
-地図を見る人の環境がすべて WebGL 2 を使えるなら、v6 を選んでください。このドキュメントのハウツーの例は v6 で書いてあり、v6 で加わった属性も使っています。古いブラウザや、GPU を使えない仮想環境の端末など、WebGL 2 を使えない環境から見られる可能性があるなら、v5 を選んでください。v5 では、v6 で加わった属性は効きません。ブラウザが WebGL 2 を使えるかは、そのブラウザで [WebGL 2 の確認ページ](https://get.webgl.org/webgl2/)を開くと分かります。
+地図を見る人の環境がすべて WebGL 2 を使えるなら、v6 を選んでください。このドキュメントのハウツーの例は v6 で書いてあり、v6 で加わった属性も使っています。古いブラウザや、GPU を使えない仮想環境の端末など、WebGL 2 を使えない環境から見られる可能性があるなら、v5 を選んでください。ただし v5 でも、WebGL 1 まで使えない環境では地図を表示できません。v5 では、v6 で加わった属性は効きません。また、`data-api-url` で Geolonia API の接続先を変えていて、その接続先を使い続ける必要があるときも、v5 を選んでください。ブラウザが WebGL 2 を使えるかは、そのブラウザで [WebGL 2 の確認ページ](https://get.webgl.org/webgl2/)を開くと分かります。
 
 ## 移行の手順
 
 - [Embed v1 から v5 に移る](/explanation/embed-migration/v1-to-v5/)
 - [Embed v1 から v6 に移る](/explanation/embed-migration/v1-to-v6/)
 
-どちらも、`<script>` タグの URL を置き換えるのが中心です。`data-*` 属性で作った地図は、多くの場合そのまま動きます。
+どちらも、`<script>` タグの URL を置き換えるのが中心です。`data-*` 属性で作った地図は、多くの場合そのまま動きます。JavaScript から地図を操作している場合は、コードを書き換える必要があることもあります。

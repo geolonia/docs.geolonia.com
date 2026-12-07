@@ -3926,15 +3926,16 @@ claude plugin validate /path/to/geolonia-agent-skills
 
 URL: https://docs.geolonia.com/explanation/embed-migration/
 
-Earlier documentation pointed to `https://cdn.geolonia.com/v1/embed`. Sites that still load that URL should move to v5 or v6. The v1 Embed API draws maps with MapLibre GL JS 3, which no longer receives updates, so bugs and security problems found in MapLibre GL JS 3 from now on will not be fixed. v5 and v6 use MapLibre GL JS releases that are still maintained.
+Earlier documentation pointed to `https://cdn.geolonia.com/v1/embed`. That URL is still served, but sites that load it should move to v5 or v6. The v1 Embed API draws maps with MapLibre GL JS 3, which no longer receives updates, so bugs and security problems found in MapLibre GL JS 3 from now on will not be fixed. v5 and v6 use MapLibre GL JS releases that are still maintained.
 
 ### Choosing between v5 and v6
 
 - v5 uses WebGL 2 and falls back to WebGL 1. In a browser that only has WebGL 1, it still shows the map.
 - v6 uses WebGL 2 only. In a browser without WebGL 2, it shows a message instead of the map.
 - Attributes added in v6 (`data-choropleth`, `data-heatmap`, `data-extrusion`, `data-mask`, `data-raster-tiles`, `data-projection` and others) do not work in v5.
+- `data-api-url`, which changes the Geolonia API endpoint, works in v5 but is ignored in v6.
 
-Choose v6 if every environment that views the map has WebGL 2; the how-to examples in this documentation are written for v6 and use attributes added in v6. Choose v5 if the map may be viewed from environments without WebGL 2, such as old browsers or virtual machines without a GPU. Opening https://get.webgl.org/webgl2/ in a browser shows whether it supports WebGL 2.
+Choose v6 if every environment that views the map has WebGL 2; the how-to examples in this documentation are written for v6 and use attributes added in v6. Choose v5 if the map may be viewed from environments without WebGL 2, such as old browsers or virtual machines without a GPU (v5 still needs WebGL 1), or if the site sets `data-api-url` and must keep using that endpoint. Opening https://get.webgl.org/webgl2/ in a browser shows whether it supports WebGL 2.
 
 ---
 
@@ -3942,10 +3943,16 @@ Choose v6 if every environment that views the map has WebGL 2; the how-to exampl
 
 URL: https://docs.geolonia.com/explanation/embed-migration/v1-to-v5/ and https://docs.geolonia.com/explanation/embed-migration/v1-to-v6/
 
-1. Replace the script URL and keep the API key: `https://cdn.geolonia.com/v1/embed?geolonia-api-key=...` becomes `https://cdn.geolonia.com/embed/v5/embed?geolonia-api-key=...` or `https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=...`. Note the URL shape: it is not `https://cdn.geolonia.com/v5/embed`. The map element and its `data-*` attributes do not need changes; every `data-*` attribute available in v1 is available in v5, and in v6 except `data-api-url`, which v6 ignores.
+1. Replace the script URL and keep the API key: `https://cdn.geolonia.com/v1/embed?geolonia-api-key=...` becomes `https://cdn.geolonia.com/embed/v5/embed?geolonia-api-key=...` or `https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=...`. Note the URL shape: it is not `https://cdn.geolonia.com/v5/embed`. The map element and its `data-*` attributes do not need changes; every `data-*` attribute available in v1 is available in v5, and in v6 except `data-api-url`, which v6 ignores; if the site must keep the endpoint set with `data-api-url`, move to v5.
 2. Check the look of the map. Maps without `data-style` change appearance, because the default style is `geolonia/basic-v1` in v1 and `geolonia/basic-v2` in v5 and v6. The colours are the same, but the two styles use different vector tiles, so the POI icons and labels shown differ. To keep the v1 look, set `data-style="geolonia/basic-v1"`, though that style is deprecated. Maps with `data-style` keep their style.
-3. If JavaScript code works with the map, check that it still runs. v5 uses MapLibre GL JS 5 and v6 uses MapLibre GL JS 6. Creating a map with `new geolonia.Map()` and starting from the `load` event, placing `geolonia.Marker` and `geolonia.Popup`, adding GeoJSON with `map.addSource()` and `map.addLayer()`, and calling `map.loadImage()` with a callback are confirmed to work unchanged. For other MapLibre GL JS features, look for errors in the browser console and check the MapLibre GL JS changelog.
-4. After moving, open the page and check that the map shows and can be zoomed and panned, that markers, popups and GeoJSON appear where they did in v1, and that the console shows no errors starting with `[Geolonia]`. Check in the browsers and devices that viewers use.
+3. If JavaScript code works with the map, check it. v5 uses MapLibre GL JS 5 and v6 uses MapLibre GL JS 6. Creating a map with `new geolonia.Map()` and starting from the `load` event, placing `geolonia.Marker` and `geolonia.Popup`, adding GeoJSON with `map.addSource()` and `map.addLayer()`, and calling `map.loadImage()` with a callback are confirmed to work unchanged. The following need rewriting (confirmed by running v1, v5 and v6):
+   - `getClusterExpansionZoom`, `getClusterChildren` and `getClusterLeaves` no longer call a callback and raise no error; use the returned `Promise` with `then`, for example `source.getClusterExpansionZoom(clusterId).then((zoom) => map.easeTo({ center: coordinates, zoom }))`.
+   - `map.on()` no longer returns the map, so `map.on(...).on(...)` throws; call `map.on()` separately.
+   - `preserveDrawingBuffer` written directly in the map options is ignored; put them in `canvasContextAttributes`.
+   - `map.setCooperativeGestures()` and `map.getCooperativeGestures()` are gone; use `map.cooperativeGestures.enable()` and `disable()`.
+   - v6 only: `GeoJSONSource.setData()` returns a `Promise`, so chaining another call on it throws; `map.transform` is `undefined`, so use public methods such as `map.getZoom()`; and, per the MapLibre GL JS changelog, adding an image in a `styleimagemissing` listener no longer supplies it, so use `map.setMissingStyleImageResolver()`.
+   For other MapLibre GL JS features, check the items marked with ⚠️ in the MapLibre GL JS changelog for 4.0.0, 5.0.0 and (for v6) 6.0.0.
+4. After moving, open the page and check that the map shows and can be zoomed and panned, that markers, popups and GeoJSON appear where they did in v1, that interactions written in JavaScript, such as clicks and cluster zooming, behave as in v1, and that the console shows no errors. Some changes, such as callbacks that are no longer called, fail without an error, so operate the map rather than only reading the console. Check in the browsers and devices that viewers use.
 
 ---
 
@@ -3996,7 +4003,7 @@ Yes, including for commercial purposes and without asking for permission, as lon
 
 ### May a site keep using `https://cdn.geolonia.com/v1/embed`?
 
-No, it should move. MapLibre GL JS 3, which v1 uses, no longer receives updates, so bugs and security problems found in it from now on will not be fixed. Move to v5 if the map may be viewed from environments without WebGL 2, otherwise to v6. Attributes added in v6, such as `data-choropleth`, do not work in v5. In most cases replacing the script URL is enough (https://docs.geolonia.com/explanation/embed-migration/).
+The URL is still served and the map still shows, but the site should move to v5 or v6. MapLibre GL JS 3, which v1 uses, no longer receives updates, so bugs and security problems found in it from now on will not be fixed. Move to v5 if the map may be viewed from environments without WebGL 2, otherwise to v6. Attributes added in v6, such as `data-choropleth`, do not work in v5. In most cases replacing the script URL is enough (https://docs.geolonia.com/explanation/embed-migration/).
 
 ### Is a map that shows only an external map billed?
 
