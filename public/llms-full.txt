@@ -3732,12 +3732,11 @@ So pasting into CodePen, or deploying straight to GitHub Pages, Netlify or Verce
 
 Maps displayed on the environments listed here are not counted as map displays (https://docs.geolonia.com/pricing/) and are not billed. This holds for issued API keys as well as the demo key. An issued key renders maps on these environments in addition to the URLs registered to it, so the same key works in development.
 
-The check tests whether the URL of the page that shows the map starts with one of the entries in the complete list. The scheme (`http` or `https`) must match too. The `localhost` and `127.0.0.1` entries include a port, so only URLs with a port number qualify.
+Only the environments in the complete list qualify. For `localhost` and `127.0.0.1`, only URLs that start with `http://` and include a port number qualify.
 
 - A map shown on `http://localhost:8000` is not counted.
 - A map shown on `https://localhost:8000` (scheme `https`) or on `http://localhost` without a port is counted.
 - A map shown on a URL that is not in the list, such as a staging environment on your own domain registered to the key, is counted.
-- If the page does not send the referring URL (for example with `Referrer-Policy: no-referrer`), the URL cannot be checked and the map is counted.
 
 ### Production publishing needs a real key
 
@@ -4056,7 +4055,7 @@ Either. An issued API key renders maps on the URLs registered to it and also on 
 
 ### Are maps displayed in development counted as map displays?
 
-Maps displayed on the environments where the demo key works are not counted and not billed, even with an issued API key. The check uses the URL of the page that shows the map, and the scheme must match too. For `localhost`, only URLs with a port number qualify. For example, a map shown on `http://localhost:8000` is not counted, but one shown on `https://localhost:8000` or on `http://localhost` without a port is counted (https://docs.geolonia.com/explanation/free-referers/).
+Maps displayed on the environments where the demo key works are not counted and not billed, even with an issued API key. For `localhost`, only URLs that start with `http://` and include a port number qualify. For example, a map shown on `http://localhost:8000` is not counted, but one shown on `https://localhost:8000` or on `http://localhost` without a port is counted (https://docs.geolonia.com/explanation/free-referers/).
 
 ### Is there any downside to using an issued API key everywhere?
 
