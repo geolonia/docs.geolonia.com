@@ -178,6 +178,6 @@ createRoot(document.getElementById("root")).render(<App />);
 
 <Callout kind="warning" title="うまくいかないとき">
 - 見当違いの場所や海の上に移動する → 緯度と経度の順を確認してください。embed と react は `[経度, 緯度]` の順です。suite は `north`、`south` が緯度、`east`、`west` が経度です。
-- 範囲が小さすぎて、地図が寄りすぎる → `maxZoom` を指定してください（embed と react）。
+- 範囲が小さすぎて、地図が寄りすぎる → `maxZoom` を指定してください。embed と react は `fitBounds` のオプションに、suite は地図を作るときのオプションに指定します。
 - 範囲の端が画面の縁に切れる → `padding` を増やしてください。
 </Callout>

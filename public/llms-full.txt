@@ -1903,7 +1903,7 @@ The props are `navigationControl`, `geolocateControl`, `fullscreenControl`, `sca
 
 - A control does not appear: check the spelling of the attribute or prop name. Wrong names are silently ignored.
 - The current-location button does nothing: location works only over HTTPS or on `localhost`. Check the browser permission too.
-- Scrolling over the map does not move it: in embed `data-gesture-handling` is `on`, and in maps-suite `gestureHandling` is left at its default. On pages where the map fills the view, set embed to `off` and maps-suite to `"greedy"`.
+- Scrolling over the map does not move it: in embed `data-gesture-handling` is `on`, and in react and maps-suite `gestureHandling` is left at its default. On pages where the map fills the view, set embed to `off`, react to `gestureHandling={false}`, and maps-suite to `"greedy"`.
 
 ---
 

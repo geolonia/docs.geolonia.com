@@ -139,5 +139,5 @@ createRoot(document.getElementById("root")).render(
 <Callout kind="warning" title="うまくいかないとき">
 - コントロールが出ない → 属性名や props 名のつづりを確認。間違った名前は、エラーを出さずに無視されます。
 - 現在地ボタンを押しても動かない → 位置情報は HTTPS（または `localhost`）でのみ動きます。ブラウザ側の許可も確認してください。
-- 地図の上でスクロールしても地図が動かない → embed では `data-gesture-handling` が `on`、maps-suite では `gestureHandling` が既定のままのためです。地図を全面に使うページでは、embed は `off`、maps-suite は `"greedy"` にします。
+- 地図の上でスクロールしても地図が動かない → embed では `data-gesture-handling` が `on`、react と maps-suite では `gestureHandling` が既定のままのためです。地図を全面に使うページでは、embed は `off`、react は `gestureHandling={false}`、maps-suite は `"greedy"` にします。
 </Callout>
