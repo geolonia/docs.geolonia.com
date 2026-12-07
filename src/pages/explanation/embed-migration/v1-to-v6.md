@@ -12,7 +12,7 @@ v6 は WebGL 2 を使えないブラウザでは地図を表示せず、「地�
 
 ## 1. script タグの URL を置き換える
 
-Embed API を読み込んでいる `<script>` タグの URL を置き換えます。API キーの部分はそのまま残します。
+Embed API を読み込んでいる `<script>` タグの URL を置き換えます。`geolonia-api-key=` に続く API キーの部分は、発行したキーならそのまま残します。
 
 変更前:
 
@@ -27,6 +27,8 @@ Embed API を読み込んでいる `<script>` タグの URL を置き換えま�
 ```
 
 URL の形が v1 と違います。`https://cdn.geolonia.com/v6/embed` ではないので注意してください。
+
+API キーの部分が `YOUR-API-KEY` のままなら、[Geolonia のダッシュボード](https://app.geolonia.com/)で API キーを発行し、地図を表示するサイトの URL を登録してから置き換えてください。`YOUR-API-KEY` は、キーを発行せずに地図を試すためのデモキーです。地図が表示されるのは、[デモキーが使える環境](/explanation/free-referers/)に限られます。それ以外のサイトでは、`YOUR-API-KEY` のままだと地図が表示されません。キーの発行から置き換えまでの手順は、[embed の Step 5: API キーの設定と本番公開](/tutorials/embed/publish/)にあります。
 
 地図を表示する要素（`class="geolonia"` の要素）と `data-*` 属性は、書き換えなくてかまいません。v1 で使えた `data-*` 属性は、`data-api-url` を除いて v6 でも使えます。`data-api-url` を指定していても、v6 は既定の接続先を使います。`data-api-url` で接続先を変えていて、その接続先を使い続ける必要があるなら、[v5 に移って](/explanation/embed-migration/v1-to-v5/)ください。
 
