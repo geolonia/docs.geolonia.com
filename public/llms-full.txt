@@ -1854,11 +1854,22 @@ const map = new geolonia.maps.Map(document.getElementById("map"), {
 `disableDefaultUI` is all-or-nothing, so "keep only navigation" is not expressible. In that case remove everything and add back what you need.
 
 ```js
-import maplibregl from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { geolonia } from "@geolonia/maps-suite";
+import * as maplibregl from "maplibre-gl";
+
+const map = new geolonia.maps.Map(document.getElementById("map"), {
+  apiKey: "YOUR-API-KEY",
+  center: { lat: 35.68, lng: 139.75 },
+  zoom: 11,
+  gestureHandling: "greedy",
+  minZoom: 8,
+  maxZoom: 16,
+});
 
 await map.whenReady();
 const impl = map.getGeoloniaMap();
-impl.addControl(new maplibregl.NavigationControl(), "top-right");
 impl.addControl(new maplibregl.GeolocateControl({ trackUserLocation: true }), "top-right");
 impl.addControl(new maplibregl.FullscreenControl(), "top-right");
 impl.addControl(new maplibregl.ScaleControl(), "bottom-left");
@@ -1866,8 +1877,8 @@ impl.addControl(new maplibregl.ScaleControl(), "bottom-left");
 
 - **`addControl(control, position)`**: omitting the second argument attaches at `top-right`.
 - **`gestureHandling`**: how the map responds to gestures. When omitted, and with `"cooperative"` or `"auto"`, scrolling and one-finger dragging do not move the map while the page can scroll; the map needs `Ctrl` (`⌘` on macOS) with the scroll wheel, or two fingers. `"greedy"` makes the map react to every scroll and drag (like embed's `data-gesture-handling="off"`). `"none"` disables all user interaction with the map.
-- **`minZoom` / `maxZoom`**: the zoom range. For example, `minZoom: 8, maxZoom: 16` stops zooming out below level 8 and zooming in beyond level 16.
-- `NavigationControl` is present by default, so moving it means calling `removeControl` first and attaching it again.
+- **`minZoom` / `maxZoom`**: the zoom range. In this example the map cannot be zoomed out below level 8 or zoomed in beyond level 16.
+- `NavigationControl` is present by default, so it is not added here; adding it would show two sets of buttons. To move it, remove all default controls with `disableDefaultUI: true` as above, then add the ones you need where you want them with `addControl`.
 
 ### maps-react
 
