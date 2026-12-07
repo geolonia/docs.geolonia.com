@@ -1156,6 +1156,8 @@ Every code sample so far wrote `apiKey="YOUR-API-KEY"`, the demo key. Publishing
 
 An issued API key renders maps not only on the URLs registered to it but also on the environments where the demo key works (such as `http://localhost:<port>`), so the same key works in development and production. Maps displayed on those environments are not counted as map displays and are not billed, even with an issued key. The conditions are under "Environments where map displays are not counted" (https://docs.geolonia.com/explanation/free-referers/).
 
+### Rewriting the code
+
 ```jsx
 <Map
   apiKey="YOUR-REAL-API-KEY"
