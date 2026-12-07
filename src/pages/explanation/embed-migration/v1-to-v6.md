@@ -28,11 +28,11 @@ Embed API を読み込んでいる `<script>` タグの URL を置き換えま�
 
 URL の形が v1 と違います。`https://cdn.geolonia.com/v6/embed` ではないので注意してください。
 
-地図を表示する要素（`class="geolonia"` の要素）と `data-*` 属性は、書き換えなくてかまいません。v1 で使えた `data-*` 属性は、v6 でもすべて使えます。
+地図を表示する要素（`class="geolonia"` の要素）と `data-*` 属性は、書き換えなくてかまいません。v1 で使えた `data-*` 属性は、`data-api-url` を除いて v6 でも使えます。`data-api-url` を指定していても、v6 は既定の接続先を使います。
 
 ## 2. 地図の見た目の変化を確かめる
 
-`data-style` を指定していない地図は、見た目が変わります。v1 の既定のスタイルは `geolonia/basic-v1`、v6 の既定のスタイルは `geolonia/basic-v2` です。配色は近いものの、表示される施設のアイコンやラベルの数と出方が変わります。
+`data-style` を指定していない地図は、見た目が変わります。v1 の既定のスタイルは `geolonia/basic-v1`、v6 の既定のスタイルは `geolonia/basic-v2` です。配色は同じですが、参照しているベクトルタイルが違うため、表示される施設のアイコンやラベルが変わります。
 
 v1 と同じ見た目を保ちたいときは、`data-style="geolonia/basic-v1"` を指定します。
 

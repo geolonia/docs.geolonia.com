@@ -18,22 +18,23 @@ HTML の中で Embed API を読み込んでいる `<script>` タグを探しま�
 
 ## 移る理由
 
-v1 の Embed API は、地図の描画に MapLibre GL JS の 3 系を使っています。MapLibre GL JS の 3 系は更新が止まっていて、今後見つかる不具合やセキュリティの問題は修正されません。v5 と v6 は、更新が続いている MapLibre GL JS を使っています。
+v1 の Embed API は、地図の描画に MapLibre GL JS の 3 系を使っています。MapLibre GL JS の 3 系は更新が止まっていて、3 系で今後見つかる不具合やセキュリティの問題は修正されません。v5 と v6 は、更新が続いている MapLibre GL JS を使っています。
 
 ## v5 と v6 のどちらを選ぶか
 
-違いは、地図を表示するブラウザに求める描画機能です。
+違いは、地図を表示するブラウザに求める描画機能と、使える `data-*` 属性の 2 つです。
 
 | | v5 | v6 |
 | --- | --- | --- |
 | 描画に使う機能 | WebGL 2、使えなければ WebGL 1 | WebGL 2 だけ |
 | WebGL 1 しか使えない環境 | 地図を表示する | 地図を表示せず、案内のメッセージを出す |
+| v6 で加わった属性（`data-choropleth`、`data-heatmap`、`data-extrusion`、`data-mask`、`data-raster-tiles`、`data-projection` など） | 使えない | 使える |
 
-地図を見る人の環境がすべて WebGL 2 を使えるなら、v6 を選んでください。古いブラウザや、GPU を使えない仮想環境の端末など、WebGL 2 を使えない環境から見られる可能性があるなら、v5 を選んでください。ブラウザが WebGL 2 を使えるかは、そのブラウザで [WebGL 2 の確認ページ](https://get.webgl.org/webgl2/)を開くと分かります。
+地図を見る人の環境がすべて WebGL 2 を使えるなら、v6 を選んでください。このドキュメントのハウツーの例は v6 で書いてあり、v6 で加わった属性も使っています。古いブラウザや、GPU を使えない仮想環境の端末など、WebGL 2 を使えない環境から見られる可能性があるなら、v5 を選んでください。v5 では、v6 で加わった属性は効きません。ブラウザが WebGL 2 を使えるかは、そのブラウザで [WebGL 2 の確認ページ](https://get.webgl.org/webgl2/)を開くと分かります。
 
 ## 移行の手順
 
 - [Embed v1 から v5 に移る](/explanation/embed-migration/v1-to-v5/)
 - [Embed v1 から v6 に移る](/explanation/embed-migration/v1-to-v6/)
 
-どちらも、`<script>` タグの URL を置き換えるのが中心です。`data-*` 属性で作った地図は、そのまま動きます。
+どちらも、`<script>` タグの URL を置き換えるのが中心です。`data-*` 属性で作った地図は、多くの場合そのまま動きます。

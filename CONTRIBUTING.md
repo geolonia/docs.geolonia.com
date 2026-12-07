@@ -652,7 +652,9 @@ Netlify、Vercel、Cloudflare Pages / Workers などです。
 として紹介すると、知らずに済んだ選択肢を増やして迷わせるだけになります。
 `basic` と `basic-v1` の2つは、既存のコードで見かけた読者が調べに来るので、
 [`/explanation/styles/`](src/pages/explanation/styles.mdx) の「非推奨のスタイル」の節に
-だけ置いてあります。
+だけ置いてあります。例外として、Embed v1 からの移行ガイド
+（[`/explanation/embed-migration/`](src/pages/explanation/embed-migration/)）では、v1 の見た目を
+保つ方法として `geolonia/basic-v1` の指定を案内しています。
 
 提供しているスタイルの一覧は
 [`/explanation/styles/`](src/pages/explanation/styles.mdx) にあります。
