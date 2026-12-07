@@ -34,7 +34,7 @@ Geolonia のスタイルを使う地図では、右下に出典が自動で表�
 
 ## 開発環境で表示した地図も、地図表示回数に数えますか
 
-[デモキーが使える環境](/explanation/free-referers/)で表示した地図は、発行した API キーを使っていても数えず、料金もかかりません。`localhost` は、`http://` で始まり、ポート番号の付いた URL だけが対象です。たとえば `http://localhost:8000` で表示した地図は数えませんが、`https://localhost:8000` やポート番号の無い `http://localhost` で表示した地図は数えます（[数えない条件](/explanation/free-referers/#地図表示回数に数えない環境)）。
+[デモキーが使える環境](/explanation/free-referers/)で表示した地図は、発行した API キーを使っていても数えず、料金もかかりません。`localhost` は、`http://` で始まり、ポート番号の付いた URL だけが対象です。たとえば `http://localhost:8000` で表示した地図は数えませんが、`https://localhost:8000` やポート番号の無い `http://localhost` は、キーに登録しない限り地図が表示されず、登録して表示した地図は数えます（[数えない条件](/explanation/free-referers/#地図表示回数に数えない環境)）。
 
 ## すべての環境で発行した API キーを使うと、不都合はありますか
 

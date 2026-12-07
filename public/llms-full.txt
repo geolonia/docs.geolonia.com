@@ -3708,7 +3708,8 @@ The allowed domains are set for environments commonly used during development an
 **Local development**
 
 - `http://localhost:<port>` and `http://127.0.0.1:<port>`, on any port number; the port cannot be omitted
-- Development domains such as `*.test`, `*.local` and `*.example`
+- Development domains such as `*.test` and `*.example` (a port such as `http://myapp.test:3000` is fine)
+- `*.local`, only without a port (`https://myapp.local` works; `http://myapp.local:3000` does not)
 
 **Online editors and playgrounds**
 
@@ -3735,7 +3736,7 @@ Maps displayed on the environments listed here are not counted as map displays (
 Only the environments in the complete list qualify. For `localhost` and `127.0.0.1`, only URLs that start with `http://` and include a port number qualify.
 
 - A map shown on `http://localhost:8000` is not counted.
-- A map shown on `https://localhost:8000` (scheme `https`) or on `http://localhost` without a port is counted.
+- `https://localhost:8000` (scheme `https`) and `http://localhost` without a port do not show the map unless registered to the key; maps shown there after registering are counted.
 - A map shown on a URL that is not in the list, such as a staging environment on your own domain registered to the key, is counted.
 
 ### Production publishing needs a real key
@@ -4055,7 +4056,7 @@ Either. An issued API key renders maps on the URLs registered to it and also on 
 
 ### Are maps displayed in development counted as map displays?
 
-Maps displayed on the environments where the demo key works are not counted and not billed, even with an issued API key. For `localhost`, only URLs that start with `http://` and include a port number qualify. For example, a map shown on `http://localhost:8000` is not counted, but one shown on `https://localhost:8000` or on `http://localhost` without a port is counted (https://docs.geolonia.com/explanation/free-referers/).
+Maps displayed on the environments where the demo key works are not counted and not billed, even with an issued API key. For `localhost`, only URLs that start with `http://` and include a port number qualify. For example, a map shown on `http://localhost:8000` is not counted, but `https://localhost:8000` and `http://localhost` without a port do not show the map unless registered to the key, and maps shown there after registering are counted (https://docs.geolonia.com/explanation/free-referers/).
 
 ### Is there any downside to using an issued API key everywhere?
 

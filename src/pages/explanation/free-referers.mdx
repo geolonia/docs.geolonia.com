@@ -16,7 +16,8 @@ import Callout from '../../components/Callout.astro'
 ### ローカル開発
 
 - `http://localhost:<ポート番号>` / `http://127.0.0.1:<ポート番号>`（ポート番号はどの番号でも構いませんが、省略はできません）
-- `*.test` / `*.local` / `*.example` などの開発用ドメイン
+- `*.test` / `*.example` などの開発用ドメイン（`http://myapp.test:3000` のようにポート番号が付いていても構いません）
+- `*.local`（`https://myapp.local` のようにポート番号の無い URL だけです。`http://myapp.local:3000` では動きません）
 
 ### オンラインエディタ・playground
 
@@ -45,7 +46,7 @@ import Callout from '../../components/Callout.astro'
 対象になるのは、[完全なリスト](#完全なリスト)にある環境だけです。`localhost` と `127.0.0.1` は、`http://` で始まり、ポート番号の付いた URL だけが対象です。
 
 - `http://localhost:8000` で表示した地図は数えません。
-- `https://localhost:8000`（スキームが `https`）や、ポート番号の無い `http://localhost` で表示した地図は数えます。
+- `https://localhost:8000`（スキームが `https`）や、ポート番号の無い `http://localhost` は、キーに登録しない限り地図が表示されません。登録して表示した地図は数えます。
 - 独自ドメインのステージング環境など、一覧に無い URL をキーに登録して表示した地図は数えます。
 
 ## 本番公開には実キーが必要
