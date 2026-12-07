@@ -3708,8 +3708,7 @@ The allowed domains are set for environments commonly used during development an
 **Local development**
 
 - `http://localhost:<port>` and `http://127.0.0.1:<port>`, on any port number; the port cannot be omitted
-- Development domains such as `*.test` and `*.example` (a port such as `http://myapp.test:3000` is fine)
-- `*.local`, only without a port (`https://myapp.local` works; `http://myapp.local:3000` does not)
+- Development domains such as `*.test`, `*.local` and `*.example` (whether URLs with a port work differs by domain; check the complete list)
 
 **Online editors and playgrounds**
 
@@ -3733,11 +3732,11 @@ So pasting into CodePen, or deploying straight to GitHub Pages, Netlify or Verce
 
 Maps displayed on the environments listed here are not counted as map displays (https://docs.geolonia.com/pricing/) and are not billed. This holds for issued API keys as well as the demo key. An issued key renders maps on these environments in addition to the URLs registered to it, so the same key works in development.
 
-Only the environments in the complete list qualify. For `localhost` and `127.0.0.1`, only URLs that start with `http://` and include a port number qualify.
+For `localhost` and `127.0.0.1`, only URLs that start with `http://` and include a port number qualify.
 
 - A map shown on `http://localhost:8000` is not counted.
 - `https://localhost:8000` (scheme `https`) and `http://localhost` without a port do not show the map unless registered to the key; maps shown there after registering are counted.
-- A map shown on a URL that is not in the list, such as a staging environment on your own domain registered to the key, is counted.
+- A map shown on a staging environment on your own domain (such as `https://staging.my-company.co.jp`) registered to the key is counted.
 
 ### Production publishing needs a real key
 
@@ -4060,7 +4059,7 @@ Maps displayed on the environments where the demo key works are not counted and 
 
 ### Is there any downside to using an issued API key everywhere?
 
-Not as long as it is used on environments where the demo key works. Using the same key in development and production means no key swap when publishing, and avoids publishing with `YOUR-API-KEY` left in place so that the map does not show. However, maps displayed on a URL that is not in the demo key list, such as a staging environment on your own domain registered to the key, are counted.
+Not as long as it is used on environments where the demo key works. Using the same key in development and production means no key swap when publishing, and avoids publishing with `YOUR-API-KEY` left in place so that the map does not show. However, maps displayed on a staging environment on your own domain (such as `https://staging.my-company.co.jp`) registered to the key are counted.
 
 ---
 
