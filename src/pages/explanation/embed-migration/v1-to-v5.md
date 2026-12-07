@@ -61,21 +61,28 @@ v1 と同じ見た目を保ちたいときは、`data-style="geolonia/basic-v1"`
 | v1 での書き方 | v5 で起きること | 書き換え |
 | --- | --- | --- |
 | `getClusterExpansionZoom`、`getClusterChildren`、`getClusterLeaves` にコールバックを渡す | コールバックが呼ばれない。エラーも出ない | 戻り値の `Promise` を `then` で受け取る |
+| `geolonia.setRTLTextPlugin()` にコールバックを渡す | コールバックが呼ばれない。エラーも出ない | 戻り値の `Promise` を `then` で受け取る |
 | `map.on()` の戻り値に続けて `.on()` を呼ぶ | `map.on(...).on is not a function` のエラーになる | `map.on()` を 1 回ずつ呼ぶ |
 | 地図のオプションに `preserveDrawingBuffer` を直接書く | 無視される | `canvasContextAttributes: { preserveDrawingBuffer: true }` の中に書く |
 | `map.setCooperativeGestures()`、`map.getCooperativeGestures()` を呼ぶ | メソッドが無い | `map.cooperativeGestures.enable()`、`disable()` を使う |
 
-クラスタの拡大の書き換えは、たとえば次のとおりです。
+クラスタをクリックして拡大する処理の書き換えは、たとえば次のとおりです。クラスタを描くレイヤーの ID を `clusters`、GeoJSON のソースの ID を `points` としています。
 
 ```js
-// 変更前（v1）
-source.getClusterExpansionZoom(clusterId, (err, zoom) => {
-  map.easeTo({ center: coordinates, zoom });
-});
+map.on('click', 'clusters', (e) => {
+  const feature = e.features[0];
+  const clusterId = feature.properties.cluster_id;
+  const source = map.getSource('points');
 
-// 変更後
-source.getClusterExpansionZoom(clusterId).then((zoom) => {
-  map.easeTo({ center: coordinates, zoom });
+  // 変更前（v1）
+  // source.getClusterExpansionZoom(clusterId, (err, zoom) => {
+  //   map.easeTo({ center: feature.geometry.coordinates, zoom });
+  // });
+
+  // 変更後
+  source.getClusterExpansionZoom(clusterId).then((zoom) => {
+    map.easeTo({ center: feature.geometry.coordinates, zoom });
+  });
 });
 ```
 
