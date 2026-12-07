@@ -3922,6 +3922,32 @@ claude plugin validate /path/to/geolonia-agent-skills
 
 ---
 
+## Migrating from Embed v1
+
+URL: https://docs.geolonia.com/explanation/embed-migration/
+
+Earlier documentation pointed to `https://cdn.geolonia.com/v1/embed`. Sites that still load that URL should move to v5 or v6. The v1 Embed API draws maps with MapLibre GL JS 3, which no longer receives updates, so bugs and security problems found from now on will not be fixed. v5 and v6 use MapLibre GL JS releases that are still maintained.
+
+### Choosing between v5 and v6
+
+- v5 uses WebGL 2 and falls back to WebGL 1. In a browser that only has WebGL 1, it still shows the map.
+- v6 uses WebGL 2 only. In a browser without WebGL 2, it shows a message instead of the map.
+
+Choose v6 if every environment that views the map has WebGL 2. Choose v5 if the map may be viewed from environments without WebGL 2, such as old browsers or virtual machines without a GPU. Opening https://get.webgl.org/webgl2/ in a browser shows whether it supports WebGL 2.
+
+---
+
+## Moving from Embed v1 to v5 / v6
+
+URL: https://docs.geolonia.com/explanation/embed-migration/v1-to-v5/ and https://docs.geolonia.com/explanation/embed-migration/v1-to-v6/
+
+1. Replace the script URL and keep the API key: `https://cdn.geolonia.com/v1/embed?geolonia-api-key=...` becomes `https://cdn.geolonia.com/embed/v5/embed?geolonia-api-key=...` or `https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=...`. Note the URL shape: it is not `https://cdn.geolonia.com/v5/embed`. The map element and its `data-*` attributes do not need changes; every `data-*` attribute available in v1 is available in v5 and v6.
+2. Check the look of the map. Maps without `data-style` change appearance, because the default style is `geolonia/basic-v1` in v1 and `geolonia/basic-v2` in v5 and v6. To keep the v1 look, set `data-style="geolonia/basic-v1"`, though that style is deprecated. Maps with `data-style` keep their style.
+3. If JavaScript code works with the map, check that it still runs. v5 uses MapLibre GL JS 5 and v6 uses MapLibre GL JS 6. Creating a map with `new geolonia.Map()` and starting from the `load` event, placing `geolonia.Marker` and `geolonia.Popup`, adding GeoJSON with `map.addSource()` and `map.addLayer()`, and calling `map.loadImage()` with a callback are confirmed to work unchanged. For other MapLibre GL JS features, look for errors in the browser console and check the MapLibre GL JS changelog.
+4. After moving, open the page and check that the map shows and can be zoomed and panned, that markers, popups and GeoJSON appear where they did in v1, and that the console shows no errors starting with `[Geolonia]`. Check in the browsers and devices that viewers use.
+
+---
+
 ## Usage Rules
 
 URL: https://docs.geolonia.com/explanation/usage-rules/
@@ -3966,6 +3992,10 @@ On maps that use a Geolonia style, attribution appears automatically at the bott
 ### May screenshots of the map be published in articles?
 
 Yes, including for commercial purposes and without asking for permission, as long as the attribution is shown. If the attribution at the bottom right is in the image, that serves as the attribution; otherwise write every entry that was shown at the bottom right near the image, for example in a caption. If the attribution is collapsed into an "i" button, open it to check. When the map uses OpenStreetMap data (when OpenStreetMap appears in the attribution at the bottom right, or when data you overlaid was taken from OpenStreetMap), a way to reach the OpenStreetMap licence information is also needed: in web articles, for example, make the "© OpenStreetMap" near the image a link to `https://www.openstreetmap.org/copyright`; in print, PDF and e-books, print the URL `openstreetmap.org/copyright`.
+
+### May a site keep using `https://cdn.geolonia.com/v1/embed`?
+
+No, it should move. MapLibre GL JS 3, which v1 uses, no longer receives updates, so bugs and security problems found from now on will not be fixed. Move to v5 if the map may be viewed from environments without WebGL 2, otherwise to v6. In most cases replacing the script URL is enough (https://docs.geolonia.com/explanation/embed-migration/).
 
 ### Is a map that shows only an external map billed?
 

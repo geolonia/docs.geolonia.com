@@ -1,0 +1,39 @@
+---
+layout: ../../../layouts/DocLayout.astro
+title: Embed v1 からの移行
+description: Embed API v1 を使っているサイトを v5 または v6 に移す理由と、どちらを選ぶかの決め方です。
+page: explanation
+badge: explanation
+---
+
+以前のドキュメントでは、Embed API の読み込み先として `https://cdn.geolonia.com/v1/embed` を案内していました。この URL を使っているサイトは、v5 か v6 に移ってください。
+
+## v1 を使っているかを確かめる
+
+HTML の中で Embed API を読み込んでいる `<script>` タグを探します。`src` が次の形なら v1 です。
+
+```html
+<script src="https://cdn.geolonia.com/v1/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+## 移る理由
+
+v1 の Embed API は、地図の描画に MapLibre GL JS の 3 系を使っています。MapLibre GL JS の 3 系は更新が止まっていて、今後見つかる不具合やセキュリティの問題は修正されません。v5 と v6 は、更新が続いている MapLibre GL JS を使っています。
+
+## v5 と v6 のどちらを選ぶか
+
+違いは、地図を表示するブラウザに求める描画機能です。
+
+| | v5 | v6 |
+| --- | --- | --- |
+| 描画に使う機能 | WebGL 2、使えなければ WebGL 1 | WebGL 2 だけ |
+| WebGL 1 しか使えない環境 | 地図を表示する | 地図を表示せず、案内のメッセージを出す |
+
+地図を見る人の環境がすべて WebGL 2 を使えるなら、v6 を選んでください。古いブラウザや、GPU を使えない仮想環境の端末など、WebGL 2 を使えない環境から見られる可能性があるなら、v5 を選んでください。ブラウザが WebGL 2 を使えるかは、そのブラウザで [WebGL 2 の確認ページ](https://get.webgl.org/webgl2/)を開くと分かります。
+
+## 移行の手順
+
+- [Embed v1 から v5 に移る](/explanation/embed-migration/v1-to-v5/)
+- [Embed v1 から v6 に移る](/explanation/embed-migration/v1-to-v6/)
+
+どちらも、`<script>` タグの URL を置き換えるのが中心です。`data-*` 属性で作った地図は、そのまま動きます。

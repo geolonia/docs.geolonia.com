@@ -49,6 +49,10 @@ API キーを、管理画面ではなくコマンドラインから操作する�
 
 Geolonia Maps を使った開発を AI コーディングエージェントに手伝わせるための Claude Code 用プラグインです。何が入っていて、どう入れて使うのかは [Geolonia Agent Skills とは](/explanation/agent-skills/) を参照してください。
 
+## Embed v1 からの移行
+
+以前のドキュメントで案内していた `https://cdn.geolonia.com/v1/embed` を使っているサイトは、v5 か v6 に移ってください。どちらを選ぶかと移る手順は [Embed v1 からの移行](/explanation/embed-migration/) を参照してください。
+
 ## 利用のルール
 
 サポートの範囲、地図に表示する出典、地図の画面写真を記事などに載せるときの決まりは [利用のルール](/explanation/usage-rules/) を参照してください。
