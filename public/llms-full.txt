@@ -1281,16 +1281,19 @@ const map = new geolonia.maps.Map(document.getElementById("map"), {
   zoom: 11,
 });
 
-for (const p of points) {
+points.forEach((p, i) => {
   new geolonia.maps.Marker({
     position: { lat: p.lat, lng: p.lng },
     map,
     title: p.name,
+    label: String(i + 1),
   });
-}
+});
 ```
 
 - **`Marker({ position, map, title })`**: passing `map` attaches the marker to the map on the spot.
+- **`label`**: text drawn inside the circle of the marker pin, here a number. To change its colour or weight, pass an object with `text`, `color`, `fontSize`, `fontWeight` and so on (`label: { text: "1", fontWeight: "bold" }`). The default text colour is black (`#000000`); the default pin is white inside the circle, so white text becomes invisible.
+- **`zIndex`**: the stacking order when markers overlap. Markers with larger values are drawn in front, so passing `zIndex: 1` to a marker you want to stand out keeps it from being hidden. To change it later, call `marker.setZIndex(1)`. Shapes such as circles have an option with the same name that orders shapes among themselves.
 - To show a popup on click, combine `InfoWindow` and a click listener inside the loop.
 
 ### maps-react
@@ -1467,6 +1470,7 @@ marker.addListener("click", () => infoWindow.open(map, marker));
 ```
 
 - **`InfoWindow`**: created with `content` as HTML, opened at the marker position by `open(map, marker)`. The arguments are **these two in this order**: map, then anchor.
+- **`open({ map, anchor })`**: the same call written as one object holding the map and the anchor. `infoWindow.open({ map, anchor: marker })` behaves like `infoWindow.open(map, marker)`. `map` cannot be omitted; passing only `anchor` does not open the window.
 - Creating several markers and attaching a listener to each gives individual popups on multiple points.
 
 ### maps-react
@@ -1836,7 +1840,7 @@ Each is set through a `data-*-control` attribute. Besides `on` and `off`, passin
 
 ### maps-suite
 
-The only control-related initialisation option is `disableDefaultUI`, which removes the default controls all at once. Adding controls individually or moving them means waiting for load and calling `addControl` on the underlying maplibre map.
+The only control-related initialisation option is `disableDefaultUI`, which removes the default controls all at once. Adding controls individually or moving them means waiting for load and calling `addControl` on the underlying maplibre map. How the map responds to gestures (`gestureHandling`) and the zoom range (`minZoom`, `maxZoom`) are initialisation options.
 
 With nothing specified, **navigation and the Geolonia logo are shown, while current location, fullscreen and scale are hidden**.
 
@@ -1850,18 +1854,31 @@ const map = new geolonia.maps.Map(document.getElementById("map"), {
 `disableDefaultUI` is all-or-nothing, so "keep only navigation" is not expressible. In that case remove everything and add back what you need.
 
 ```js
-import maplibregl from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { geolonia } from "@geolonia/maps-suite";
+import * as maplibregl from "maplibre-gl";
+
+const map = new geolonia.maps.Map(document.getElementById("map"), {
+  apiKey: "YOUR-API-KEY",
+  center: { lat: 35.68, lng: 139.75 },
+  zoom: 11,
+  gestureHandling: "greedy",
+  minZoom: 8,
+  maxZoom: 16,
+});
 
 await map.whenReady();
 const impl = map.getGeoloniaMap();
-impl.addControl(new maplibregl.NavigationControl(), "top-right");
 impl.addControl(new maplibregl.GeolocateControl({ trackUserLocation: true }), "top-right");
 impl.addControl(new maplibregl.FullscreenControl(), "top-right");
 impl.addControl(new maplibregl.ScaleControl(), "bottom-left");
 ```
 
 - **`addControl(control, position)`**: omitting the second argument attaches at `top-right`.
-- `NavigationControl` is present by default, so moving it means calling `removeControl` first and attaching it again.
+- **`gestureHandling`**: how the map responds to gestures. When omitted, and with `"cooperative"` or `"auto"`, scrolling and one-finger dragging do not move the map; the map needs `Ctrl` (`⌘` on macOS) with the scroll wheel, or two fingers. Whether the page can scroll is checked only once, after the map has finished loading; if it cannot scroll then, the map does not switch to this behaviour even if the page grows taller later. `"greedy"` makes the map react to every scroll and drag (like embed's `data-gesture-handling="off"`). `"none"` ignores gestures on the map itself, such as dragging and scrolling. The default zoom buttons remain and still zoom the map, so to fix the map completely also set `disableDefaultUI: true` to remove the default controls, and do not add controls with `addControl` (such as the current-location button in this example). Added buttons still move the map when pressed.
+- **`minZoom` / `maxZoom`**: the zoom range. In this example the map cannot be zoomed out below level 8 or zoomed in beyond level 16.
+- `NavigationControl` is present by default, so it is not added here; adding it would show two sets of buttons. To move it, remove all default controls with `disableDefaultUI: true` as above, then add the ones you need where you want them with `addControl`.
 
 ### maps-react
 
@@ -1886,7 +1903,7 @@ The props are `navigationControl`, `geolocateControl`, `fullscreenControl`, `sca
 
 - A control does not appear: check the spelling of the attribute or prop name. Wrong names are silently ignored.
 - The current-location button does nothing: location works only over HTTPS or on `localhost`. Check the browser permission too.
-- Scrolling over the map does not move it: `data-gesture-handling` is `on`. Set it to `off` on pages where the map fills the view.
+- Scrolling over the map does not move it: in embed `data-gesture-handling` is `on`, and in react and maps-suite `gestureHandling` is left at its default. On pages where the map fills the view, set embed to `off`, react to `gestureHandling={false}`, and maps-suite to `"greedy"`.
 
 ---
 

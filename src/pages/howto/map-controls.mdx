@@ -46,7 +46,7 @@ import LiveCode from '../../components/LiveCode.astro'
 </Lens>
 
 <Lens name="suite">
-maps-suite の初期化オプションで指定できるのは、既定のコントロールをまとめて消す `disableDefaultUI` だけです。個別に足したり位置を変えたりするときは、読み込みを待ってから基盤の地図（maplibre）に `addControl` します。
+maps-suite の初期化オプションでコントロールについて指定できるのは、既定のコントロールをまとめて消す `disableDefaultUI` だけです。個別に足したり位置を変えたりするときは、読み込みを待ってから基盤の地図（maplibre）に `addControl` します。地図の操作のしかた（`gestureHandling`）と、拡大縮小の範囲（`minZoom`、`maxZoom`）は、初期化オプションで指定できます。
 
 何も指定しないときは、**ナビゲーションと Geolonia のロゴが表示され、現在地・全画面・スケールは非表示**です。全部消したいなら次のように書きます。
 
@@ -71,6 +71,9 @@ const map = new geolonia.maps.Map(document.getElementById("map"), {
   apiKey: "YOUR-API-KEY",
   center: { lat: 35.68, lng: 139.75 },
   zoom: 11,
+  gestureHandling: "greedy",
+  minZoom: 8,
+  maxZoom: 16,
 });
 
 await map.whenReady();
@@ -83,6 +86,8 @@ impl.addControl(new maplibregl.ScaleControl(), "bottom-left");
 </LiveCode>
 
 - **`addControl(コントロール, 位置)`**：第2引数を省略すると `top-right` に付きます。
+- **`gestureHandling`**：地図の操作のしかたです。省略したときと `"cooperative"`、`"auto"` は、スクロールや1本指のドラッグでは地図を動かさず、`Ctrl`（macOS では `⌘`）を押しながらのスクロールや2本指の操作を求めます。ただし、ページがスクロールできるかどうかは、地図の読み込みが終わったあとに一度だけ調べます。そのときスクロールできなければ、あとでページが長くなっても、この動きには切り替わりません。`"greedy"` はスクロールやドラッグにそのまま地図が反応します（embed の `data-gesture-handling="off"` に当たります）。`"none"` は、ドラッグやスクロールなど地図そのものへの操作を受け付けません。既定のズームボタンは残り、押せば地図が拡大縮小します。地図を完全に固定するときは、`disableDefaultUI: true` も指定して既定のコントロールを消し、`addControl` でコントロール（この例の現在地ボタンなど）を足さないでください。足したボタンは、押せば地図を動かします。
+- **`minZoom` / `maxZoom`**：拡大縮小できる範囲です。この例では、ズームレベル 8 より縮小できず、16 より拡大できません。
 - ナビゲーション（`NavigationControl`）は既定で付いているので、ここでは足しません。足すと同じボタンが2組並びます。位置を変えたいときは、上のとおり `disableDefaultUI: true` で既定のコントロールをすべて消してから、`addControl` で好きな位置に足し直します。
 
 </Lens>
@@ -134,5 +139,5 @@ createRoot(document.getElementById("root")).render(
 <Callout kind="warning" title="うまくいかないとき">
 - コントロールが出ない → 属性名や props 名のつづりを確認。間違った名前は、エラーを出さずに無視されます。
 - 現在地ボタンを押しても動かない → 位置情報は HTTPS（または `localhost`）でのみ動きます。ブラウザ側の許可も確認してください。
-- 地図の上でスクロールしても地図が動かない → `data-gesture-handling` が `on` のためです。地図を全面に使うページでは `off` にします。
+- 地図の上でスクロールしても地図が動かない → embed では `data-gesture-handling` が `on`、react と maps-suite では `gestureHandling` が既定のままのためです。地図を全面に使うページでは、embed は `off`、react は `gestureHandling={false}`、maps-suite は `"greedy"` にします。
 </Callout>

@@ -72,6 +72,7 @@ marker.addListener("click", () => infoWindow.open(map, marker));
 </LiveCode>
 
 - **`InfoWindow`**：`content` に HTML を渡して作り、`open(map, marker)` でマーカーの位置に開きます。引数は**この順番の2つ**（地図、アンカー）です。
+- **`open({ map, anchor })`**：同じことを、地図とアンカーを持つオブジェクト 1 つで書けます。`infoWindow.open({ map, anchor: marker })` は `infoWindow.open(map, marker)` と同じ動きです。`map` は省略できません。`anchor` だけを渡しても、ウィンドウは開きません。
 - マーカーを複数作って、それぞれにリスナーを付ければ、複数の点で個別のポップアップが出せます。
 
 </Lens>

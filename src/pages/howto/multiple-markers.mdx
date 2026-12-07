@@ -57,7 +57,7 @@ HTML の属性で置けるマーカーは、中心の1本だけです。複数�
 </Lens>
 
 <Lens name="suite">
-一覧をループして `Marker` を作るだけです。
+一覧をループして `Marker` を作るだけです。この例では、`label` でマーカーに番号を出しています。
 
 <LiveCode title="maps-suite でマーカーを複数置く">
 
@@ -80,18 +80,21 @@ const map = new geolonia.maps.Map(document.getElementById("map"), {
   zoom: 11,
 });
 
-for (const p of points) {
+points.forEach((p, i) => {
   new geolonia.maps.Marker({
     position: { lat: p.lat, lng: p.lng },
     map,
     title: p.name,
+    label: String(i + 1),
   });
-}
+});
 ```
 
 </LiveCode>
 
 - **`Marker({ position, map, title })`**：`map` を渡すと、その場でマーカーが地図に取り付けられます。
+- **`label`**：マーカーのピンの丸の中に重ねて出す文字です。色や太さを変えるときは、`text`、`color`、`fontSize`、`fontWeight` などを持つオブジェクトで渡します（`label: { text: "1", fontWeight: "bold" }`）。既定の文字色は黒（`#000000`）です。既定のピンは丸の中が白いので、文字色を白にすると見えなくなります。
+- **`zIndex`**：マーカーどうしが重なったときの前後の順です。値が大きいマーカーほど手前に出ます。たとえば目立たせたい地点に `zIndex: 1` を渡すと、ほかのマーカーと重なっても隠れません。作ったあとで変えるときは `marker.setZIndex(1)` を呼びます。円などの図形にも同じ名前のオプションがあり、図形どうしの重なり順を決めます。
 - クリックでポップアップを出したい場合は、ループ内で `InfoWindow` とクリックリスナーを組み合わせます（→ [クリックでポップアップを出すには](/howto/popup-on-click/)）。
 
 </Lens>
@@ -145,7 +148,7 @@ createRoot(document.getElementById("root")).render(
 
 ## 結果
 
-上のコードは、それぞれのタブの下でそのまま動いています。一覧に入れた地点すべてにマーカーが立ちます。クリックするとそれぞれの名前がポップアップで開きます。
+上のコードは、それぞれのタブの下でそのまま動いています。一覧に入れた地点すべてにマーカーが立ちます。embed と react では、マーカーをクリックするとそれぞれの名前がポップアップで開きます。maps-suite の例では、マーカーにカーソルを重ねると名前が出ます。
 
 <Callout kind="warning" title="うまくいかないとき">
 - ピンが海に出る → 経度と緯度の取り違え。一覧の `lng` / `lat` を確認してください。
