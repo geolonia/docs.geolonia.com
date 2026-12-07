@@ -3707,7 +3707,7 @@ The allowed domains are set for environments commonly used during development an
 
 **Local development**
 
-- `http://localhost:<port>` and `http://127.0.0.1:<port>`, on any port
+- `http://localhost:<port>` and `http://127.0.0.1:<port>`, on any port number; the port cannot be omitted
 - Development domains such as `*.test`, `*.local` and `*.example`
 
 **Online editors and playgrounds**
