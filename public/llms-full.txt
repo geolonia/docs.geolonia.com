@@ -368,6 +368,10 @@ Publishing on your own domain requires issuing a **production API key**.
 2. Create a new key in the API key management screen.
 3. Register **the URL you will use**, for example `https://example.com`. Matching includes the scheme and the port, so `http://` and `https://` count as different values.
 
+### Using the key in development
+
+An issued API key renders maps not only on the URLs registered to it but also on the environments where the demo key works (such as `http://localhost:<port>`), so the same key works in development and production. Maps displayed on those environments are not counted as map displays and are not billed, even with an issued key. The conditions are under "Environments where map displays are not counted" (https://docs.geolonia.com/explanation/free-referers/).
+
 ### Rewriting the code
 
 Replace `YOUR-API-KEY` with the key you obtained. Nothing else changes.
@@ -773,6 +777,10 @@ Every code sample so far wrote `apiKey: "YOUR-API-KEY"`, the demo key, which wor
 2. Create a new key in the API key management screen.
 3. Register the URL you will use, including the scheme. Matching includes the scheme and the port.
 
+### Using the key in development
+
+An issued API key renders maps not only on the URLs registered to it but also on the environments where the demo key works (such as `http://localhost:<port>`), so the same key works in development and production. Maps displayed on those environments are not counted as map displays and are not billed, even with an issued key. The conditions are under "Environments where map displays are not counted" (https://docs.geolonia.com/explanation/free-referers/).
+
 ### Rewriting the code
 
 ```js
@@ -1143,6 +1151,12 @@ URL: https://docs.geolonia.com/tutorials/maps-react/publish/
 ### Demo key versus production key
 
 Every code sample so far wrote `apiKey="YOUR-API-KEY"`, the demo key. Publishing on your own domain requires issuing a production API key from https://app.geolonia.com/ and registering the URL, scheme included.
+
+### Using the key in development
+
+An issued API key renders maps not only on the URLs registered to it but also on the environments where the demo key works (such as `http://localhost:<port>`), so the same key works in development and production. Maps displayed on those environments are not counted as map displays and are not billed, even with an issued key. The conditions are under "Environments where map displays are not counted" (https://docs.geolonia.com/explanation/free-referers/).
+
+### Rewriting the code
 
 ```jsx
 <Map
@@ -3695,8 +3709,8 @@ The allowed domains are set for environments commonly used during development an
 
 **Local development**
 
-- `localhost` and `127.0.0.1`, on any port
-- Development domains such as `*.test`, `*.local` and `*.example`
+- `http://localhost:<port>` and `http://127.0.0.1:<port>`, on any port number except 80; on port 80 the browser drops the port from the URL, so it does not qualify. Use a port such as `8000` or `3000`
+- Development domains such as `*.test`, `*.local` and `*.example` (whether URLs with a port work differs by domain; check the complete list)
 
 **Online editors and playgrounds**
 
@@ -3715,6 +3729,16 @@ The allowed domains are set for environments commonly used during development an
 **A saved HTML file opened directly (`file://`, for example by double-clicking it) does not render a map with the demo key**, because it is not one of the allowed environments. Start a local server in the folder holding `index.html` and open it as `localhost`. With `python3 -m http.server`, open `http://localhost:8000/`; with `npx serve`, open the URL it prints on start. The steps are in embed Step 0.
 
 So pasting into CodePen, or deploying straight to GitHub Pages, Netlify or Vercel, displays a map for checking without waiting for a key.
+
+### Environments where map displays are not counted
+
+Maps displayed on the environments listed here are not counted as map displays (https://docs.geolonia.com/pricing/) and are not billed. This holds for issued API keys as well as the demo key. An issued key renders maps on these environments in addition to the URLs registered to it, so the same key works in development.
+
+For `localhost` and `127.0.0.1`, only URLs that start with `http://` and include a port number qualify.
+
+- A map shown on `http://localhost:8000` is not counted.
+- `https://localhost:8000` (scheme `https`) and `http://localhost` without a port do not show the map unless registered to the key; maps shown there after registering are counted.
+- A map shown on a staging environment on your own domain (such as `https://staging.my-company.co.jp`) registered to the key is counted.
 
 ### Production publishing needs a real key
 
@@ -4026,6 +4050,18 @@ The URL is still served and the map still shows, but the site should move to v5 
 ### Is a map that shows only an external map billed?
 
 No. A map display is counted when the map loads Geolonia tiles. A map drawn with an external style only, without loading Geolonia tiles, is not counted. An external style that loads Geolonia tiles inside it is counted.
+
+### In development (localhost), should I use the demo key or an issued API key?
+
+Either. An issued API key renders maps on the URLs registered to it and also on the environments where the demo key works (such as `http://localhost:<port>`), so the production key can be used in development as it is.
+
+### Are maps displayed in development counted as map displays?
+
+Maps displayed on the environments where the demo key works are not counted and not billed, even with an issued API key. For `localhost`, only URLs that start with `http://` and include a port number qualify. For example, a map shown on `http://localhost:8000` is not counted, but `https://localhost:8000` and `http://localhost` without a port (including port 80) do not show the map unless registered to the key, and maps shown there after registering are counted (https://docs.geolonia.com/explanation/free-referers/).
+
+### Is there any downside to using an issued API key everywhere?
+
+Not as long as it is used on environments where the demo key works. Using the same key in development and production means no key swap when publishing, and avoids publishing with `YOUR-API-KEY` left in place so that the map does not show. However, maps displayed on a staging environment on your own domain (such as `https://staging.my-company.co.jp`) registered to the key are counted.
 
 ---
 
