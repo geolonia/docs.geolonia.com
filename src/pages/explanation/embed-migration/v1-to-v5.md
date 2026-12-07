@@ -64,7 +64,7 @@ v1 と同じ見た目を保ちたいときは、`data-style="geolonia/basic-v1"`
 | `geolonia.setRTLTextPlugin()` にコールバックを渡す | コールバックが呼ばれない。エラーも出ない | 戻り値の `Promise` を `then` で受け取る |
 | `map.on()` の戻り値に続けて `.on()` を呼ぶ | `map.on(...).on is not a function` のエラーになる | `map.on()` を 1 回ずつ呼ぶ |
 | 地図のオプションに `preserveDrawingBuffer` を直接書く | 無視される | `canvasContextAttributes: { preserveDrawingBuffer: true }` の中に書く |
-| `map.setCooperativeGestures()`、`map.getCooperativeGestures()` を呼ぶ | メソッドが無い | `map.cooperativeGestures.enable()`、`disable()` を使う |
+| `map.setCooperativeGestures()`、`map.getCooperativeGestures()` を呼ぶ | メソッドが無い | 切り替えは `map.cooperativeGestures.enable()`、`disable()`、状態の確認は `map.cooperativeGestures.isEnabled()` を使う |
 
 クラスタをクリックして拡大する処理の書き換えは、たとえば次のとおりです。クラスタを描くレイヤーの ID を `clusters`、GeoJSON のソースの ID を `points` としています。
 

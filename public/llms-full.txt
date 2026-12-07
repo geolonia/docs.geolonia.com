@@ -3935,7 +3935,7 @@ Earlier documentation pointed to `https://cdn.geolonia.com/v1/embed`. That URL i
 - Attributes added in v6 (`data-choropleth`, `data-heatmap`, `data-extrusion`, `data-mask`, `data-raster-tiles`, `data-projection` and others) do not work in v5.
 - `data-api-url`, which changes the Geolonia API endpoint, works in v5 but is ignored in v6.
 
-Choose v6 if every environment that views the map has WebGL 2; the how-to examples in this documentation are written for v6 and use attributes added in v6. Choose v5 if the map may be viewed from environments without WebGL 2, such as old browsers or virtual machines without a GPU (v5 still needs WebGL 1), or if the site sets `data-api-url` and must keep using that endpoint. Opening https://get.webgl.org/webgl2/ in a browser shows whether it supports WebGL 2.
+Choose v6 if every environment that views the map has WebGL 2 and the site does not change the Geolonia API endpoint with `data-api-url`; the how-to examples in this documentation are written for v6 and use attributes added in v6. Choose v5 if the map may be viewed from environments without WebGL 2, such as old browsers or virtual machines without a GPU (v5 still needs WebGL 1), or if the site sets `data-api-url` and must keep using that endpoint. Opening https://get.webgl.org/webgl2/ in a browser shows whether it supports WebGL 2.
 
 ---
 
@@ -3950,7 +3950,7 @@ URL: https://docs.geolonia.com/explanation/embed-migration/v1-to-v5/ and https:/
    - A callback passed to `geolonia.setRTLTextPlugin()` is no longer called and no error is raised; use the returned `Promise`.
    - `map.on()` no longer returns the map, so `map.on(...).on(...)` throws; call `map.on()` separately.
    - `preserveDrawingBuffer` written directly in the map options is ignored; put it in `canvasContextAttributes`.
-   - `map.setCooperativeGestures()` and `map.getCooperativeGestures()` are gone; use `map.cooperativeGestures.enable()` and `disable()`.
+   - `map.setCooperativeGestures()` and `map.getCooperativeGestures()` are gone; use `map.cooperativeGestures.enable()` and `disable()` to switch it, and `map.cooperativeGestures.isEnabled()` to read its state.
    - v6 only: `GeoJSONSource.setData()` returns a `Promise`, so chaining another call on it throws; `map.transform` is `undefined`, so use public methods such as `map.getZoom()`; and, per the MapLibre GL JS changelog, adding an image in a `styleimagemissing` listener no longer supplies it, so use `map.setMissingStyleImageResolver()`.
    For other MapLibre GL JS features, check the items marked with ⚠️ in the MapLibre GL JS changelog for 4.0.0, 5.0.0 and (for v6) 6.0.0.
 4. After moving, open the page and check that the map shows and can be zoomed and panned, that markers, popups and GeoJSON appear where they did in v1, that interactions written in JavaScript, such as clicks and cluster zooming, behave as in v1, and that the console shows no errors. Some changes, such as callbacks that are no longer called, fail without an error, so operate the map rather than only reading the console. Check in the browsers and devices that viewers use.
@@ -4004,7 +4004,7 @@ Yes, including for commercial purposes and without asking for permission, as lon
 
 ### May a site keep using `https://cdn.geolonia.com/v1/embed`?
 
-The URL is still served and the map still shows, but the site should move to v5 or v6. MapLibre GL JS 3, which v1 uses, no longer receives updates, so bugs and security problems found in it from now on will not be fixed. Move to v5 if the map may be viewed from environments without WebGL 2, otherwise to v6. Attributes added in v6, such as `data-choropleth`, do not work in v5. In most cases replacing the script URL is enough (https://docs.geolonia.com/explanation/embed-migration/).
+The URL is still served and the map still shows, but the site should move to v5 or v6. MapLibre GL JS 3, which v1 uses, no longer receives updates, so bugs and security problems found in it from now on will not be fixed. Move to v5 if the map may be viewed from environments without WebGL 2, or if the site must keep the endpoint set with `data-api-url`; otherwise move to v6. Attributes added in v6, such as `data-choropleth`, do not work in v5. In most cases replacing the script URL is enough (https://docs.geolonia.com/explanation/embed-migration/).
 
 ### Is a map that shows only an external map billed?
 
