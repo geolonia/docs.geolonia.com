@@ -1,0 +1,106 @@
+---
+layout: ../../../layouts/DocLayout.astro
+title: Embed v1 から v6 に移る
+description: Embed API v1 で作った地図を v6 に移す手順と、移ったあとに変わる点です。
+page: explanation
+badge: explanation
+---
+
+Embed API v1 で作った地図を v6 に移す手順です。v5 と v6 のどちらに移るかは、[Embed v1 からの移行](/explanation/embed-migration/)で決めてください。
+
+v6 は WebGL 2 を使えないブラウザでは地図を表示せず、「地図を表示できませんでした」という案内を出します。地図を見る人の環境に、WebGL 2 は使えず WebGL 1 なら使えるものが含まれるなら、[v5 に移って](/explanation/embed-migration/v1-to-v5/)ください。選び方は [Embed v1 からの移行](/explanation/embed-migration/)にあります。
+
+## 1. script タグの URL を置き換える
+
+Embed API を読み込んでいる `<script>` タグの URL を置き換えます。API キーの部分はそのまま残します。
+
+変更前:
+
+```html
+<script src="https://cdn.geolonia.com/v1/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+変更後:
+
+```html
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+URL の形が v1 と違います。`https://cdn.geolonia.com/v6/embed` ではないので注意してください。
+
+地図を表示する要素（`class="geolonia"` の要素）と `data-*` 属性は、書き換えなくてかまいません。v1 で使えた `data-*` 属性は、`data-api-url` を除いて v6 でも使えます。`data-api-url` を指定していても、v6 は既定の接続先を使います。`data-api-url` で接続先を変えていて、その接続先を使い続ける必要があるなら、[v5 に移って](/explanation/embed-migration/v1-to-v5/)ください。
+
+## 2. 地図の見た目の変化を確かめる
+
+`data-style` を指定していない地図は、見た目が変わります。v1 の既定のスタイルは `geolonia/basic-v1`、v6 の既定のスタイルは `geolonia/basic-v2` です。配色は同じですが、参照しているベクトルタイルが違うため、表示される施設のアイコンやラベルが変わります。
+
+v1 と同じ見た目を保ちたいときは、`data-style="geolonia/basic-v1"` を指定します。
+
+```html
+<div class="geolonia" data-lat="35.681236" data-lng="139.767125" data-zoom="14"
+     data-style="geolonia/basic-v1"></div>
+```
+
+ただし `geolonia/basic-v1` は非推奨のスタイルです。特に理由がなければ、指定せずに `geolonia/basic-v2` を使ってください。スタイルの違いは [Geolonia Maps のスタイル一覧](/explanation/styles/)で見比べられます。
+
+`data-style` にスタイルを指定している地図は、指定したスタイルのまま表示されます。
+
+## 3. JavaScript から操作している場合
+
+`new geolonia.Map()` で地図を作り、JavaScript からマーカーやレイヤーを追加しているときは、そのコードも確かめてください。v6 の Embed API が使う MapLibre GL JS は 6 系で、v1 の 3 系から大きく上がっています。
+
+次の書き方は、v1 のコードを書き換えずに v6 で動くことを確かめています。
+
+- `new geolonia.Map()` で地図を作り、`load` イベントで処理を始める
+- `geolonia.Marker` と `geolonia.Popup` でマーカーとポップアップを置く
+- `map.addSource()` と `map.addLayer()` で GeoJSON を重ねる
+- `map.loadImage()` をコールバックの形で呼ぶ
+
+次の書き方は、v6 では書き換えが必要です。いずれも v1 と v6 で実際に動かして確かめています。
+
+| v1 での書き方 | v6 で起きること | 書き換え |
+| --- | --- | --- |
+| `getClusterExpansionZoom`、`getClusterChildren`、`getClusterLeaves` にコールバックを渡す | コールバックが呼ばれない。エラーも出ない | 戻り値の `Promise` を `then` で受け取る |
+| `geolonia.setRTLTextPlugin()` にコールバックを渡す | コールバックが呼ばれない。エラーも出ない | 戻り値の `Promise` を `then` で受け取る |
+| `map.on()` の戻り値に続けて `.on()` を呼ぶ | `map.on(...).on is not a function` のエラーになる | `map.on()` を 1 回ずつ呼ぶ |
+| 地図のオプションに `preserveDrawingBuffer` を直接書く | 無視される | `canvasContextAttributes: { preserveDrawingBuffer: true }` の中に書く |
+| `map.setCooperativeGestures()`、`map.getCooperativeGestures()` を呼ぶ | メソッドが無い | 切り替えは `map.cooperativeGestures.enable()`、`disable()`、状態の確認は `map.cooperativeGestures.isEnabled()` を使う |
+| `GeoJSONSource.setData()` の戻り値に続けて別のメソッドを呼ぶ | 戻り値が `Promise` になり、エラーになる | `setData()` を 1 回ずつ呼ぶ |
+| `map.transform` を読む | `undefined` になる | `map.getZoom()`、`map.getCenter()` などの公開メソッドを使う |
+
+クラスタをクリックして拡大する処理の書き換えは、たとえば次のとおりです。クラスタを描くレイヤーの ID を `clusters`、GeoJSON のソースの ID を `points` としています。
+
+```js
+map.on('click', 'clusters', (e) => {
+  const feature = e.features[0];
+  const clusterId = feature.properties.cluster_id;
+  const source = map.getSource('points');
+
+  // 変更前（v1）
+  // source.getClusterExpansionZoom(clusterId, (err, zoom) => {
+  //   map.easeTo({ center: feature.geometry.coordinates, zoom });
+  // });
+
+  // 変更後
+  source.getClusterExpansionZoom(clusterId).then((zoom) => {
+    map.easeTo({ center: feature.geometry.coordinates, zoom });
+  });
+});
+```
+
+このほか v6 では、`styleimagemissing` イベントのリスナーで画像を追加しても、足りない画像は補われなくなりました。代わりに `map.setMissingStyleImageResolver()` を使います（MapLibre GL JS の変更履歴による）。
+
+これ以外の MapLibre GL JS の機能を使っている場合は、MapLibre GL JS の[変更履歴](https://github.com/maplibre/maplibre-gl-js/blob/main/CHANGELOG.md)で、4.0.0、5.0.0、6.0.0 の「⚠️」の付いた項目を確かめてください。
+
+## 4. 移ったあとに確かめる
+
+ページを開いて、次の点を確かめます。
+
+- 地図が表示され、拡大と縮小、移動ができる
+- マーカー、ポップアップ、GeoJSON のデータが v1 のときと同じ場所に出る
+- クリックやクラスタの拡大など、JavaScript で書いた操作が v1 のときと同じように動く
+- ブラウザの開発者ツールのコンソールに、エラーが出ていない
+
+コールバックが呼ばれなくなる変更のように、エラーを出さずに動かなくなるものがあります。コンソールを見るだけでなく、操作して確かめてください。
+
+地図を見る人が使うブラウザと端末でも、同じように確かめてください。

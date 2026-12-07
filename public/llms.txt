@@ -70,6 +70,9 @@ For full documentation content, see: https://docs.geolonia.com/llms-full.txt
 - [Environments Where the Demo Key Works](https://docs.geolonia.com/explanation/free-referers/): Which hosts render maps without issuing a key
 - [What the Geolonia CLI Is](https://docs.geolonia.com/explanation/cli/): Installing, logging in, the full command list and where credentials live
 - [What Geolonia Agent Skills Is](https://docs.geolonia.com/explanation/agent-skills/): The Claude Code plugin that teaches coding agents how to write Geolonia Maps code
+- [Migrating from Embed v1](https://docs.geolonia.com/explanation/embed-migration/): Why sites still loading `https://cdn.geolonia.com/v1/embed` should move, and how to choose between v5 (falls back to WebGL 1) and v6 (requires WebGL 2, adds attributes such as `data-choropleth`)
+- [Moving from Embed v1 to v5](https://docs.geolonia.com/explanation/embed-migration/v1-to-v5/): Replace the script URL, check the default style change, and rewrite JavaScript that relies on MapLibre GL JS 3 behaviour such as cluster callbacks
+- [Moving from Embed v1 to v6](https://docs.geolonia.com/explanation/embed-migration/v1-to-v6/): The same steps for v6, which shows a message instead of the map where WebGL 2 is unavailable, ignores `data-api-url`, and also changes `setData()` and `map.transform`
 - [Usage Rules](https://docs.geolonia.com/explanation/usage-rules/): What support covers, which attribution to show, and when screenshots of the map may be published
 - [FAQ](https://docs.geolonia.com/explanation/faq/): Short answers on support scope, attribution, screenshots, and maps that are not counted for billing
 

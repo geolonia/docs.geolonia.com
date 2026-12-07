@@ -140,6 +140,9 @@ const EXPLANATION_PAGES: [string, string][] = [
   ['free-referers', 'デモキーで無料で試せる環境'],
   ['cli', 'Geolonia CLI とは'],
   ['agent-skills', 'Geolonia Agent Skills とは'],
+  ['embed-migration', 'Embed v1 からの移行'],
+  ['embed-migration/v1-to-v5', 'Embed v1 から v5 に移る'],
+  ['embed-migration/v1-to-v6', 'Embed v1 から v6 に移る'],
   ['usage-rules', '利用のルール'],
   ['faq', 'よくある質問'],
 ];
