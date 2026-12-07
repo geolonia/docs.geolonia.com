@@ -3709,7 +3709,7 @@ The allowed domains are set for environments commonly used during development an
 
 **Local development**
 
-- `http://localhost:<port>` and `http://127.0.0.1:<port>`, on any port number; the port cannot be omitted
+- `http://localhost:<port>` and `http://127.0.0.1:<port>`, on any port number except 80; on port 80 the browser drops the port from the URL, so it does not qualify. Use a port such as `8000` or `3000`
 - Development domains such as `*.test`, `*.local` and `*.example` (whether URLs with a port work differs by domain; check the complete list)
 
 **Online editors and playgrounds**
@@ -4057,7 +4057,7 @@ Either. An issued API key renders maps on the URLs registered to it and also on 
 
 ### Are maps displayed in development counted as map displays?
 
-Maps displayed on the environments where the demo key works are not counted and not billed, even with an issued API key. For `localhost`, only URLs that start with `http://` and include a port number qualify. For example, a map shown on `http://localhost:8000` is not counted, but `https://localhost:8000` and `http://localhost` without a port do not show the map unless registered to the key, and maps shown there after registering are counted (https://docs.geolonia.com/explanation/free-referers/).
+Maps displayed on the environments where the demo key works are not counted and not billed, even with an issued API key. For `localhost`, only URLs that start with `http://` and include a port number qualify. For example, a map shown on `http://localhost:8000` is not counted, but `https://localhost:8000` and `http://localhost` without a port (including port 80) do not show the map unless registered to the key, and maps shown there after registering are counted (https://docs.geolonia.com/explanation/free-referers/).
 
 ### Is there any downside to using an issued API key everywhere?
 
