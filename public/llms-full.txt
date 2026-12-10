@@ -3236,7 +3236,7 @@ Match zoom to `point.level`. Zooming to level 18 on the coordinates of a municip
 
 ### embed
 
-embed uses the address plugin `plugins/address.js` (embed 6.2.0 or later). Writing the typed address into the map element's `data-address` moves the map to that place and puts a marker there.
+embed uses the address plugin `plugins/address.js` (embed 6.2.0 or later). Writing the typed address into the map element's `data-address` moves the map to that place and puts a marker there. No submit button is needed: as the user types, the map closes in from prefecture to municipality to town.
 
 ```html
 <!doctype html>
@@ -3246,18 +3246,15 @@ embed uses the address plugin `plugins/address.js` (embed 6.2.0 or later). Writi
     <style>
       body { margin: 0; font: 14px/1.6 system-ui, sans-serif; }
       #wrap { display: flex; flex-direction: column; height: 100vh; }
-      #search { display: flex; gap: 6px; padding: 8px; }
-      #q { flex: 1; padding: 6px 8px; }
+      #q { margin: 8px; padding: 6px 8px; font-size: 16px; }
       #note { padding: 0 8px 8px; color: #555; }
       #map { flex: 1; }
     </style>
   </head>
   <body>
     <div id="wrap">
-      <form id="search">
-        <input id="q" aria-label="住所" value="東京都千代田区大手町1-1-1">
-        <button type="submit">検索</button>
-      </form>
+      <input id="q" type="search" aria-label="住所" value="東京都千代田区大手町1-1-1"
+             placeholder="住所を入力（例: 東京都台東区上野公園）" autocomplete="off">
       <div id="note" role="status">検索中…</div>
       <div id="map" class="geolonia" data-address="東京都千代田区大手町1-1-1"></div>
     </div>
@@ -3265,6 +3262,7 @@ embed uses the address plugin `plugins/address.js` (embed 6.2.0 or later). Writi
     <script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
     <script src="https://cdn.geolonia.com/embed/v6/plugins/address.js"></script>
     <script>
+      const input = document.getElementById("q");
       const map = document.getElementById("map");
       const note = document.getElementById("note");
       const MESSAGES = {
@@ -3273,25 +3271,20 @@ embed uses the address plugin `plugins/address.js` (embed 6.2.0 or later). Writi
         error: "住所データを取得できませんでした。",
       };
 
-      let waiting = true; // 初期値の住所の結果を待っている
-
-      document.getElementById("search").addEventListener("submit", (event) => {
-        event.preventDefault();
-        const address = document.getElementById("q").value.trim();
-        if (!address) {
-          waiting = false; // 検索中の結果が届いても、この案内を上書きしない
-          note.textContent = "住所を入力してください。";
-          return;
-        }
-        waiting = true;
-        note.textContent = "検索中…";
-        map.setAttribute("data-address", address);
+      // 入力が 250 ミリ秒止まったら、その住所を data-address に書き込む
+      let timer;
+      input.addEventListener("input", () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          const address = input.value.trim();
+          // 空なら案内も消す。最初の結果が届く前に空にすると、結果の属性が変わらないため
+          note.textContent = address ? "検索中…" : "";
+          map.dataset.address = address;
+        }, 250);
       });
 
-      // 検索の結果は data-address-status に書かれる
+      // 検索の結果は data-address-status に書かれる（空にすると消える）
       new MutationObserver(() => {
-        if (!waiting) return;
-        waiting = false;
         note.textContent = MESSAGES[map.dataset.addressStatus] ?? "";
       }).observe(map, { attributes: true, attributeFilter: ["data-address-status"] });
     </script>
@@ -3299,10 +3292,11 @@ embed uses the address plugin `plugins/address.js` (embed 6.2.0 or later). Writi
 </html>
 ```
 
+- **Waiting before writing**: writing on every keystroke searches every time. The code above writes after typing pauses for 250 milliseconds. When the value changes in quick succession, only the result for the last value written appears on the map.
 - **`data-address`**: when it changes, the plugin reads the address and moves the map there. It fills the area the address was read down to (prefecture, municipality, or town) and, when the address was read down to the town, also puts a marker. The marker is moved, not added, so searches do not pile up markers.
 - **`data-address-status`**: the result is written as `ok` (found), `not-found`, or `error` (the address data could not be fetched). The code above watches this attribute with `MutationObserver` and shows the result.
-- **When not found**: the map does not move, and the previous area and marker stay.
-- **Empty input**: an empty `data-address` removes the marker and area, and returns to the whole of Japan if an address has moved the map before. The code above does not write an empty value; it shows a message instead, and a pending search result does not overwrite that message.
+- **When not found**: the map does not move, and the previous area and marker stay. Until the prefecture name is complete (such as "神奈") nothing is found; once the prefecture name is typed, its area appears.
+- **Empty input**: clearing the input also clears `data-address`, which removes the marker and area, and returns to the whole of Japan if an address has moved the map before. The code above also clears the message when it writes an empty value.
 
 The details of `data-address` are in "Show a Map at an Address" (https://docs.geolonia.com/howto/show-address/). You can also load NJA yourself and call `normalize()`; then read the values described under "What comes back" and move the map yourself.
 
