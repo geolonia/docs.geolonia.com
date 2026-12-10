@@ -16,6 +16,7 @@ quadrant: Diátaxis / 仕事 × 行動
 
 ## 基本
 
+- [住所を指定して地図を表示するには](/howto/show-address/)
 - [マーカーを複数置くには](/howto/multiple-markers/)
 - [クリックでポップアップを出すには](/howto/popup-on-click/)
 - [外部データ（GeoJSON）を地図に読み込むには](/howto/geojson-data/)
