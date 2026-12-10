@@ -150,7 +150,7 @@ createRoot(document.getElementById("root")).render(<App />);
 
 - **`address`**：地図の場所にする住所です。`center` とは同時に使えません（TypeScript では型のエラーになります）。値を変えると、新しい住所へ移動します。
 - **`zoom`**：渡さなければ、都道府県から町丁・字までは読めた範囲に地図を合わせ、番地の位置が分かるときはその位置に寄ります。渡すと、その位置をそのズームで表示します。
-- **`onGeocode` と `onGeocodeError`**：住所が見つかったときと、見つからなかったときに呼ばれます。見つからなかったときも地図は動かず、前の住所の範囲とマーカーが残ります。
+- **`onGeocode` と `onGeocodeError`**：`onGeocode` は住所が見つかったときに呼ばれます。`onGeocodeError` は、住所が見つからなかったとき（`code` が `ZERO_RESULTS`）と、住所データを取得できなかったとき（`ERROR`）に呼ばれます。どちらの場合も地図は動かず、前の住所の範囲とマーカーが残ります。
 - **`addressArea` と `addressMarker`**：範囲の塗りとマーカーは、どちらも既定で表示します。表示しないときは `addressArea={false}`、`addressMarker={false}` を渡します。
 
 </Lens>

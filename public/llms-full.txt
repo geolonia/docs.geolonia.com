@@ -1361,7 +1361,7 @@ createRoot(document.getElementById("root")).render(<App />);
 
 - **`address`**: the address to show. It cannot be used with `center` (a type error in TypeScript). Changing it moves the map to the new address.
 - **`zoom`**: without it, the map fits the area that was read for a prefecture, municipality or town, and goes to the position when the position of the house number is known; with it, the position is shown at that zoom.
-- **`onGeocode` and `onGeocodeError`**: called when the address is found and when it is not. When it is not found, the map does not move and the previous area and marker stay.
+- **`onGeocode` and `onGeocodeError`**: `onGeocode` is called when the address is found. `onGeocodeError` is called when it is not found (`code` `ZERO_RESULTS`) and when the address data could not be fetched (`ERROR`). In both cases the map does not move and the previous area and marker stay.
 - **`addressArea` and `addressMarker`**: both the filled area and the marker are shown by default; pass `addressArea={false}` or `addressMarker={false}` to leave them out.
 
 ### maps-suite
