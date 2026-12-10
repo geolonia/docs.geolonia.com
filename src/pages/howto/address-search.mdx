@@ -53,7 +53,7 @@ await normalize("東京都台東区上野公園7-7");
 住所を入力して検索すると、その場所へ地図が移動してマーカーが立ちます。
 
 <Lens name="embed">
-embed では、住所のプラグイン `plugins/address.js` を使います。検索欄に入力された住所を、地図の要素の `data-address` に書き込むだけで、地図がその場所へ移動してマーカーが立ちます。embed 6.2.0 以降で使えます。
+embed では、住所のプラグイン `plugins/address.js` を使います。検索欄に入力された住所を、地図の要素の `data-address` に書き込むだけで、地図がその場所へ移動してマーカーが立ちます。送信ボタンは要りません。入力に合わせて、地図が都道府県、市区町村、町丁・字と寄っていきます。embed 6.2.0 以降で使えます。
 
 <LiveCode title="embed で住所を検索する" height={420}>
 
@@ -65,18 +65,15 @@ embed では、住所のプラグイン `plugins/address.js` を使います。�
     <style>
       body { margin: 0; font: 14px/1.6 system-ui, sans-serif; }
       #wrap { display: flex; flex-direction: column; height: 100vh; }
-      #search { display: flex; gap: 6px; padding: 8px; }
-      #q { flex: 1; padding: 6px 8px; }
+      #q { margin: 8px; padding: 6px 8px; font-size: 16px; }
       #note { padding: 0 8px 8px; color: #555; }
       #map { flex: 1; }
     </style>
   </head>
   <body>
     <div id="wrap">
-      <form id="search">
-        <input id="q" aria-label="住所" value="東京都千代田区大手町1-1-1">
-        <button type="submit">検索</button>
-      </form>
+      <input id="q" type="search" aria-label="住所" value="東京都千代田区大手町1-1-1"
+             placeholder="住所を入力（例: 東京都台東区上野公園）" autocomplete="off">
       <div id="note" role="status">検索中…</div>
       <div id="map" class="geolonia" data-address="東京都千代田区大手町1-1-1"></div>
     </div>
@@ -84,6 +81,7 @@ embed では、住所のプラグイン `plugins/address.js` を使います。�
     <script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
     <script src="https://cdn.geolonia.com/embed/v6/plugins/address.js"></script>
     <script>
+      const input = document.getElementById("q");
       const map = document.getElementById("map");
       const note = document.getElementById("note");
       const MESSAGES = {
@@ -92,25 +90,17 @@ embed では、住所のプラグイン `plugins/address.js` を使います。�
         error: "住所データを取得できませんでした。",
       };
 
-      let waiting = true; // 初期値の住所の結果を待っている
-
-      document.getElementById("search").addEventListener("submit", (event) => {
-        event.preventDefault();
-        const address = document.getElementById("q").value.trim();
-        if (!address) {
-          waiting = false; // 検索中の結果が届いても、この案内を上書きしない
-          note.textContent = "住所を入力してください。";
-          return;
-        }
-        waiting = true;
-        note.textContent = "検索中…";
-        map.setAttribute("data-address", address);
+      // 入力が 250 ミリ秒止まったら、その住所を data-address に書き込む
+      let timer;
+      input.addEventListener("input", () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          map.dataset.address = input.value.trim();
+        }, 250);
       });
 
-      // 検索の結果は data-address-status に書かれる
+      // 検索の結果は data-address-status に書かれる（空にすると消える）
       new MutationObserver(() => {
-        if (!waiting) return;
-        waiting = false;
         note.textContent = MESSAGES[map.dataset.addressStatus] ?? "";
       }).observe(map, { attributes: true, attributeFilter: ["data-address-status"] });
     </script>
@@ -120,10 +110,11 @@ embed では、住所のプラグイン `plugins/address.js` を使います。�
 
 </LiveCode>
 
+- **入力を待ってから書き込む**：1 文字ごとに書き込むと、そのたびに住所を検索します。上のコードは、入力が 250 ミリ秒止まってから書き込みます。続けて書き換えたときは、最後に書き込んだ住所の結果だけが地図に出ます。
 - **`data-address`**：書き換えると、プラグインが住所を読み、地図をその場所へ動かします。読めたところまでの範囲（都道府県、市区町村、町丁・字）を塗り、町丁・字まで読めたときはマーカーも立てます。マーカーは付け替えられるので、検索のたびに増えることはありません。
 - **`data-address-status`**：検索の結果が、`ok`（見つかった）、`not-found`（見つからなかった）、`error`（住所データを取得できなかった）のどれかで書かれます。上のコードは `MutationObserver` でこの属性の変化を受け取り、結果を表示しています。
-- **見つからなかったとき**：地図は動かず、前の住所の範囲とマーカーが残ります。
-- **空の入力**：`data-address` を空にすると、マーカーと範囲が消え、住所で地図が動いたあとなら日本全体の表示に戻ります。上のコードでは、空のときは書き込まずにメッセージを出し、検索中の結果が届いてもそのメッセージを上書きしないようにしています。
+- **見つからなかったとき**：地図は動かず、前の住所の範囲とマーカーが残ります。入力の途中（「東京都台」など）では見つからないことがありますが、そのまま入力を続ければ次の結果で地図が動きます。
+- **空の入力**：入力欄を空にすると `data-address` も空になり、マーカーと範囲が消えます。住所で地図が動いたあとなら、日本全体の表示に戻ります。`data-address-status` も消えるので、案内も空になります。
 
 `data-address` の詳しい動きは、[住所を指定して地図を表示するには](/howto/show-address/)にあります。NJA を自分で読み込んで `normalize()` を呼ぶこともできます。そのときは、下の「返ってくるもの」の値を見て、地図を自分で動かします。
 
@@ -301,7 +292,7 @@ async function search(map, address) {
 
 ## 結果
 
-上のコードは、それぞれのタブの下でそのまま動いています。初期値のまま検索すると大手町へ、`東京都台東区上野公園7-7` に書き換えると番地の位置まで寄ります。react タブは入力欄が空で始まるので、`東京都千代田区大手町1-1-1` を入力して検索してください。embed タブは、ページを開いた時点で初期値の住所を表示しています。
+上のコードは、それぞれのタブの下でそのまま動いています。初期値のまま検索すると大手町へ、`東京都台東区上野公園7-7` に書き換えると番地の位置まで寄ります。react タブは入力欄が空で始まるので、`東京都千代田区大手町1-1-1` を入力して検索してください。embed タブは、ページを開いた時点で初期値の住所を表示し、入力欄を書き換えると、送信しなくても地図が動きます。
 
 react タブでは、前者は `位置情報レベル 3`、後者は `位置情報レベル 8` と出ます。suite タブでは位置情報レベルの代わりに、前者は `APPROXIMATE`、後者は `ROOFTOP` と出ます。同じ「番地まで書いた住所」でも、返る座標の細かさは違います。embed タブでは、前者は町丁・字の範囲を塗って代表点に、後者は番地の位置にマーカーが立ちます。
 
