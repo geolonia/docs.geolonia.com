@@ -136,7 +136,7 @@ Since no place is specified, the map shows the whole world. If you can drag with
 
 **The attributes you can write**
 
-Place and appearance come from `data-*` attributes on the `div`, introduced one at a time over the following steps. The full list with defaults is the `EmbedAttributes` type in the reference: https://docs.geolonia.com/reference/embed/TypeAlias.EmbedAttributes/
+Place and appearance come from `data-*` attributes on the `div`, introduced one at a time over the following steps. The list with defaults, excluding plugin attributes such as `data-address`, is the `EmbedAttributes` type in the reference: https://docs.geolonia.com/reference/embed/TypeAlias.EmbedAttributes/
 
 ---
 
@@ -167,8 +167,8 @@ Instead of latitude and longitude, the place can be an address. Write it in `dat
 <script src="https://cdn.geolonia.com/embed/v6/plugins/address.js"></script>
 ```
 
-- **`data-address`**: the address to show. The value above is Tokyo Tower's address. The map fills the area the address was read down to (prefecture, municipality, or town) and fits the view to it. When the address was read down to the town, a marker is placed too, and when it was read down to the house number, the map goes to that position.
-- **`data-zoom`**: without it, the zoom fits the area of the address (zoom 18 when the house number was read).
+- **`data-address`**: the address to show. The value above is Tokyo Tower's address. The map fills the area the address was read down to (prefecture, municipality, or town) and fits the view to it. When the address was read down to the town, a marker is placed too, and when the position of the house number is known, the map goes to that position.
+- **`data-zoom`**: without it, the zoom fits the area of the address (zoom 18 when the position of the house number is known).
 
 When both an address and latitude/longitude are written, latitude/longitude wins. The rest of this step uses latitude and longitude; addresses are covered in "Show a Map at an Address" (https://docs.geolonia.com/howto/show-address/).
 
@@ -932,8 +932,8 @@ Instead of `center`, the place can be an address, passed as `address`.
 />
 ```
 
-- **`address`**: the address to show. The value above is Tokyo Tower's address. The map fills the area the address was read down to (prefecture, municipality, or town) and fits the view to it. When the address was read down to the town, a marker is placed too, and when it was read down to the house number, the map goes to that position. It cannot be used with `center`.
-- **`zoom`**: without it, the map fits the area of the address (when the house number was read, it goes to that position).
+- **`address`**: the address to show. The value above is Tokyo Tower's address. The map fills the area the address was read down to (prefecture, municipality, or town) and fits the view to it. When the address was read down to the town, a marker is placed too, and when the position of the house number is known, the map goes to that position. It cannot be used with `center`.
+- **`zoom`**: without it, the map fits the area of the address (when the position of the house number is known, it goes to that position).
 
 The rest of this step uses `center`; addresses are covered in "Show a Map at an Address" (https://docs.geolonia.com/howto/show-address/).
 
@@ -1272,7 +1272,7 @@ Recipes for the preparation that happens before the map-drawing code, run from t
 
 URL: https://docs.geolonia.com/howto/show-address/
 
-The place of a map can be a Japanese address instead of latitude and longitude. In embed, write it in the `data-address` attribute; in maps-react, pass it as `address` on `<Map>`. There is no need to look up coordinates. The address is shown as finely as it could be read: for a prefecture or municipality the map fills that area and fits to it; when the address was read down to the town (町丁・字), the map fills the area and also places a marker; when it was read down to the house number, the marker is at that position and the map goes there. To move the map to an address typed by the user, see "Search by Address and Show That Place" (https://docs.geolonia.com/howto/address-search/).
+The place of a map can be a Japanese address instead of latitude and longitude. In embed, write it in the `data-address` attribute; in maps-react, pass it as `address` on `<Map>`. There is no need to look up coordinates. The address is shown as finely as it could be read: for a prefecture or municipality the map fills that area and fits to it; when the address was read down to the town (町丁・字), the map fills the area and also places a marker; when the position of the house number is known, the marker is at that position and the map goes there; without it, the town's representative point is used. To move the map to an address typed by the user, see "Search by Address and Show That Place" (https://docs.geolonia.com/howto/address-search/).
 
 ### embed
 
@@ -1299,7 +1299,7 @@ Load the address plugin `plugins/address.js` after embed, with a plain `<script>
 
 - **`data-address`**: the address to show, written instead of `data-lat` and `data-lng`. When both are written, `data-lat` and `data-lng` win and `data-address` is ignored.
 - **`plugins/address.js`**: the plugin that reads the address. Without it, `data-address` does nothing. Loaded with `async`, it may not run on a map created before it.
-- **`data-zoom`**: without it, the zoom fits the area that was read for a prefecture, municipality or town, and goes to the position at zoom 18 when the house number was read. With a number, that zoom is used.
+- **`data-zoom`**: without it, the zoom fits the area that was read for a prefecture, municipality or town, and goes to the position at zoom 18 when the position of the house number is known. With a number, that zoom is used.
 - **Markers and popups**: `data-marker`, `data-marker-color`, `data-custom-marker` and HTML inside the element (the popup) work as with `data-lat` and `data-lng`. For a prefecture or municipality only, no marker is placed and only the area is filled.
 
 Changing `data-address` from JavaScript moves the map to the new address with an animation. The result is written to the same element's `data-address-status` as `ok`, `not-found`, or `error` (the address data could not be fetched).
@@ -1347,7 +1347,10 @@ function App() {
         address={address}
         containerStyle={{ flex: 1 }}
         onGeocode={(result) => setNote(result.address)}
-        onGeocodeError={() => setNote("住所を特定できませんでした。")}
+        onGeocodeError={(error) =>
+          setNote(error.code === "ERROR"
+            ? "住所データを取得できませんでした。"
+            : "住所を特定できませんでした。")}
       />
     </div>
   );
@@ -1357,7 +1360,7 @@ createRoot(document.getElementById("root")).render(<App />);
 ```
 
 - **`address`**: the address to show. It cannot be used with `center` (a type error in TypeScript). Changing it moves the map to the new address.
-- **`zoom`**: without it, the map fits the area that was read for a prefecture, municipality or town, and goes to the position when the house number was read; with it, the position is shown at that zoom.
+- **`zoom`**: without it, the map fits the area that was read for a prefecture, municipality or town, and goes to the position when the position of the house number is known; with it, the position is shown at that zoom.
 - **`onGeocode` and `onGeocodeError`**: called when the address is found and when it is not. When it is not found, the map does not move and the previous area and marker stay.
 - **`addressArea` and `addressMarker`**: both the filled area and the marker are shown by default; pass `addressArea={false}` or `addressMarker={false}` to leave them out.
 
@@ -1399,7 +1402,7 @@ In embed and maps-react, how far the address was read decides the filled area an
 | Prefecture | the prefecture | no |
 | Municipality | the municipality | no |
 | Town (町丁・字) | the town | yes |
-| Block and house number, or parcel number | the town | yes (at the position) |
+| Block and house number, or parcel number | the town | yes (at the house number, or the town's representative point if it has no position) |
 
 When no town area is available, the municipality area is filled instead.
 

@@ -80,7 +80,7 @@ For full documentation content, see: https://docs.geolonia.com/llms-full.txt
 ## API Reference
 
 - [Reference](https://docs.geolonia.com/reference/): How the four packages relate, and which parts are documented where
-- [@geolonia/embed](https://docs.geolonia.com/reference/embed/): `EmbedAttributes` holds every `data-*` attribute and its default; `EmbedPlugin` is for plugin authors
+- [@geolonia/embed](https://docs.geolonia.com/reference/embed/): `EmbedAttributes` holds the `data-*` attributes and their defaults (plugin attributes such as `data-address` are not included); `EmbedPlugin` is for plugin authors
 - [@geolonia/maps-suite](https://docs.geolonia.com/reference/suite/geolonia.Namespace.maps/): The `geolonia.maps` namespace, with `Map`, `Marker`, `InfoWindow`, `MarkerClusterer`, shapes and value types
 - [@geolonia/maps-core](https://docs.geolonia.com/reference/core/): `GeoloniaMap`, `GeoloniaMapOptions`, `GeoloniaMarker` and `SimpleStyle`
 
