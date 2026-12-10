@@ -92,19 +92,25 @@ embed では、住所のプラグイン `plugins/address.js` を使います。�
         error: "住所データを取得できませんでした。",
       };
 
+      let waiting = true; // 初期値の住所の結果を待っている
+
       document.getElementById("search").addEventListener("submit", (event) => {
         event.preventDefault();
         const address = document.getElementById("q").value.trim();
         if (!address) {
+          waiting = false; // 検索中の結果が届いても、この案内を上書きしない
           note.textContent = "住所を入力してください。";
           return;
         }
+        waiting = true;
         note.textContent = "検索中…";
         map.setAttribute("data-address", address);
       });
 
       // 検索の結果は data-address-status に書かれる
       new MutationObserver(() => {
+        if (!waiting) return;
+        waiting = false;
         note.textContent = MESSAGES[map.dataset.addressStatus] ?? "";
       }).observe(map, { attributes: true, attributeFilter: ["data-address-status"] });
     </script>
@@ -117,7 +123,7 @@ embed では、住所のプラグイン `plugins/address.js` を使います。�
 - **`data-address`**：書き換えると、プラグインが住所を読み、地図をその場所へ動かします。読めたところまでの範囲（都道府県、市区町村、町丁・字）を塗り、町丁・字まで読めたときはマーカーも立てます。マーカーは付け替えられるので、検索のたびに増えることはありません。
 - **`data-address-status`**：検索の結果が、`ok`（見つかった）、`not-found`（見つからなかった）、`error`（住所データを取得できなかった）のどれかで書かれます。上のコードは `MutationObserver` でこの属性の変化を受け取り、結果を表示しています。
 - **見つからなかったとき**：地図は動かず、前の住所の範囲とマーカーが残ります。
-- **空の入力**：`data-address` を空にすると、マーカーと範囲が消え、住所で地図が動いたあとなら日本全体の表示に戻ります。上のコードでは、空のときは書き込まずにメッセージを出しています。
+- **空の入力**：`data-address` を空にすると、マーカーと範囲が消え、住所で地図が動いたあとなら日本全体の表示に戻ります。上のコードでは、空のときは書き込まずにメッセージを出し、検索中の結果が届いてもそのメッセージを上書きしないようにしています。
 
 `data-address` の詳しい動きは、[住所を指定して地図を表示するには](/howto/show-address/)にあります。NJA を自分で読み込んで `normalize()` を呼ぶこともできます。そのときは、下の「返ってくるもの」の値を見て、地図を自分で動かします。
 

@@ -3273,19 +3273,25 @@ embed uses the address plugin `plugins/address.js` (embed 6.2.0 or later). Writi
         error: "住所データを取得できませんでした。",
       };
 
+      let waiting = true; // 初期値の住所の結果を待っている
+
       document.getElementById("search").addEventListener("submit", (event) => {
         event.preventDefault();
         const address = document.getElementById("q").value.trim();
         if (!address) {
+          waiting = false; // 検索中の結果が届いても、この案内を上書きしない
           note.textContent = "住所を入力してください。";
           return;
         }
+        waiting = true;
         note.textContent = "検索中…";
         map.setAttribute("data-address", address);
       });
 
       // 検索の結果は data-address-status に書かれる
       new MutationObserver(() => {
+        if (!waiting) return;
+        waiting = false;
         note.textContent = MESSAGES[map.dataset.addressStatus] ?? "";
       }).observe(map, { attributes: true, attributeFilter: ["data-address-status"] });
     </script>
@@ -3296,7 +3302,7 @@ embed uses the address plugin `plugins/address.js` (embed 6.2.0 or later). Writi
 - **`data-address`**: when it changes, the plugin reads the address and moves the map there. It fills the area the address was read down to (prefecture, municipality, or town) and, when the address was read down to the town, also puts a marker. The marker is moved, not added, so searches do not pile up markers.
 - **`data-address-status`**: the result is written as `ok` (found), `not-found`, or `error` (the address data could not be fetched). The code above watches this attribute with `MutationObserver` and shows the result.
 - **When not found**: the map does not move, and the previous area and marker stay.
-- **Empty input**: an empty `data-address` removes the marker and area, and returns to the whole of Japan if an address has moved the map before. The code above does not write an empty value and shows a message instead.
+- **Empty input**: an empty `data-address` removes the marker and area, and returns to the whole of Japan if an address has moved the map before. The code above does not write an empty value; it shows a message instead, and a pending search result does not overwrite that message.
 
 The details of `data-address` are in "Show a Map at an Address" (https://docs.geolonia.com/howto/show-address/). You can also load NJA yourself and call `normalize()`; then read the values described under "What comes back" and move the map yourself.
 
