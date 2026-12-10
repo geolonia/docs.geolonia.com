@@ -136,7 +136,7 @@ Since no place is specified, the map shows the whole world. If you can drag with
 
 **The attributes you can write**
 
-Place and appearance come from `data-*` attributes on the `div`, introduced one at a time over the following steps. The full list with defaults is the `EmbedAttributes` type in the reference: https://docs.geolonia.com/reference/embed/TypeAlias.EmbedAttributes/
+Place and appearance come from `data-*` attributes on the `div`, introduced one at a time over the following steps. The list with defaults, excluding plugin attributes such as `data-address`, is the `EmbedAttributes` type in the reference: https://docs.geolonia.com/reference/embed/TypeAlias.EmbedAttributes/
 
 ---
 
@@ -155,6 +155,22 @@ Every embed setting is written as a **`data-*` attribute** on the `div`. Place i
 
 - **`data-lat` / `data-lng`**: latitude and longitude of the map centre. The values above are Tokyo Tower. You can get coordinates for your own place by right-clicking in Google Maps.
 - **`data-zoom`**: zoom level. Larger numbers mean closer. As a rule of thumb, **11** shows a whole city, **14** a district, and **16** individual buildings.
+
+### Specifying the place by address
+
+Instead of latitude and longitude, the place can be an address. Write it in `data-address` and load the address plugin `plugins/address.js` after embed.
+
+```html
+<div class="geolonia" data-address="東京都港区芝公園4-2-8"></div>
+
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+<script src="https://cdn.geolonia.com/embed/v6/plugins/address.js"></script>
+```
+
+- **`data-address`**: the address to show. The value above is Tokyo Tower's address. The map fills the area the address was read down to (prefecture, municipality, or town) and fits the view to it. When the address was read down to the town, a marker is placed too, and when the position of the house number is known, the map goes to that position.
+- **`data-zoom`**: without it, the zoom fits the area of the address (zoom 18 when the position of the house number is known).
+
+When both an address and latitude/longitude are written, latitude/longitude wins. The rest of this step uses latitude and longitude; addresses are covered in "Show a Map at an Address" (https://docs.geolonia.com/howto/show-address/).
 
 ### Tilting and rotating the viewpoint
 
@@ -904,6 +920,23 @@ Every maps-react setting is written as a **prop** on the `Map` component. Place 
 - **`center`**: the coordinates of the map centre, in **`[longitude, latitude]` order**. The values above are Tokyo Tower. Google Maps shows coordinates as "latitude, longitude", so swap them before use.
 - **`zoom`**: zoom level. **11** shows a whole city, **14** a district, **16** individual buildings.
 
+### Specifying the place by address
+
+Instead of `center`, the place can be an address, passed as `address`.
+
+```jsx
+<Map
+  apiKey="YOUR-API-KEY"
+  address="東京都港区芝公園4-2-8"
+  containerStyle={{ width: "100%", height: "100vh" }}
+/>
+```
+
+- **`address`**: the address to show. The value above is Tokyo Tower's address. The map fills the area the address was read down to (prefecture, municipality, or town) and fits the view to it. When the address was read down to the town, a marker is placed too, and when the position of the house number is known, the map goes to that position. It cannot be used with `center`.
+- **`zoom`**: without it, the map fits the area of the address (when the position of the house number is known, it goes to that position).
+
+The rest of this step uses `center`; addresses are covered in "Show a Map at an Address" (https://docs.geolonia.com/howto/show-address/).
+
 ### Tilting and rotating the viewpoint
 
 `pitch` (tilt) and `bearing` (rotation) change the viewpoint. The sample also raises a marker at the centre.
@@ -1195,6 +1228,7 @@ A collection of recipes that answer "how do I ..." as directly as possible, orga
 
 ### Basics
 
+- Show a Map at an Address: https://docs.geolonia.com/howto/show-address/
 - Place Multiple Markers: https://docs.geolonia.com/howto/multiple-markers/
 - Show a Popup on Click: https://docs.geolonia.com/howto/popup-on-click/
 - Load External GeoJSON Data: https://docs.geolonia.com/howto/geojson-data/
@@ -1231,6 +1265,158 @@ A collection of recipes that answer "how do I ..." as directly as possible, orga
 Recipes for the preparation that happens before the map-drawing code, run from the command line.
 
 - Manage API Keys in YAML: https://docs.geolonia.com/howto/cli-map-keys/
+
+---
+
+## Show a Map at an Address
+
+URL: https://docs.geolonia.com/howto/show-address/
+
+The place of a map can be a Japanese address instead of latitude and longitude. In embed, write it in the `data-address` attribute; in maps-react, pass it as `address` on `<Map>`. There is no need to look up coordinates. The address is shown as finely as it could be read: for a prefecture or municipality the map fills that area and fits to it; when the address was read down to the town (町丁・字), the map fills the area and also places a marker; when the position of the house number is known, the marker is at that position and the map goes there; without it, the town's representative point is used. To move the map to an address typed by the user, see "Search by Address and Show That Place" (https://docs.geolonia.com/howto/address-search/).
+
+### embed
+
+Load the address plugin `plugins/address.js` after embed, with a plain `<script>` (embed 6.2.0 or later).
+
+```html
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <style>
+      body { margin: 0; }
+      .geolonia { height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <div class="geolonia" data-address="東京都台東区上野公園7-7"></div>
+
+    <script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+    <script src="https://cdn.geolonia.com/embed/v6/plugins/address.js"></script>
+  </body>
+</html>
+```
+
+- **`data-address`**: the address to show, written instead of `data-lat` and `data-lng`. When both are written, `data-lat` and `data-lng` win and `data-address` is ignored.
+- **`plugins/address.js`**: the plugin that reads the address. Without it, `data-address` does nothing. Loaded with `async`, it may not run on a map created before it.
+- **`data-zoom`**: without it, the zoom fits the area that was read for a prefecture, municipality or town, and goes to the position at zoom 18 when the position of the house number is known. With a number, that zoom is used.
+- **Markers and popups**: `data-marker`, `data-marker-color`, `data-custom-marker` and HTML inside the element (the popup) work as with `data-lat` and `data-lng`. For a prefecture or municipality only, no marker is placed and only the area is filled.
+
+Changing `data-address` from JavaScript moves the map to the new address with an animation. The result is written to the same element's `data-address-status` as `ok`, `not-found`, or `error` (the address data could not be fetched).
+
+```html
+<div id="map" class="geolonia" data-address="東京都台東区上野公園7-7"></div>
+<button onclick="document.getElementById('map').setAttribute('data-address', '神奈川県鎌倉市')">鎌倉市</button>
+```
+
+- Setting `data-address` to an empty value removes the marker and area. If an address has moved the map before, the view returns to the whole of Japan; a map whose address was never found stays where it is.
+- When an address is not found, the map does not move, the previous area and marker stay, `data-address-status` becomes `not-found`, and `[Geolonia] data-address: ...` is logged as an error.
+
+### maps-react
+
+Pass `address` instead of `center` on `<Map>` (maps-react 0.9.0 or later).
+
+```jsx
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { useState } from "react";
+import { createRoot } from "react-dom/client";
+import { Map } from "@geolonia/maps-react";
+import { setWorkerUrl } from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+
+setWorkerUrl(workerUrl);
+
+const PLACES = ["東京都台東区上野公園7-7", "神奈川県鎌倉市", "北海道"];
+
+function App() {
+  const [address, setAddress] = useState(PLACES[0]);
+  const [note, setNote] = useState("");
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", height: "100vh",
+                  font: "14px/1.6 system-ui, sans-serif" }}>
+      <div style={{ display: "flex", gap: 6, padding: 8 }}>
+        {PLACES.map((place) => (
+          <button key={place} onClick={() => setAddress(place)}>{place}</button>
+        ))}
+      </div>
+      <div role="status" style={{ padding: "0 8px 8px", color: "#555" }}>{note}</div>
+      <Map
+        apiKey="YOUR-API-KEY"
+        address={address}
+        containerStyle={{ flex: 1 }}
+        onGeocode={(result) => setNote(result.address)}
+        onGeocodeError={(error) =>
+          setNote(error.code === "ERROR"
+            ? "住所データを取得できませんでした。"
+            : "住所を特定できませんでした。")}
+      />
+    </div>
+  );
+}
+
+createRoot(document.getElementById("root")).render(<App />);
+```
+
+- **`address`**: the address to show. It cannot be used with `center` (a type error in TypeScript). Changing it moves the map to the new address.
+- **`zoom`**: without it, the map fits the area that was read for a prefecture, municipality or town, and goes to the position when the position of the house number is known; with it, the position is shown at that zoom.
+- **`onGeocode` and `onGeocodeError`**: `onGeocode` is called when the address is found. `onGeocodeError` is called when it is not found (`code` `ZERO_RESULTS`) and when the address data could not be fetched (`ERROR`). In both cases the map does not move and the previous area and marker stay.
+- **`addressArea` and `addressMarker`**: both the filled area and the marker are shown by default; pass `addressArea={false}` or `addressMarker={false}` to leave them out.
+
+### maps-suite
+
+maps-suite has no option to set the map's place by address. Convert the address to coordinates with `geolonia.maps.Geocoder`, then move the map. No area is filled.
+
+```js
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { geolonia } from "@geolonia/maps-suite";
+
+const map = new geolonia.maps.Map(document.getElementById("map"), {
+  apiKey: "YOUR-API-KEY",
+  center: { lat: 35.68, lng: 139.76 },
+  zoom: 8,
+});
+
+const geocoder = new geolonia.maps.Geocoder();
+
+geocoder
+  .geocode({ address: "東京都台東区上野公園7-7" })
+  .then(({ results }) => {
+    const { geometry } = results[0];
+    new geolonia.maps.Marker({ position: geometry.location, map });
+    map.fitBounds(geometry.viewport);
+  })
+  .catch((error) => {
+    console.error(error.code, error); // ZERO_RESULTS、INVALID_REQUEST、ERROR のいずれか
+  });
+```
+
+### How finely the address was read
+
+In embed and maps-react, how far the address was read decides the filled area and the marker.
+
+| Read down to | Filled area | Marker |
+|---|---|---|
+| Prefecture | the prefecture | no |
+| Municipality | the municipality | no |
+| Town (町丁・字) | the town | yes |
+| Block and house number, or parcel number | the town | yes (at the house number, or the town's representative point if it has no position) |
+
+When no town area is available, the municipality area is filled instead.
+
+For a designated city (政令指定都市), write the ward. Without it, as in "大阪府大阪市", only the prefecture is read and the prefecture area is filled; "大阪府大阪市北区" fills the ward.
+
+While an area is filled, the credit of its data (国土数値情報 or e-Stat) is added to the map attribution.
+
+### Troubleshooting
+
+- The embed map stays at the default view: check that `plugins/address.js` is loaded, after embed. With `async` it may not run.
+- The address is not found: check how the address is written. In embed `data-address-status` becomes `not-found`; in maps-react `onGeocodeError` is called.
+- It does not work on a page with a Content-Security-Policy: add `https://japanese-addresses-v2.geoloniamaps.com` and `https://cdn.geolonia.com` to `connect-src`. The address data and the areas are fetched from there.
+- `data-lat` and `data-lng` are also written: in embed, latitude and longitude win and `data-address` is not used.
+- The view changes when combined with `data-geojson`: in embed, `data-geojson` and similar attributes also fit the map to their data, and whichever finishes later decides the view.
 
 ---
 
@@ -3012,7 +3198,7 @@ The vector tile example uses a fictional `example.com` URL and will not work as 
 
 URL: https://docs.geolonia.com/howto/address-search/
 
-Deriving latitude and longitude from an address string such as "東京都千代田区大手町1-1-1" is called **geocoding**. This recipe uses the address library `@geolonia/normalize-japanese-addresses` (NJA), at https://github.com/geolonia/normalize-japanese-addresses. embed has no geocoder, so it is combined with NJA. maps-suite has the geocoder `geolonia.maps.Geocoder`, and maps-react has the search box `<GeocoderControl>` and the function `geocode()`; both use NJA internally.
+Deriving latitude and longitude from an address string such as "東京都千代田区大手町1-1-1" is called **geocoding**. This recipe uses the address library `@geolonia/normalize-japanese-addresses` (NJA), at https://github.com/geolonia/normalize-japanese-addresses. All three libraries use NJA internally: embed has the address plugin (`data-address`), maps-suite has the geocoder `geolonia.maps.Geocoder`, and maps-react has the search box `<GeocoderControl>` and the function `geocode()`.
 
 NJA is primarily an **address normalisation** library. It absorbs variation in notation, tidies the address, and also returns the coordinates of that point, which can be used on the map directly.
 
@@ -3050,7 +3236,7 @@ Match zoom to `point.level`. Zooming to level 18 on the coordinates of a municip
 
 ### embed
 
-NJA is an npm package but can be loaded from a CDN as an ES module. The embed CDN script is a plain `<script>` while NJA needs `<script type="module">`. Modules execute later, so `geolonia` is already loaded.
+embed uses the address plugin `plugins/address.js` (embed 6.2.0 or later). Writing the typed address into the map element's `data-address` moves the map to that place and puts a marker there.
 
 ```html
 <!doctype html>
@@ -3072,59 +3258,53 @@ NJA is an npm package but can be loaded from a CDN as an ES module. The embed CD
         <input id="q" aria-label="住所" value="東京都千代田区大手町1-1-1">
         <button type="submit">検索</button>
       </form>
-      <div id="note">住所を入力して検索してください。</div>
-      <div id="map" data-lat="35.68" data-lng="139.76" data-zoom="8" data-marker="off"></div>
+      <div id="note" role="status">検索中…</div>
+      <div id="map" class="geolonia" data-address="東京都千代田区大手町1-1-1"></div>
     </div>
 
     <script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
-    <script type="module">
-      import { normalize } from "https://cdn.jsdelivr.net/npm/@geolonia/normalize-japanese-addresses@3.1.3/+esm";
-
-      const ZOOM = { 1: 9, 2: 12, 3: 15, 8: 18 };
-
-      const map = new geolonia.Map("#map");
-      const marker = new geolonia.Marker();
+    <script src="https://cdn.geolonia.com/embed/v6/plugins/address.js"></script>
+    <script>
+      const map = document.getElementById("map");
       const note = document.getElementById("note");
-      let latest = 0; // 最後に送った検索の番号
+      const MESSAGES = {
+        ok: "見つかりました。",
+        "not-found": "住所を特定できませんでした。",
+        error: "住所データを取得できませんでした。",
+      };
 
-      document.getElementById("search").addEventListener("submit", async (event) => {
+      let waiting = true; // 初期値の住所の結果を待っている
+
+      document.getElementById("search").addEventListener("submit", (event) => {
         event.preventDefault();
-        const id = ++latest;
+        const address = document.getElementById("q").value.trim();
+        if (!address) {
+          waiting = false; // 検索中の結果が届いても、この案内を上書きしない
+          note.textContent = "住所を入力してください。";
+          return;
+        }
+        waiting = true;
         note.textContent = "検索中…";
-
-        let result;
-        try {
-          result = await normalize(document.getElementById("q").value);
-        } catch (error) {
-          if (id !== latest) return; // 後から送った検索があれば、そちらに任せる
-          console.error(error);
-          note.textContent = "住所データを取得できませんでした。";
-          return;
-        }
-        if (id !== latest) return;
-
-        if (!result.point) {
-          marker.remove();
-          note.textContent = "住所を特定できませんでした。";
-          return;
-        }
-
-        const { lat, lng, level } = result.point;
-        marker.setLngLat([lng, lat]).addTo(map);
-        map.flyTo({ center: [lng, lat], zoom: ZOOM[level] });
-        note.textContent =
-          `${result.pref}${result.city || ""}${result.town || ""}${result.addr || ""}` +
-          `（位置情報レベル ${level}）`;
+        map.setAttribute("data-address", address);
       });
+
+      // 検索の結果は data-address-status に書かれる
+      new MutationObserver(() => {
+        if (!waiting) return;
+        waiting = false;
+        note.textContent = MESSAGES[map.dataset.addressStatus] ?? "";
+      }).observe(map, { attributes: true, attributeFilter: ["data-address-status"] });
     </script>
   </body>
 </html>
 ```
 
-- **`type="module"`**: required to load NJA from a CDN. Pinning the version avoids surprises from updates.
-- **`geolonia.Marker`**: loading embed puts the contents of MapLibre GL JS on `window.geolonia`, so marker and popup classes are usable directly.
-- **Whether `result.point` exists**: when the address could not be identified (`level: 0`) there is no `point`. Always check before reading it.
-- **`try` and `latest`**: `normalize()` throws when the address data cannot be fetched because of a network error, for example. Some failures do not throw; see "About address data retrieval" below. Results do not always come back in the order the searches were sent, so only the result of the last search is used.
+- **`data-address`**: when it changes, the plugin reads the address and moves the map there. It fills the area the address was read down to (prefecture, municipality, or town) and, when the address was read down to the town, also puts a marker. The marker is moved, not added, so searches do not pile up markers.
+- **`data-address-status`**: the result is written as `ok` (found), `not-found`, or `error` (the address data could not be fetched). The code above watches this attribute with `MutationObserver` and shows the result.
+- **When not found**: the map does not move, and the previous area and marker stay.
+- **Empty input**: an empty `data-address` removes the marker and area, and returns to the whole of Japan if an address has moved the map before. The code above does not write an empty value; it shows a message instead, and a pending search result does not overwrite that message.
+
+The details of `data-address` are in "Show a Map at an Address" (https://docs.geolonia.com/howto/show-address/). You can also load NJA yourself and call `normalize()`; then read the values described under "What comes back" and move the map yourself.
 
 ### maps-suite
 
@@ -3216,7 +3396,9 @@ function App() {
 - **`placeholder`**: the faint text in the input, also used as its accessible label. The default is 「住所を入力」.
 - **`aria-busy`**: the search form has `aria-busy="true"` from submitting until the latest search ends, so `form[aria-busy="true"]` in CSS can style the searching state. The button is not disabled, so you can search again right away. Added in maps-react 0.8.0.
 
-To build your own search box, call `geocode()`. `bounds` of the result is `[[west, south], [east, north]]`, ready for `fitBounds()`, and `center` is `[longitude, latitude]`. On failure it rejects with an error carrying the same `code` as `onError`. When you call it repeatedly, results do not always come back in order; as in the maps-suite code, use only the result of the last call.
+To build your own search box, the simplest way is to pass the typed address to `<Map address>`. `address` moves the map, fills the area and places the marker, and `onGeocode` and `onGeocodeError` receive the result (https://docs.geolonia.com/howto/show-address/; maps-react 0.9.0 or later). `address` searches every time it changes, so do not pass the input value as it is typed; change the value you pass when the form is submitted.
+
+To decide yourself how the map moves, call `geocode()`. `bounds` of the result is `[[west, south], [east, north]]`, ready for `fitBounds()`, and `center` is `[longitude, latitude]`. On failure it rejects with an error carrying the same `code` as `onError`. When you call it repeatedly, results do not always come back in order; as in the maps-suite code, use only the result of the last call.
 
 ```js
 import { geocode } from "@geolonia/maps-react";
@@ -3244,8 +3426,8 @@ async function search(map, address) {
 NJA does not carry address data around; it fetches only the range it needs from a web API each time. The default endpoint is `https://japanese-addresses-v2.geoloniamaps.com/api/ja`.
 
 - **The first call takes a moment.** It walks prefecture, then municipality, then district, so there are several network round trips. Later calls hit the browser cache.
-- **It does not work offline.** When you use NJA directly (the embed code), point `config.japaneseAddressesApi` at your own endpoint for a disconnected environment. The maps-suite `Geocoder` and maps-react's `geocode()` have no setting for the endpoint, so they do not work without a connection.
-- **A failed fetch does not always throw.** It throws on a network error, or when the prefecture, municipality or district list cannot be read as JSON. The block and lot data, however, is read without checking the HTTP status, so an error response from the server can yield the district representative point instead of an exception. That result is cached, so searches in the same district keep returning the representative point until the page is reloaded. Nothing is retried. When processing in bulk, wrap calls in `try` so one failure does not stop everything. With the maps-suite `Geocoder` and maps-react's `geocode()`, a failure that throws becomes an error whose `code` is `ERROR`.
+- **It does not work offline.** When you use NJA directly, point `config.japaneseAddressesApi` at your own endpoint for a disconnected environment. The embed plugin, the maps-suite `Geocoder` and maps-react's `geocode()` have no setting for the endpoint, so they do not work without a connection.
+- **How a failed fetch is handled depends on the version.** NJA 3.2.0 and later treat an error response from the server as a failure, try a transient failure up to 3 times, and then throw. The embed plugin and maps-react 0.9.0 behave the same. In NJA 3.1.x the block and lot data is read without checking the HTTP status, so an error response from the server can yield the district representative point instead of an exception. That result is cached, so searches in the same district keep returning the representative point until the page is reloaded. maps-suite depends on NJA `^3.1.3`, so check the installed version. When processing in bulk, wrap calls in `try` so one failure does not stop everything. With the maps-suite `Geocoder` and maps-react's `geocode()`, a failure that throws becomes an error whose `code` is `ERROR`.
 
 ### Can it go the other way?
 
@@ -3253,7 +3435,7 @@ No. Deriving an address from coordinates, reverse geocoding, is not something NJ
 
 **When it does not work**
 
-- Nothing happens: check that you handle the case where `result.point` is absent. An unidentifiable address gives `level: 0` and no `point`. With the maps-suite `Geocoder`, the promise rejects with `code` `ZERO_RESULTS`, so check that you `catch` it. With maps-react's `<GeocoderControl>`, `onError` is called.
+- Nothing happens: with embed, check that `plugins/address.js` is loaded after embed and whether `data-address-status` is `not-found` or `error`. When you use NJA directly, check that you handle the case where `result.point` is absent. An unidentifiable address gives `level: 0` and no `point`. With the maps-suite `Geocoder`, the promise rejects with `code` `ZERO_RESULTS`, so check that you `catch` it. With maps-react's `<GeocoderControl>`, `onError` is called.
 - Accuracy drops when a building name is included: a trailing building name only remains in `other` and does not affect coordinates, but it can interfere with reading the address itself. Separating it in advance is the reliable route.
 - Only a rough place appears despite giving a house number: that number has no location information and the district representative point was returned. `point.level` distinguishes the two. With the maps-suite `Geocoder`, `geometry.location_type` is `APPROXIMATE`. With maps-react, `level` is below `8` and `partial` is `true`.
 - Markers accumulate with each search: you are creating a marker every time. Create one and move it.
@@ -4075,7 +4257,7 @@ API reference generated from the type definitions of each library. The generated
 
 The library that displays a map with only a `<script>` tag and a `<div>` tag, configured through `data-*` attributes. See https://docs.geolonia.com/reference/embed/.
 
-`EmbedAttributes` carries the complete list of `data-*` attributes and their defaults. For writing plugins, see `EmbedPlugin`.
+`EmbedAttributes` carries the list of `data-*` attributes and their defaults. Plugin attributes, such as `data-address` for addresses, are not in it; see https://docs.geolonia.com/howto/show-address/. For writing plugins, see `EmbedPlugin`.
 
 ### @geolonia/maps-suite
 

@@ -1,0 +1,224 @@
+---
+layout: ../../layouts/DocLayout.astro
+title: 住所を指定して地図を表示するには
+description: 緯度経度の代わりに「東京都台東区上野公園」のような住所を書いて、その場所の地図を表示します。
+page: howto
+badge: howto
+---
+import Callout from '../../components/Callout.astro'
+import Lens from '../../components/Lens.astro'
+import LiveCode from '../../components/LiveCode.astro'
+
+地図の場所は、緯度経度の代わりに日本の住所で指定できます。embed では `data-address` 属性に、maps-react では `<Map>` の `address` に住所を書くだけです。緯度経度を調べる必要はありません。
+
+住所は読めたところまでの細かさで地図に出ます。都道府県や市区町村までなら、その範囲を塗って地図を合わせます。町丁・字まで読めたときは、範囲を塗ったうえでマーカーを立てます。番地まで読めて、その番地の位置が分かるときは、その位置にマーカーを立てて寄ります。番地の位置が無いときは、町丁・字の代表点になります。
+
+利用者が入力した住所を検索して地図を動かしたいときは、[住所で検索してその場所の地図を表示するには](/howto/address-search/)を参照してください。
+
+## コード
+
+<Lens name="embed">
+embed 本体に加えて、住所のプラグイン `plugins/address.js` を読み込みます。プラグインは embed の後に、普通の `<script>` で読み込んでください。embed 6.2.0 以降で使えます。
+
+<LiveCode title="embed で住所を指定する" height={420}>
+
+```html
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <style>
+      body { margin: 0; }
+      .geolonia { height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <div class="geolonia" data-address="東京都台東区上野公園7-7"></div>
+
+    <script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+    <script src="https://cdn.geolonia.com/embed/v6/plugins/address.js"></script>
+  </body>
+</html>
+```
+
+</LiveCode>
+
+- **`data-address`**：地図の場所にする住所です。`data-lat` と `data-lng` の代わりに書きます。両方を書いたときは `data-lat` と `data-lng` が使われ、`data-address` は無視されます。
+- **`plugins/address.js`**：住所を読むプラグインです。読み込まないページでは、`data-address` は何もしません。`async` を付けて読み込むと、先に作られた地図では動かないことがあります。
+- **`data-zoom`**：書かなければ、都道府県から町丁・字までは読めた範囲が収まるズームに、番地の位置が分かるときはその位置にズーム 18 で寄ります。数値を書くと、そのズームで表示します。
+- **マーカーとポップアップ**：`data-marker`、`data-marker-color`、`data-custom-marker` と、要素の中に書いた HTML（ポップアップ）は、`data-lat` と `data-lng` のときと同じように使えます。都道府県や市区町村までしか読めなかったときは、マーカーを立てず範囲を塗るだけです。
+
+### 住所を書き換える
+
+`data-address` を JavaScript で書き換えると、新しい住所へアニメーションで移動します。結果は同じ要素の `data-address-status` に、`ok`（見つかった）、`not-found`（見つからなかった）、`error`（住所データを取得できなかった）のどれかで書かれます。
+
+<LiveCode title="embed で住所を切り替える" height={460}>
+
+```html
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <style>
+      body { margin: 0; font: 14px/1.6 system-ui, sans-serif; }
+      #wrap { display: flex; flex-direction: column; height: 100vh; }
+      #buttons { display: flex; gap: 6px; padding: 8px; }
+      #map { flex: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <div id="buttons">
+        <button data-value="東京都台東区上野公園7-7">上野公園</button>
+        <button data-value="神奈川県鎌倉市">鎌倉市</button>
+        <button data-value="北海道">北海道</button>
+      </div>
+      <div id="map" class="geolonia" data-address="東京都台東区上野公園7-7"></div>
+    </div>
+
+    <script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+    <script src="https://cdn.geolonia.com/embed/v6/plugins/address.js"></script>
+    <script>
+      const map = document.getElementById("map");
+      document.querySelectorAll("#buttons button").forEach((button) => {
+        button.addEventListener("click", () => {
+          map.setAttribute("data-address", button.dataset.value);
+        });
+      });
+    </script>
+  </body>
+</html>
+```
+
+</LiveCode>
+
+- **`setAttribute("data-address", …)`**：属性を書き換えるだけで、地図が移動します。地図のメソッドを呼ぶ必要はありません。
+- **空にしたとき**：`data-address` を空にすると、マーカーと塗った範囲が消えます。住所で地図が動いたあとなら、日本全体が見える表示に戻ります。一度も住所が見つからなかった地図は、その場から動きません。
+- **見つからなかったとき**：地図は動かず、前の住所の範囲とマーカーが残ります。`data-address-status` が `not-found` になり、コンソールに `[Geolonia] data-address: ...` のエラーが出ます。
+
+</Lens>
+
+<Lens name="react">
+`<Map>` の `center` の代わりに `address` を渡します。maps-react 0.9.0 以降で使えます。
+
+<LiveCode title="maps-react で住所を指定する" height={460}>
+
+```jsx
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { useState } from "react";
+import { createRoot } from "react-dom/client";
+import { Map } from "@geolonia/maps-react";
+import { setWorkerUrl } from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+
+setWorkerUrl(workerUrl);
+
+const PLACES = ["東京都台東区上野公園7-7", "神奈川県鎌倉市", "北海道"];
+
+function App() {
+  const [address, setAddress] = useState(PLACES[0]);
+  const [note, setNote] = useState("");
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", height: "100vh",
+                  font: "14px/1.6 system-ui, sans-serif" }}>
+      <div style={{ display: "flex", gap: 6, padding: 8 }}>
+        {PLACES.map((place) => (
+          <button key={place} onClick={() => setAddress(place)}>{place}</button>
+        ))}
+      </div>
+      <div role="status" style={{ padding: "0 8px 8px", color: "#555" }}>{note}</div>
+      <Map
+        apiKey="YOUR-API-KEY"
+        address={address}
+        containerStyle={{ flex: 1 }}
+        onGeocode={(result) => setNote(result.address)}
+        onGeocodeError={(error) =>
+          setNote(error.code === "ERROR"
+            ? "住所データを取得できませんでした。"
+            : "住所を特定できませんでした。")}
+      />
+    </div>
+  );
+}
+
+createRoot(document.getElementById("root")).render(<App />);
+```
+
+</LiveCode>
+
+- **`address`**：地図の場所にする住所です。`center` とは同時に使えません（TypeScript では型のエラーになります）。値を変えると、新しい住所へ移動します。
+- **`zoom`**：渡さなければ、都道府県から町丁・字までは読めた範囲に地図を合わせ、番地の位置が分かるときはその位置に寄ります。渡すと、その位置をそのズームで表示します。
+- **`onGeocode` と `onGeocodeError`**：`onGeocode` は住所が見つかったときに呼ばれます。`onGeocodeError` は、住所が見つからなかったとき（`code` が `ZERO_RESULTS`）と、住所データを取得できなかったとき（`ERROR`）に呼ばれます。どちらの場合も地図は動かず、前の住所の範囲とマーカーが残ります。
+- **`addressArea` と `addressMarker`**：範囲の塗りとマーカーは、どちらも既定で表示します。表示しないときは `addressArea={false}`、`addressMarker={false}` を渡します。
+
+</Lens>
+
+<Lens name="suite">
+maps-suite には、住所で地図の場所を指定するオプションがありません。代わりに `geolonia.maps.Geocoder` で住所を緯度経度に変えてから、地図を動かします。範囲の塗りはありません。
+
+<LiveCode title="maps-suite で住所の場所を表示する" height={420}>
+
+```js
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { geolonia } from "@geolonia/maps-suite";
+
+const map = new geolonia.maps.Map(document.getElementById("map"), {
+  apiKey: "YOUR-API-KEY",
+  center: { lat: 35.68, lng: 139.76 },
+  zoom: 8,
+});
+
+const geocoder = new geolonia.maps.Geocoder();
+
+geocoder
+  .geocode({ address: "東京都台東区上野公園7-7" })
+  .then(({ results }) => {
+    const { geometry } = results[0];
+    new geolonia.maps.Marker({ position: geometry.location, map });
+    map.fitBounds(geometry.viewport);
+  })
+  .catch((error) => {
+    console.error(error.code, error); // ZERO_RESULTS、INVALID_REQUEST、ERROR のいずれか
+  });
+```
+
+</LiveCode>
+
+- **`geometry.viewport`**：座標の細かさに合わせた範囲です。`fitBounds()` に渡すと、市区町村なら広く、番地なら狭く表示されます。
+- **失敗**：住所を特定できないときは、`code` が `ZERO_RESULTS` のエラーで reject されます。
+
+</Lens>
+
+## 結果
+
+上のコードは、それぞれのタブの下でそのまま動いています。embed と react のタブでは、上野公園の番地まで書いた住所なら、町丁・字の範囲を塗ったうえで、その位置にマーカーが立ちます。「神奈川県鎌倉市」のように市区町村までの住所では、市の範囲を塗って地図を合わせ、マーカーは立てません。suite タブでは範囲を塗らず、上野公園の位置にマーカーを立てて地図を合わせます。
+
+## 住所の細かさと表示
+
+embed と maps-react では、住所をどこまで読めたかで、塗る範囲とマーカーが決まります。
+
+| 読めたところ | 塗る範囲 | マーカー |
+|---|---|---|
+| 都道府県 | 都道府県 | 立てない |
+| 市区町村 | 市区町村 | 立てない |
+| 町丁・字 | 町丁・字 | 立てる |
+| 街区・住居番号、地番 | 町丁・字 | 立てる（番地の位置。位置が無ければ町丁・字の代表点） |
+
+町丁・字の範囲のデータが無いときは、代わりに市区町村の範囲を塗ります。
+
+政令指定都市は区まで書いてください。「大阪府大阪市」のように区を書かないと都道府県までしか読めず、府の範囲を塗ります。「大阪府大阪市北区」なら区の範囲になります。
+
+範囲を塗っている間は、範囲のデータの出典（国土数値情報、または e-Stat）が、地図の出典表示に加わります。
+
+<Callout kind="warning" title="うまくいかないとき">
+- embed で地図が日本の既定の位置のまま動かない → `plugins/address.js` を読み込んでいるか、embed の後に読み込んでいるかを確認してください。`async` を付けていると動かないことがあります。
+- 住所が見つからない → 住所の書き方を確認してください。embed では `data-address-status` が `not-found` になり、maps-react では `onGeocodeError` が呼ばれます。
+- Content-Security-Policy を設定したページで動かない → `connect-src` に `https://japanese-addresses-v2.geoloniamaps.com` と `https://cdn.geolonia.com` を加えてください。住所データと塗る範囲をここから取得します。
+- `data-lat` と `data-lng` も書いている → embed では緯度経度が優先され、`data-address` は使われません。
+- `data-geojson` と一緒に使うと表示範囲が変わる → embed では、`data-geojson` などもデータの範囲に地図を合わせます。後に終わったほうの範囲になります。
+</Callout>
+
+関連：[住所で検索してその場所の地図を表示するには](/howto/address-search/) ／ [クリックでポップアップを出すには](/howto/popup-on-click/)

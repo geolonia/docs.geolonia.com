@@ -84,6 +84,7 @@ const HOWTO_GROUPS: { label: string; slugs: [string, string][] }[] = [
   {
     label: '基本',
     slugs: [
+      ['show-address', '住所を指定して地図を表示するには'],
       ['multiple-markers', 'マーカーを複数置くには'],
       ['popup-on-click', 'クリックでポップアップを出すには'],
       ['geojson-data', '外部データ（GeoJSON）を地図に読み込むには'],
