@@ -15,7 +15,7 @@ sidebar: api
 
 - [embed のリファレンス](/reference/embed/)
 
-`EmbedAttributes` に `data-*` 属性の全一覧と既定値があります。プラグインを書く場合は `EmbedPlugin` を参照してください。
+`EmbedAttributes` に `data-*` 属性の一覧と既定値があります。プラグインの属性（住所の `data-address` など）は載っていないので、[住所を指定して地図を表示するには](/howto/show-address/)を参照してください。プラグインを書く場合は `EmbedPlugin` を参照してください。
 
 ## @geolonia/maps-suite
 
