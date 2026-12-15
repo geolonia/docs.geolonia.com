@@ -27,6 +27,7 @@
   // 録画を含まない core のビルドを直接読む。こちらは gzip で 36KB。
   import mixpanel from 'mixpanel-browser/dist/mixpanel-core.cjs.js';
   import trackingPath from '../lib/tracking-path.mjs';
+  import ctaClick from '../lib/cta-click.mjs';
 
   // app.geolonia.com の netlify.toml にあるトークンと同じ値。前者が
   // context.production、後者が context.develop / deploy-preview のもの。
@@ -52,4 +53,28 @@
     path: trackingPath(location.pathname),
     site: 'docs',
   });
+
+  // CTA のクリック。どのリンクを送るかは cta-click.mjs で決める。
+  // リンクごとに購読せず document で受けるので、cost-reduction の移行ボタンの
+  // ように後から href が変わるリンクも、押された時点の遷移先で送れる。
+  //
+  // 中クリック（auxclick）も拾う。新しいタブで開く押し方も、ダッシュボードへ
+  // 進んだことに変わりはない。右クリックはメニューを開くだけなので数えない。
+  const onClick = (event: MouseEvent) => {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const link = (event.target as Element | null)?.closest?.('a[href]');
+    if (!(link instanceof HTMLAnchorElement)) return;
+    const click = ctaClick(link.dataset.cta, link.getAttribute('href') ?? '', location.href);
+    if (!click) return;
+    // 同じタブで別オリジンへ移るとページが破棄され、既定の送り方（まとめて
+    // 後で送る）では届かないことがある。sendBeacon でその場で送る。
+    mixpanel.track('CTA Click', {
+      cta: click.cta,
+      destination: click.destination,
+      path: trackingPath(location.pathname),
+      site: 'docs',
+    }, { transport: 'sendBeacon', send_immediately: true });
+  };
+  document.addEventListener('click', onClick);
+  document.addEventListener('auxclick', onClick);
 </script>

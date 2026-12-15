@@ -18,7 +18,7 @@ const layout = await readFile(new URL('../src/layouts/BaseLayout.astro', import.
 
 /** ヘッダのユーザー登録リンクの href を取り出す。 */
 const signupHref = () => {
-  const match = layout.match(/class="site-cta__link site-cta__signup" href="([^"]+)"/);
+  const match = layout.match(/class="site-cta__link site-cta__signup"[^>]* href="([^"]+)"/);
   assert.ok(match, 'ヘッダにユーザー登録リンクが見つからない');
   // Astro のテンプレートは HTML なので & がエスケープされている。
   return match[1].replaceAll('&amp;', '&');
