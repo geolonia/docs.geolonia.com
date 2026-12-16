@@ -30,7 +30,7 @@ URL の形が v1 と違います。`https://cdn.geolonia.com/v6/embed` ではな
 
 API キーの部分が `YOUR-API-KEY` のままなら、[Geolonia のダッシュボード](https://app.geolonia.com/)で API キーを発行し、地図を表示するサイトの URL を登録してから置き換えてください。`YOUR-API-KEY` は、キーを発行せずに地図を試すためのデモキーです。地図が表示されるのは、[デモキーが使える環境](/explanation/free-referers/)に限られます。それ以外のサイトでは、`YOUR-API-KEY` のままだと地図が表示されません。キーの発行から置き換えまでの手順は、[embed の Step 5: API キーの設定と本番公開](/tutorials/embed/publish/)にあります。
 
-地図を表示する要素（`class="geolonia"` の要素）と `data-*` 属性は、書き換えなくてかまいません。v1 で使えた `data-*` 属性は、v6 でもすべて使えます。`data-api-url` で Geolonia API の接続先を変えている地図も、v6 で同じ接続先を使います。
+地図を表示する要素（`class="geolonia"` の要素）と `data-*` 属性は、書き換えなくてかまいません。v1 で使えた `data-*` 属性は、v6 でもすべて使えます。`data-api-url` で Geolonia API の接続先を変えている地図も、v6 で同じ接続先を使います。ただし、`new geolonia.Map()` で作る地図は、v6 では `data-api-url` を読みません。書き換えは「3. JavaScript から操作している場合」の表にあります。
 
 ## 2. 地図の見た目の変化を確かめる
 
@@ -69,6 +69,7 @@ v1 と同じ見た目を保ちたいときは、`data-style="geolonia/basic-v1"`
 | `map.setCooperativeGestures()`、`map.getCooperativeGestures()` を呼ぶ | メソッドが無い | 切り替えは `map.cooperativeGestures.enable()`、`disable()`、状態の確認は `map.cooperativeGestures.isEnabled()` を使う |
 | `GeoJSONSource.setData()` の戻り値に続けて別のメソッドを呼ぶ | 戻り値が `Promise` になり、エラーになる | `setData()` を 1 回ずつ呼ぶ |
 | `map.transform` を読む | `undefined` になる | `map.getZoom()`、`map.getCenter()` などの公開メソッドを使う |
+| `new geolonia.Map()` に渡すコンテナに `data-api-url` を書く | 属性が無視され、既定の接続先を使う | `apiUrl` オプションに同じ URL を渡す |
 
 クラスタをクリックして拡大する処理の書き換えは、たとえば次のとおりです。クラスタを描くレイヤーの ID を `clusters`、GeoJSON のソースの ID を `points` としています。
 

@@ -28,13 +28,13 @@ v1 の Embed API は、地図の描画に MapLibre GL JS の 3 系を使って�
 | --- | --- | --- |
 | WebGL 2 を使える環境 | 地図を表示する | 地図を表示する（MapLibre GL JS 6 系で動く） |
 | WebGL 1 しか使えない環境 | 地図を表示する | 地図を表示する（MapLibre GL JS 5 系で動く） |
-| `data-api-url`（Geolonia API の接続先を変える） | 効く | 効く |
+| `data-api-url`（Geolonia API の接続先を変える） | 効く | `class="geolonia"` の要素から作る地図では効く。`new geolonia.Map()` で作る地図では効かず、`apiUrl` オプションで渡す |
 | v6 で加わった属性（`data-choropleth`、`data-heatmap`、`data-extrusion`、`data-mask`、`data-raster-tiles`、`data-projection` など） | 使えない | 使える |
 
 v6 は WebGL 2 を使えない環境で、MapLibre GL JS 5 系で作った別のファイル（`embed-webgl1.js`）を読み込んで地図を表示します。`<script>` タグの URL は変わりません。ただし、次の点に注意してください。
 
 - `<script type="module">` で読み込むと、WebGL 2 を使えない環境では地図を表示しません。`type="module"` を付けずに読み込んでください。
-- `async` や `defer` を付けて読み込むと、WebGL 2 を使えない環境では、地図を表示するファイルの実行が、後に続くスクリプトより遅れることがあります。後に続くスクリプトから `geolonia.Map` を使うページは、`async` や `defer` を付けずに読み込んでください。
+- `async` や `defer` を付けて読み込んだときと、JavaScript で `<script>` 要素を追加して読み込んだときは注意が必要です。WebGL 2 を使えない環境では、地図を表示するファイルの実行が、後に続くスクリプトより遅れることがあります。後に続くスクリプトから `geolonia.Map` を使うページは、HTML に書いた `<script>` タグで、`async` や `defer` を付けずに読み込んでください。
 - JavaScript から地図を操作するときは、WebGL 2 を使えない環境では MapLibre GL JS 5 系で動くことを前提にします。6 系で加わったメソッドは、その環境では使えません。
 
 WebGL 1 も使えない環境では、v5 でも v6 でも地図を表示できません。
