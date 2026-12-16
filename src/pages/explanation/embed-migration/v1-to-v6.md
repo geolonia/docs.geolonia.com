@@ -69,7 +69,29 @@ v1 と同じ見た目を保ちたいときは、`data-style="geolonia/basic-v1"`
 | `map.setCooperativeGestures()`、`map.getCooperativeGestures()` を呼ぶ | メソッドが無い | 切り替えは `map.cooperativeGestures.enable()`、`disable()`、状態の確認は `map.cooperativeGestures.isEnabled()` を使う |
 | `GeoJSONSource.setData()` の戻り値に続けて別のメソッドを呼ぶ | 戻り値が `Promise` になり、エラーになる | `setData()` を 1 回ずつ呼ぶ |
 | `map.transform` を読む | `undefined` になる | `map.getZoom()`、`map.getCenter()` などの公開メソッドを使う |
-| `new geolonia.Map()` に渡すコンテナに `data-api-url` を書く | 属性が無視され、既定の接続先を使う | `apiUrl` オプションに同じ URL を渡す |
+| `new geolonia.Map()` に渡すコンテナに `data-api-url` を書く | 属性が無視され、既定の接続先を使う | オプションのオブジェクトで地図を作り、`apiUrl` に同じ URL を渡す（下の例） |
+
+`data-api-url` の書き換えは、たとえば次のとおりです。`new geolonia.Map()` にオプションのオブジェクトを渡すと、コンテナの `data-*` 属性は読まれません。`data-lat` と `data-lng` は `center`、`data-zoom` は `zoom`、`data-style` は `style` のように、使っていた属性をすべてオプションに移してください。`data-key` は `apiKey` です。ほかの属性は、属性名をキャメルケースにした名前のオプションになります（`data-marker-color` は `markerColor`）。`"on"` と `"off"` は `true` と `false` にします。マーカーは、属性のときは既定で表示されますが、オプションのときは既定で表示されません。表示していたなら `marker: true` を足します。
+
+```html
+<div id="map" data-lat="34.7" data-lng="135.5" data-zoom="11"
+     data-style="geolonia/basic-v1" data-api-url="https://example.com/v1"></div>
+```
+
+```js
+// 変更前（v1）
+// const map = new geolonia.Map('#map');
+
+// 変更後
+const map = new geolonia.Map({
+  container: '#map',
+  center: [135.5, 34.7], // [経度, 緯度]
+  zoom: 11,
+  style: 'geolonia/basic-v1',
+  marker: true,
+  apiUrl: 'https://example.com/v1',
+});
+```
 
 クラスタをクリックして拡大する処理の書き換えは、たとえば次のとおりです。クラスタを描くレイヤーの ID を `clusters`、GeoJSON のソースの ID を `points` としています。
 
