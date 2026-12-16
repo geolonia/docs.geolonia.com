@@ -8,7 +8,7 @@ badge: explanation
 
 Embed API v1 で作った地図を v6 に移す手順です。v5 と v6 のどちらに移るかは、[Embed v1 からの移行](/explanation/embed-migration/)で決めてください。
 
-v6 は WebGL 2 を使えないブラウザでは地図を表示せず、「地図を表示できませんでした」という案内を出します。地図を見る人の環境に、WebGL 2 は使えず WebGL 1 なら使えるものが含まれるなら、[v5 に移って](/explanation/embed-migration/v1-to-v5/)ください。選び方は [Embed v1 からの移行](/explanation/embed-migration/)にあります。
+v6 は WebGL 2 を使えないブラウザでも、MapLibre GL JS 5 系で動く別のファイル（`embed-webgl1.js`）を読み込んで、WebGL 1 で地図を表示します。このとき、`<script>` タグに `type="module"` を付けていると地図を表示しません。`async` や `defer` を付けたときと、JavaScript で `<script>` 要素を足したときは、地図を表示するファイルは、後に続くスクリプトより後に実行されることがあります。注意点は [Embed v1 からの移行](/explanation/embed-migration/)にあります。
 
 ## 1. script タグの URL を置き換える
 
@@ -30,7 +30,7 @@ URL の形が v1 と違います。`https://cdn.geolonia.com/v6/embed` ではな
 
 API キーの部分が `YOUR-API-KEY` のままなら、[Geolonia のダッシュボード](https://app.geolonia.com/)で API キーを発行し、地図を表示するサイトの URL を登録してから置き換えてください。`YOUR-API-KEY` は、キーを発行せずに地図を試すためのデモキーです。地図が表示されるのは、[デモキーが使える環境](/explanation/free-referers/)に限られます。それ以外のサイトでは、`YOUR-API-KEY` のままだと地図が表示されません。キーの発行から置き換えまでの手順は、[embed の Step 5: API キーの設定と本番公開](/tutorials/embed/publish/)にあります。
 
-地図を表示する要素（`class="geolonia"` の要素）と `data-*` 属性は、書き換えなくてかまいません。v1 で使えた `data-*` 属性は、`data-api-url` を除いて v6 でも使えます。`data-api-url` を指定していても、v6 は既定の接続先を使います。`data-api-url` で接続先を変えていて、その接続先を使い続ける必要があるなら、[v5 に移って](/explanation/embed-migration/v1-to-v5/)ください。
+地図を表示する要素（`class="geolonia"` の要素）と `data-*` 属性は、書き換えなくてかまいません。v1 で使えた `data-*` 属性は、v6 でもすべて使えます。`data-api-url` で Geolonia API の接続先を変えている地図も、v6 で同じ接続先を使います。ただし、`new geolonia.Map()` で作る地図は、v6 では `data-api-url` を読みません。書き換えは「3. JavaScript から操作している場合」の表にあります。
 
 ## 2. 地図の見た目の変化を確かめる
 
@@ -69,6 +69,29 @@ v1 と同じ見た目を保ちたいときは、`data-style="geolonia/basic-v1"`
 | `map.setCooperativeGestures()`、`map.getCooperativeGestures()` を呼ぶ | メソッドが無い | 切り替えは `map.cooperativeGestures.enable()`、`disable()`、状態の確認は `map.cooperativeGestures.isEnabled()` を使う |
 | `GeoJSONSource.setData()` の戻り値に続けて別のメソッドを呼ぶ | 戻り値が `Promise` になり、エラーになる | `setData()` を 1 回ずつ呼ぶ |
 | `map.transform` を読む | `undefined` になる | `map.getZoom()`、`map.getCenter()` などの公開メソッドを使う |
+| `new geolonia.Map()` に渡すコンテナに `data-api-url` を書く | 属性が無視され、既定の接続先を使う | オプションのオブジェクトで地図を作り、`apiUrl` に同じ URL を渡す（下の例） |
+
+`data-api-url` の書き換えは、たとえば次のとおりです。`new geolonia.Map()` にオプションのオブジェクトを渡すと、コンテナの `data-*` 属性は読まれません。`data-lat` と `data-lng` は `center`、`data-zoom` は `zoom`、`data-style` は `style` のように、使っていた属性をすべてオプションに移してください。`data-key` は `apiKey` です。ほかの属性は、属性名をキャメルケースにした名前のオプションになります（`data-marker-color` は `markerColor`）。`"on"` と `"off"` は `true` と `false` にします。マーカーは、属性のときは既定で表示されますが、オプションのときは既定で表示されません。表示していたなら `marker: true` を足します。
+
+```html
+<div id="map" data-lat="34.7" data-lng="135.5" data-zoom="11"
+     data-style="geolonia/basic-v1" data-api-url="https://example.com/v1"></div>
+```
+
+```js
+// 変更前（v1）
+// const map = new geolonia.Map('#map');
+
+// 変更後
+const map = new geolonia.Map({
+  container: '#map',
+  center: [135.5, 34.7], // [経度, 緯度]
+  zoom: 11,
+  style: 'geolonia/basic-v1',
+  marker: true,
+  apiUrl: 'https://example.com/v1',
+});
+```
 
 クラスタをクリックして拡大する処理の書き換えは、たとえば次のとおりです。クラスタを描くレイヤーの ID を `clusters`、GeoJSON のソースの ID を `points` としています。
 
@@ -91,6 +114,8 @@ map.on('click', 'clusters', (e) => {
 ```
 
 このほか v6 では、`styleimagemissing` イベントのリスナーで画像を追加しても、足りない画像は補われなくなりました。代わりに `map.setMissingStyleImageResolver()` を使います（MapLibre GL JS の変更履歴による）。
+
+WebGL 2 を使えないブラウザでは、地図は MapLibre GL JS 5 系で動きます。上の表の書き換えは 5 系でもそのまま動きますが、`map.setMissingStyleImageResolver()` のような 6 系で加わったメソッドは 5 系にはありません。そうしたメソッドは、あるかを確かめてから呼んでください。`map.setMissingStyleImageResolver()` が無いときは、v1 と同じく `styleimagemissing` イベントのリスナーで画像を追加します。
 
 これ以外の MapLibre GL JS の機能を使っている場合は、MapLibre GL JS の[変更履歴](https://github.com/maplibre/maplibre-gl-js/blob/main/CHANGELOG.md)で、4.0.0、5.0.0、6.0.0 の「⚠️」の付いた項目を確かめてください。
 
