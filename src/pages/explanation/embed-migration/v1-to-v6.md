@@ -8,7 +8,7 @@ badge: explanation
 
 Embed API v1 で作った地図を v6 に移す手順です。v5 と v6 のどちらに移るかは、[Embed v1 からの移行](/explanation/embed-migration/)で決めてください。
 
-v6 は WebGL 2 を使えないブラウザでは地図を表示せず、「地図を表示できませんでした」という案内を出します。地図を見る人の環境に、WebGL 2 は使えず WebGL 1 なら使えるものが含まれるなら、[v5 に移って](/explanation/embed-migration/v1-to-v5/)ください。選び方は [Embed v1 からの移行](/explanation/embed-migration/)にあります。
+v6 は WebGL 2 を使えないブラウザでも、MapLibre GL JS 5 系で動く別のファイル（`embed-webgl1.js`）を読み込んで、WebGL 1 で地図を表示します。このとき、`<script>` タグに `type="module"` を付けていると地図を表示しません。注意点は [Embed v1 からの移行](/explanation/embed-migration/)にあります。
 
 ## 1. script タグの URL を置き換える
 
@@ -30,7 +30,7 @@ URL の形が v1 と違います。`https://cdn.geolonia.com/v6/embed` ではな
 
 API キーの部分が `YOUR-API-KEY` のままなら、[Geolonia のダッシュボード](https://app.geolonia.com/)で API キーを発行し、地図を表示するサイトの URL を登録してから置き換えてください。`YOUR-API-KEY` は、キーを発行せずに地図を試すためのデモキーです。地図が表示されるのは、[デモキーが使える環境](/explanation/free-referers/)に限られます。それ以外のサイトでは、`YOUR-API-KEY` のままだと地図が表示されません。キーの発行から置き換えまでの手順は、[embed の Step 5: API キーの設定と本番公開](/tutorials/embed/publish/)にあります。
 
-地図を表示する要素（`class="geolonia"` の要素）と `data-*` 属性は、書き換えなくてかまいません。v1 で使えた `data-*` 属性は、`data-api-url` を除いて v6 でも使えます。`data-api-url` を指定していても、v6 は既定の接続先を使います。`data-api-url` で接続先を変えていて、その接続先を使い続ける必要があるなら、[v5 に移って](/explanation/embed-migration/v1-to-v5/)ください。
+地図を表示する要素（`class="geolonia"` の要素）と `data-*` 属性は、書き換えなくてかまいません。v1 で使えた `data-*` 属性は、v6 でもすべて使えます。`data-api-url` で Geolonia API の接続先を変えている地図も、v6 で同じ接続先を使います。
 
 ## 2. 地図の見た目の変化を確かめる
 
@@ -91,6 +91,8 @@ map.on('click', 'clusters', (e) => {
 ```
 
 このほか v6 では、`styleimagemissing` イベントのリスナーで画像を追加しても、足りない画像は補われなくなりました。代わりに `map.setMissingStyleImageResolver()` を使います（MapLibre GL JS の変更履歴による）。
+
+WebGL 2 を使えないブラウザでは、地図は MapLibre GL JS 5 系で動きます。上の表の書き換えは 5 系でもそのまま動きますが、`map.setMissingStyleImageResolver()` のような 6 系で加わったメソッドは 5 系にはありません。そうしたメソッドは、あるかを確かめてから呼んでください。`map.setMissingStyleImageResolver()` が無いときは、v1 と同じく `styleimagemissing` イベントのリスナーで画像を追加します。
 
 これ以外の MapLibre GL JS の機能を使っている場合は、MapLibre GL JS の[変更履歴](https://github.com/maplibre/maplibre-gl-js/blob/main/CHANGELOG.md)で、4.0.0、5.0.0、6.0.0 の「⚠️」の付いた項目を確かめてください。
 
