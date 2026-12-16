@@ -8,7 +8,7 @@ badge: explanation
 
 Embed API v1 で作った地図を v6 に移す手順です。v5 と v6 のどちらに移るかは、[Embed v1 からの移行](/explanation/embed-migration/)で決めてください。
 
-v6 は WebGL 2 を使えないブラウザでも、MapLibre GL JS 5 系で動く別のファイル（`embed-webgl1.js`）を読み込んで、WebGL 1 で地図を表示します。このとき、`<script>` タグに `type="module"` を付けていると地図を表示しません。注意点は [Embed v1 からの移行](/explanation/embed-migration/)にあります。
+v6 は WebGL 2 を使えないブラウザでも、MapLibre GL JS 5 系で動く別のファイル（`embed-webgl1.js`）を読み込んで、WebGL 1 で地図を表示します。このとき、`<script>` タグに `type="module"` を付けていると地図を表示しません。`async` や `defer` を付けたときと、JavaScript で `<script>` 要素を足したときは、地図を表示するファイルは、後に続くスクリプトより後に実行されることがあります。注意点は [Embed v1 からの移行](/explanation/embed-migration/)にあります。
 
 ## 1. script タグの URL を置き換える
 
