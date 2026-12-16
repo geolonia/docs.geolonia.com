@@ -4149,7 +4149,7 @@ Earlier documentation pointed to `https://cdn.geolonia.com/v1/embed`. That URL i
 
 Choose v6 unless there is a specific reason not to; the how-to examples in this documentation are written for v6 and use attributes added in v6.
 
-- Both v5 and v6 show the map in browsers with WebGL 2 and in browsers that only have WebGL 1. Where WebGL 2 is unavailable, v6 loads `embed-webgl1.js`, a build that runs on MapLibre GL JS 5, from the same URL; with WebGL 2 it runs on MapLibre GL JS 6. Neither shows a map without WebGL 1.
+- Both v5 and v6 show the map in browsers with WebGL 2 and in browsers that only have WebGL 1. Where WebGL 2 is unavailable, v6 loads `embed-webgl1.js`, a build that runs on MapLibre GL JS 5, from the same directory as `embed` (the URL in the `<script>` tag does not change); with WebGL 2 it runs on MapLibre GL JS 6. Neither shows a map without WebGL 1.
 - `data-api-url`, which changes the Geolonia API endpoint, works in both v5 and v6.
 - Attributes added in v6 (`data-choropleth`, `data-heatmap`, `data-extrusion`, `data-mask`, `data-raster-tiles`, `data-projection` and others) do not work in v5.
 
