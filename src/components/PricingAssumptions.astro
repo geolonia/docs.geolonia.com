@@ -1,0 +1,24 @@
+---
+// 他社と Geolonia Maps の料金を比べるときの前提。コスト削減診断と各社の料金のページで
+// 同じ前提を出すための部品。ページごとに違う前提は、先頭にスロットで足す。
+import { PROVIDERS, PRICES_CHECKED, GEOLONIA_FREE_LOADS } from '../lib/cost-reduction/calc.mjs';
+import usdjpy from '../data/usdjpy-monthly.json';
+
+interface Props {
+  /** 注記と料金表のリンクを出す PROVIDERS のキー */
+  ids: string[];
+}
+
+const providers = Astro.props.ids.map((id) => PROVIDERS[id]);
+const fmt = (n: number) => n.toLocaleString('ja-JP');
+---
+<ul>
+  <slot />
+  <li>地図表示回数の数え方は各社で異なります。比べるときは同じ回数として扱っています。</li>
+  <li>Geolonia Maps は、月 {fmt(GEOLONIA_FREE_LOADS)} 回までは Free プラン、それを超えると Pro プランとして計算しています。料金表は<a href="/pricing/">料金</a>のページにあります。</li>
+  <li>サブスクリプションプランや、個別の割引契約は考慮していません。</li>
+  {providers.filter((p) => p.note).map((p) => <li>{p.label}：{p.note}</li>)}
+  <li>為替レートは、FRB が公表するドル円の月平均（<a href={usdjpy.sourceUrl} target="_blank" rel="noopener">FRED: EXJPUS</a>）を使っています。実際の請求に使われたレートとは少し異なる場合があります。</li>
+  <li>{providers.length > 1 ? '各社の' : `${providers[0].label} の`}料金は、{providers.map((p, i) => <>{i > 0 && '、'}<a href={p.sourceUrl} target="_blank" rel="noopener">{p.label} の料金表</a></>)}によります（{PRICES_CHECKED}時点）。</li>
+  <li>金額は目安であり、実際の料金を保証するものではありません。</li>
+</ul>

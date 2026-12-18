@@ -104,6 +104,7 @@ URL になります（`src/pages/howto/clustering.mdx` → `/howto/clustering/`�
 - `src/pages/pricing/cost-reduction.astro` … コスト削減診断。Google Maps と Mapbox の請求額から Geolonia Maps の月額を試算します。計算は `src/lib/cost-reduction/`、見た目は `components.css` の `.cr-*` です。次の2つは手で更新します
   - **為替**（`src/data/usdjpy-monthly.json`）：半年に1回ほど `npm run update:usdjpy` を実行してコミットします。FRED のドル円の月平均を直近60か月分取り直します
   - **他社の料金**（`src/lib/cost-reduction/calc.mjs` の `PROVIDERS`）：各社の料金表を確認し、変わっていれば段階と単価を直して、確認した日を `PRICES_CHECKED` に書きます
+- `src/pages/pricing/[provider].astro` … 他社の料金のページ（`/pricing/google-maps/`、`/pricing/mapbox/`）。どの社のページもこの 1 つから `PROVIDERS` をもとに作ります。料金表と前提はコスト削減診断と同じ部品（`ProviderPriceTable.astro`、`PricingAssumptions.astro`）で出し、上の **為替** と **他社の料金** を更新すれば、こちらにも反映されます
 - `src/pages/pricing/estimate-budget.astro` … 料金の目安。月間 PV と地図のあるページの割合から月額の目安を出し、表示回数と月額の関係をグラフで示します。計算は `src/lib/estimate-budget/`、見た目は `components.css` の `.eb-*` と、入力欄の `.cr-*` です
 - `src/pages/demos/inline/[id].astro` … LiveCode が使うデモページの生成元。**手で触りません**
 
@@ -166,6 +167,8 @@ import LiveCode from '../../components/LiveCode.astro'
 
 リファレンス（`/reference/`）のサイドバーだけは例外で、TypeDoc が出すファイル名から
 `src/lib/api-nav.ts` が機械的に組むので、手で維持する一覧はありません。
+
+他社の料金のページ（`/pricing/google-maps/`、`/pricing/mapbox/`）も例外です。1 社だけを取り上げないよう、どの社のページも `src/pages/pricing/[provider].astro` から作ります。サイドバーの「他のサービスの料金」のグループと、`/pricing/`、`/pricing/cost-reduction/` のリンクは、`src/lib/cost-reduction/calc.mjs` の `PROVIDERS` から `providerPages()` で作ります。社を足すときは `PROVIDERS` に足すだけで、どのリンクにも載ります。料金を直したときは、同じファイルの `PRICES_CHECKED`（料金を確認した日）も直してください。
 
 ## 動くコードを載せる：LiveCode
 

@@ -1,0 +1,7 @@
+---
+// 他社の料金のページへのリンクを「A の料金、B の料金」の形で並べる。/pricing/ と
+// /pricing/cost-reduction/ から使う。1 社だけを載せられないよう、providerPages() の
+// 全件をそのまま出す（絞り込まない。tests/provider-pages.test.mjs で検査している）。
+import { providerPages } from '../lib/cost-reduction/calc.mjs';
+---
+{providerPages().map((pg, i) => <>{i > 0 && '、'}<a href={pg.href}>{pg.title}</a></>)}
