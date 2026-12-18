@@ -8,13 +8,16 @@ import { FREE_LOADS, monthlyCostJpy, tieredCost } from '../pricing.mjs';
 export const GEOLONIA_FREE_LOADS = FREE_LOADS;
 
 /**
- * @typedef {{ upTo: number, price: number }} Tier
+ * @typedef {{ upTo: number, price: number, quote?: boolean }} Tier
  * 前の段の upTo から、この段の upTo までに price を掛ける。upTo が Infinity なら上限なし。
+ * quote は、公式の料金表では個別見積りの段。price は試算のための仮の単価。
  *
  * @typedef {{
+ *   slug: string,
  *   label: string,
  *   color: string,
  *   sku: string,
+ *   countedAs: string,
  *   freeLoads: number,
  *   tiers: Tier[],
  *   sourceUrl: string,
@@ -25,15 +28,19 @@ export const GEOLONIA_FREE_LOADS = FREE_LOADS;
  */
 
 // 料金を確認した日。料金表を更新したらここも変える
-export const PRICES_CHECKED = '2026年11月11日';
+export const PRICES_CHECKED = '2026年12月18日';
 
 /** @type {Record<string, Provider>} USD / 1,000 回 */
 export const PROVIDERS = {
   google: {
+    // 料金のページの URL（/pricing/{slug}/）
+    slug: 'google-maps',
     label: 'Google Maps',
     // グラフの線の色。Geolonia Maps のオレンジと色覚の多様性を考えても見分けられる濃さにしてある
     color: '#1b6e3a',
     sku: 'Dynamic Maps',
+    // 請求の対象になる操作（公式の SKU の説明による）
+    countedAs: 'Maps JavaScript API で地図の読み込みに成功するたびに 1 回',
     freeLoads: 10_000,
     tiers: [
       { upTo: 10_000, price: 0 },
@@ -50,17 +57,20 @@ export const PROVIDERS = {
     skillCommand: '/geolonia:geolonia-google-maps-migration',
   },
   mapbox: {
+    slug: 'mapbox',
     label: 'Mapbox',
     color: '#3a6fb5',
     sku: 'Map Loads for Web',
+    countedAs: 'Mapbox GL JS で Map オブジェクトを初期化するたびに 1 回',
     freeLoads: 50_000,
     tiers: [
       { upTo: 50_000, price: 0 },
       { upTo: 100_000, price: 5.0 },
       { upTo: 200_000, price: 4.0 },
       { upTo: 1_000_000, price: 3.0 },
+      { upTo: 5_000_000, price: 2.5 },
       // 公式は 500 万回を超えると個別見積り。ここでは $2.50 のまま計算する
-      { upTo: Infinity, price: 2.5 },
+      { upTo: Infinity, price: 2.5, quote: true },
     ],
     sourceUrl: 'https://www.mapbox.com/pricing',
     migrationUrl: 'https://github.com/geolonia/geolonia-agent-skills/tree/main/skills/geolonia-mapbox-migration',
@@ -68,6 +78,19 @@ export const PROVIDERS = {
     note: '5,000,000 回を超える分は個別見積りのため、$2.50 で計算しています。',
   },
 };
+
+/** 料金の例に使う月の地図表示回数。コスト削減診断と各社の料金のページで共通 */
+export const EXAMPLE_LOADS = [30_000, 100_000, 500_000, 1_000_000, 5_000_000];
+
+/**
+ * 各社の料金のページ（src/pages/pricing/[provider].astro）の一覧。
+ * サイドバー、/pricing/、/pricing/cost-reduction/ のリンクはここから作るので、
+ * 1 社だけを載せることはできない。
+ * @returns {{ id: string, href: string, title: string }[]}
+ */
+export function providerPages() {
+  return Object.entries(PROVIDERS).map(([id, p]) => ({ id, href: `/pricing/${p.slug}/`, title: `${p.label} の料金` }));
+}
 
 /** 他社の月額（USD） */
 export function providerCostUsd(id, loads) {

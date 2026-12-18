@@ -13,6 +13,8 @@
  * 両方を直す必要がある。CONTRIBUTING.md の「ページの作り方」にも書いてある。
  */
 
+import { providerPages } from './cost-reduction/calc.mjs';
+
 export type SectionKind = 'tutorial' | 'howto' | 'explanation' | 'pricing';
 
 export interface DocNavLink {
@@ -148,11 +150,15 @@ const EXPLANATION_PAGES: [string, string][] = [
   ['faq', 'よくある質問'],
 ];
 
-/** 料金。ページ数が少ないのでフラットに並べる。先頭は料金表（/pricing/）。 */
+/**
+ * 料金。ページ数が少ないのでフラットに並べる。先頭は料金表（/pricing/）。
+ * 他社の料金のページは PROVIDERS から作るので、1 社だけを載せることはできない。
+ */
 const PRICING_PAGES: [string, string][] = [
   ['/pricing/', '料金'],
   ['/pricing/estimate-budget/', '料金の目安'],
   ['/pricing/cost-reduction/', 'コスト削減診断'],
+  ...providerPages().map((p): [string, string] => [p.href, p.title]),
 ];
 
 /** 末尾スラッシュを落として比較する。 */

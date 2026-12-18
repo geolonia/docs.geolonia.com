@@ -1,0 +1,33 @@
+---
+// 他社の地図の表示の料金表（1,000 回あたり）。コスト削減診断と各社の料金のページで
+// 同じ表を出すための部品。料金は src/lib/cost-reduction/calc.mjs の PROVIDERS から読む。
+import { PROVIDERS } from '../lib/cost-reduction/calc.mjs';
+
+interface Props {
+  /** PROVIDERS のキー */
+  id: string;
+}
+
+const p = PROVIDERS[Astro.props.id];
+const fmt = (n: number) => n.toLocaleString('ja-JP');
+const range = (i: number) => {
+  const from = i === 0 ? 0 : p.tiers[i - 1].upTo + 1;
+  const to = p.tiers[i].upTo;
+  return to === Infinity ? `${fmt(from)} 回〜` : `${fmt(from)} 〜 ${fmt(to)} 回`;
+};
+const price = (t: { price: number; quote?: boolean }) => {
+  if (t.price === 0) return '無料';
+  const usd = `$${t.price.toFixed(2)}`;
+  return t.quote ? `個別見積り（試算では ${usd}）` : usd;
+};
+---
+<div class="cr-table-wrap">
+  <table class="cr-num-table">
+    <caption>{p.label}：{p.sku}（1,000 回あたり）</caption>
+    <tbody>
+      {p.tiers.map((t, i) => (
+        <tr><th scope="row">{range(i)}</th><td>{price(t)}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>

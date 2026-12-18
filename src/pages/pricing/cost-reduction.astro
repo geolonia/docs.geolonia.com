@@ -4,11 +4,13 @@
 // 料金は /pricing/ と同じ src/lib/pricing.mjs。見た目は components.css の .cr-*。
 import DocLayout from '../../layouts/DocLayout.astro';
 import Callout from '../../components/Callout.astro';
+import ProviderPriceTable from '../../components/ProviderPriceTable.astro';
+import PricingAssumptions from '../../components/PricingAssumptions.astro';
 import {
   PROVIDERS,
-  PRICES_CHECKED,
-  GEOLONIA_FREE_LOADS,
+  EXAMPLE_LOADS,
   providerCostUsd,
+  providerPages,
   rateRange,
 } from '../../lib/cost-reduction/calc.mjs';
 import { monthlyCostJpy } from '../../lib/pricing.mjs';
@@ -42,14 +44,10 @@ const BILL_OPTIONS = [
 ];
 const billLabel = (n: number) => (n >= 10_000 ? `約 ${(n / 10_000).toLocaleString('ja-JP')} 万円` : `約 ${n.toLocaleString('ja-JP')} 円`);
 const fmt = (n: number) => n.toLocaleString('ja-JP');
-const range = (tiers: { upTo: number }[], i: number) => {
-  const from = i === 0 ? 0 : tiers[i - 1].upTo + 1;
-  const to = tiers[i].upTo;
-  return to === Infinity ? `${fmt(from)} 回〜` : `${fmt(from)} 〜 ${fmt(to)} 回`;
-};
+const pages = providerPages();
 
 // 試算例。表示回数から各社の月額を出す
-const examples = [30_000, 100_000, 500_000, 1_000_000, 5_000_000].map((loads) => ({
+const examples = EXAMPLE_LOADS.map((loads) => ({
   loads,
   others: providers.map(([id]) => Math.round(providerCostUsd(id, loads) * DEFAULT_JPY_PER_USD)),
   geoloniaJpy: monthlyCostJpy(loads),
@@ -177,31 +175,14 @@ const examples = [30_000, 100_000, 500_000, 1_000_000, 5_000_000].map((loads) =>
   <h2>計算方法</h2>
   <p>選んだ請求額を米ドルに換算し、お使いの地図 API の段階料金から、月の地図表示回数を逆算します。その回数を Geolonia Maps の料金で計算し直して比べます。Geolonia Maps の料金表は<a href="/pricing/">料金</a>のページにあります。</p>
   <div class="cr-tables">
-    {providers.map(([, p]) => (
-      <div class="cr-table-wrap">
-        <table class="cr-num-table">
-          <caption>{p.label}：{p.sku}（1,000 回あたり）</caption>
-          <tbody>
-            {p.tiers.map((t, i) => (
-              <tr><th scope="row">{range(p.tiers, i)}</th><td>{t.price === 0 ? '無料' : `$${t.price.toFixed(2)}`}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    ))}
+    {providers.map(([id]) => <ProviderPriceTable id={id} />)}
   </div>
+  <p>各社の料金の詳しい説明は、{pages.map((pg, i) => <>{i > 0 && '、'}<a href={pg.href}>{pg.title}</a></>)}のページにあります。</p>
 
   <h2>試算の前提</h2>
-  <ul>
+  <PricingAssumptions ids={providers.map(([id]) => id)}>
     <li>請求額はすべて地図の表示の料金とみなしています。ジオコーディングや場所の検索など、地図の表示以外の API の料金が含まれる場合、実際の削減額は試算より小さくなります。</li>
-    <li>地図表示回数の数え方は各社で異なります。試算では同じ回数として比べています。</li>
-    <li>Geolonia Maps は、月 {fmt(GEOLONIA_FREE_LOADS)} 回までは Free プラン、それを超えると Pro プランとして計算しています。</li>
-    <li>サブスクリプションプランや、個別の割引契約は考慮していません。</li>
-    {providers.filter(([, p]) => p.note).map(([, p]) => <li>{p.label}：{p.note}</li>)}
-    <li>為替レートは、FRB が公表するドル円の月平均（<a href={usdjpy.sourceUrl} target="_blank" rel="noopener">FRED: EXJPUS</a>）を使っています。実際の請求に使われたレートとは少し異なる場合があります。</li>
-    <li>各社の料金は、{providers.map(([, p], i) => <>{i > 0 && '、'}<a href={p.sourceUrl} target="_blank" rel="noopener">{p.label} の料金表</a></>)}によります（{PRICES_CHECKED}時点）。</li>
-    <li>試算結果は目安であり、実際の料金を保証するものではありません。</li>
-  </ul>
+  </PricingAssumptions>
 
   <Callout kind="info" title="切り替えの相談">
     <p>移行の手順や、自社の利用量での見積もりについては、<a href="https://www.geolonia.com/contact/">お問い合わせフォーム</a>からご連絡ください。</p>

@@ -1,0 +1,142 @@
+---
+// 他社の地図 API の料金のページ（/pricing/google-maps/、/pricing/mapbox/）。
+// 1 社だけを取り上げないよう、どの社のページもこのテンプレートから PROVIDERS をもとに作る。
+// 料金は src/lib/cost-reduction/calc.mjs、為替は src/data/usdjpy-monthly.json、
+// Geolonia Maps の料金は src/lib/pricing.mjs から読むので、料金を直すのは 1 か所で済む。
+import DocLayout from '../../layouts/DocLayout.astro';
+import Callout from '../../components/Callout.astro';
+import ProviderPriceTable from '../../components/ProviderPriceTable.astro';
+import PricingAssumptions from '../../components/PricingAssumptions.astro';
+import {
+  PROVIDERS,
+  PRICES_CHECKED,
+  EXAMPLE_LOADS,
+  providerCostUsd,
+  providerPages,
+  rateRange,
+} from '../../lib/cost-reduction/calc.mjs';
+import { monthlyCostJpy } from '../../lib/pricing.mjs';
+import usdjpy from '../../data/usdjpy-monthly.json';
+
+export function getStaticPaths() {
+  return Object.entries(PROVIDERS).map(([id, p]) => ({ params: { provider: p.slug }, props: { id } }));
+}
+
+const { id } = Astro.props;
+const p = PROVIDERS[id];
+
+const frontmatter = {
+  title: `${p.label} の料金`,
+  htmlTitle: `${p.label} の料金：地図の表示の単価と円での月額 — Geolonia Docs`,
+  description: `${p.label} の地図の表示（${p.sku}）の料金です。無料枠、1,000 回あたりの単価、月の表示回数ごとの料金を米ドルと円で示し、Geolonia Maps と比べます。`,
+  page: 'pricing',
+  kicker: '料金',
+};
+
+// 為替は手元にある一番新しい月の平均で円にする（コスト削減診断の既定と同じ）
+const rates = usdjpy.rates as [string, number][];
+const [latestMonth, latestRate] = rates[rates.length - 1];
+const fx = rateRange(rates);
+const fmtMonth = (m: string) => `${m.slice(0, 4)}年${Number(m.slice(5, 7))}月`;
+const fmt = (n: number) => n.toLocaleString('ja-JP');
+const fmtUsd = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const fmtJpy = (n: number) => (n === 0 ? '0 円' : `約 ${fmt(n)} 円`);
+
+// 無料枠を超えて最初にかかる単価（USD / 1,000 回）
+const firstPaidUsd = p.tiers.find((t) => t.price > 0)?.price;
+// 公式では個別見積りになる回数。この回数を超える例には注記を付ける
+const quoteIndex = p.tiers.findIndex((t) => t.quote);
+const quoteFrom = quoteIndex > 0 ? p.tiers[quoteIndex - 1].upTo : Infinity;
+
+const examples = EXAMPLE_LOADS.map((loads) => {
+  const usd = providerCostUsd(id, loads);
+  return {
+    loads,
+    usd,
+    jpy: Math.round(usd * latestRate),
+    jpyMin: Math.round(usd * fx.min.rate),
+    jpyMax: Math.round(usd * fx.max.rate),
+    geoloniaJpy: monthlyCostJpy(loads),
+    quoted: loads > quoteFrom,
+  };
+});
+const anyQuoted = examples.some((e) => e.quoted);
+
+const others = providerPages().filter((pg) => pg.id !== id);
+---
+<DocLayout frontmatter={frontmatter}>
+  <p>{p.label} の地図の表示（{p.sku}）は、月 {fmt(p.freeLoads)} 回まで無料です。それを超えると、1,000 回あたり {firstPaidUsd} ドルからの従量課金になります。表示回数が増えるほど、1,000 回あたりの単価は下がります。</p>
+  <p>料金は米ドル建てです。円での支払額は、同じ回数を表示していても為替で変わります。</p>
+
+  <h2>料金表</h2>
+  <p>{PRICES_CHECKED}時点の {p.label} の料金表です。地図表示回数は、{p.countedAs}と数えます。各段の単価は、その段に入った回数にだけかかります。</p>
+  <div class="cr-tables">
+    <ProviderPriceTable id={id} />
+  </div>
+  <p>最新の料金は、<a href={p.sourceUrl} target="_blank" rel="noopener">{p.label} の公式の料金表</a>で確認してください。</p>
+
+  <h2>月の地図表示回数ごとの料金</h2>
+  <p>1 米ドル {latestRate.toFixed(2)} 円（{fmtMonth(latestMonth)}の月平均）で円に換算した料金と、同じ回数を Geolonia Maps で表示した場合の月額です（いずれも税抜）。</p>
+  <div class="cr-table-wrap">
+    <table class="cr-num-table">
+      <thead>
+        <tr>
+          <th scope="col">月の地図表示回数</th>
+          <th scope="col">{p.label}（米ドル）</th>
+          <th scope="col">{p.label}（円）</th>
+          <th scope="col">Geolonia Maps</th>
+        </tr>
+      </thead>
+      <tbody>
+        {examples.map((e) => (
+          <tr>
+            <th scope="row">{fmt(e.loads)} 回{e.quoted && '*'}</th>
+            <td>{fmtUsd(e.usd)}</td>
+            <td>{fmtJpy(e.jpy)}</td>
+            <td>{fmt(e.geoloniaJpy)} 円</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {anyQuoted && <p>* {p.note}</p>}
+  <p>先月の請求額から Geolonia Maps の月額を試算するときは、<a href="/pricing/cost-reduction/">コスト削減診断</a>を使ってください。</p>
+
+  <h2>為替による円での料金の変化</h2>
+  <p>過去 5 年のドル円の月平均は、最も円高だった{fmtMonth(fx.min.month)}が {fx.min.rate.toFixed(2)} 円、最も円安だった{fmtMonth(fx.max.month)}が {fx.max.rate.toFixed(2)} 円でした。それぞれのレートで、{p.label} の料金を円に換算すると次のとおりです（税抜）。</p>
+  <div class="cr-table-wrap">
+    <table class="cr-num-table">
+      <thead>
+        <tr>
+          <th scope="col">月の地図表示回数</th>
+          <th scope="col">{fmtMonth(fx.min.month)}（{fx.min.rate.toFixed(2)} 円）</th>
+          <th scope="col">{fmtMonth(fx.max.month)}（{fx.max.rate.toFixed(2)} 円）</th>
+        </tr>
+      </thead>
+      <tbody>
+        {examples.map((e) => (
+          <tr>
+            <th scope="row">{fmt(e.loads)} 回{e.quoted && '*'}</th>
+            <td>{fmtJpy(e.jpyMin)}</td>
+            <td>{fmtJpy(e.jpyMax)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Geolonia Maps は円建ての料金です。為替が動いても月額は変わりません。</p>
+
+  <h2>料金の前提</h2>
+  <PricingAssumptions ids={[id]}>
+    <li>{p.label} の料金は、地図の表示（{p.sku}）の分だけを扱っています。ジオコーディングや場所の検索など、地図の表示以外の API の料金は含みません。</li>
+  </PricingAssumptions>
+
+  <h2>ほかの地図 API の料金</h2>
+  <ul>
+    {others.map((pg) => <li><a href={pg.href}>{pg.title}</a></li>)}
+  </ul>
+
+  <Callout kind="info" title="切り替えの相談">
+    <p>移行の手順や、自社の利用量での見積もりについては、<a href="https://www.geolonia.com/contact/">お問い合わせフォーム</a>からご連絡ください。</p>
+  </Callout>
+</DocLayout>
