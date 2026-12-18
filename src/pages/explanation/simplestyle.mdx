@@ -10,7 +10,7 @@ import LiveCode from '../../components/LiveCode.astro'
 
 **SimpleStyle** は、GeoJSON のフィーチャーに色やサイズを書き込むための取り決めです。Mapbox 社が仕様を公開し、GeoJSON を編集できる [geojson.io](https://geojson.io) などが採用しています。
 
-GeoJSON（JSON で地理データを表すファイル形式）は、本来は座標と属性を運ぶだけの入れ物です。見た目に関する決まりはありません。SimpleStyle は、その属性の置き場所である `properties` に、あらかじめ決めた名前で色やサイズを書くという約束を足したものです。
+GeoJSON（JSON で地理データを表すファイル形式）は、本来は座標と属性を運ぶだけの入れ物です。GeoJSON 自体の構造は [GeoJSON とは](/explanation/geojson/) で説明しています。見た目に関する決まりはありません。SimpleStyle は、その属性の置き場所である `properties` に、あらかじめ決めた名前で色やサイズを書くという約束を足したものです。
 
 Geolonia Maps はこの約束に従います。GeoJSON を渡すだけで、各フィーチャーが持つ `marker-color` や `fill` のとおりに描かれます。
 

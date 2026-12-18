@@ -29,6 +29,10 @@ quadrant: Diátaxis / 学習 × 認知
 
 地図の見た目を決めているのがスタイルです。データと見た目が分かれているので、同じデータから明るい地図も暗い地図も作れます。仕組みは [地図のスタイルとは](/explanation/map-style/)、Geolonia が提供しているスタイルは [Geolonia Maps のスタイル一覧](/explanation/styles/) を参照してください。
 
+## GeoJSON とは
+
+地理データ（地図上の場所や形と、その場所に関する情報）を JSON で書くためのファイル形式です。embed、maps-suite、maps-react のどれでも、地図にデータを重ねるときに使います。構造と座標を書く順序、ファイルの開き方は [GeoJSON とは](/explanation/geojson/) を参照してください。
+
 ## SimpleStyle とは
 
 GeoJSON のフィーチャーに色やサイズを書き込むと、そのとおりに地図が描かれます。スタイルファイルを別に用意せずに済む仕組みで、何が書けるかは [SimpleStyle とは](/explanation/simplestyle/) を参照してください。

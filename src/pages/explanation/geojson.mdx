@@ -1,0 +1,120 @@
+---
+layout: ../../layouts/DocLayout.astro
+title: GeoJSON とは
+description: 地理データを JSON で書くためのファイル形式 GeoJSON について、構造、座標を書く順序、ファイルの開き方と、Geolonia Maps での使い方を説明します。
+page: explanation
+badge: explanation
+---
+import Callout from '../../components/Callout.astro'
+import LiveCode from '../../components/LiveCode.astro'
+
+**GeoJSON** は、地理データを JSON で書くためのファイル形式です。地理データとは、地図上の場所や形と、その場所に関する情報（名前や分類など）の組のことです。GeoJSON は 2016 年に RFC 7946 として標準化されました。ファイルの拡張子は `.geojson` で、メディアタイプは `application/geo+json` です。
+
+中身はただのテキストなので、テキストエディタで開いて読み書きできます。多くの地図ライブラリや GIS ソフトウェア（地理データを扱うソフトウェア）が GeoJSON を読み書きできるため、ツールの間で地理データを受け渡すときによく使われます。Geolonia Maps の embed、maps-suite、maps-react も、GeoJSON をそのまま読み込んで地図に重ねられます。
+
+## 基本の構造
+
+点、線、面を 1 つずつ持つ GeoJSON の例です。
+
+```json
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [139.767125, 35.681236] },
+      "properties": { "title": "東京駅" }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[139.767125, 35.681236], [139.763, 35.6755], [139.7595, 35.6745]]
+      },
+      "properties": { "title": "東京駅から日比谷へ" }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [139.7505, 35.6795], [139.7585, 35.6795], [139.7585, 35.6875], [139.7505, 35.6875], [139.7505, 35.6795]
+        ]]
+      },
+      "properties": { "title": "皇居のあたり" }
+    }
+  ]
+}
+```
+
+どの要素も `type` で種類を示します。上の例に出てくる要素は次の 4 つです。
+
+- **`FeatureCollection`**：複数のフィーチャーをまとめる入れ物です。`features` にフィーチャーを配列で並べます。
+- **`Feature`**（フィーチャー）：地図上の 1 つの対象です。店舗、道路、区域などがそれぞれ 1 つのフィーチャーになります。`geometry` と `properties` を持ちます。
+- **`geometry`**（ジオメトリ）：フィーチャーの場所と形です。`type` で形の種類を、`coordinates` で座標を書きます。
+- **`properties`**：フィーチャーに関する情報です。どんな名前で何を書くかは、データを作る人が決められます。
+
+### ジオメトリの種類
+
+ジオメトリの `type` は次の 7 種類です。
+
+| `type` | 表すもの | `coordinates` の形 |
+|---|---|---|
+| `Point` | 点 | 座標 1 つ |
+| `LineString` | 線 | 座標の配列（2 つ以上） |
+| `Polygon` | 面 | 座標の配列（輪）の配列 |
+| `MultiPoint` | 点の集まり | `Point` の座標の配列 |
+| `MultiLineString` | 線の集まり | `LineString` の座標の配列 |
+| `MultiPolygon` | 面の集まり | `Polygon` の座標の配列 |
+| `GeometryCollection` | 種類の違うジオメトリの集まり | `coordinates` の代わりに `geometries` にジオメトリを並べる |
+
+`Polygon` の輪は、最初の座標と最後の座標を同じにして閉じます。配列の 1 つ目の輪が面の外側の境界で、2 つ目以降の輪は、面の内側でくり抜かれた部分の境界を表します。
+
+## 座標は「経度, 緯度」の順に書く
+
+GeoJSON の座標は、**`[経度, 緯度]` の順**に書きます。東京駅なら `[139.767125, 35.681236]` です。3 つ目の値に高さを書くこともできます。経度と緯度は、世界測地系（WGS 84）の度の単位で書きます。
+
+この順序は、地図の画面でよく見る「緯度, 経度」の順とは逆です。たとえば Google マップで地点を右クリックすると、座標は緯度、経度の順に表示されます。Geolonia Maps でも、embed の `data-lat` と `data-lng` や、maps-suite の `{ lat, lng }` のように、緯度を先に書く場面があります。こうした値を GeoJSON へ書き写すとき、順序を取り違えやすいので注意してください。
+
+日本の地点の経度と緯度を逆に書くと、緯度が 90 度を超える値になります。そのような位置は地球上に無いので、フィーチャーは正しい位置に表示されません。点が表示されないときや、まったく違う場所に表示されるときは、まず座標の順序を確かめてください。
+
+## 地図に表示して確かめる
+
+上の例の GeoJSON を、embed で地図に重ねます。
+
+<LiveCode title="GeoJSON の点、線、面を地図に表示する">
+
+```html
+<style>
+  .geolonia { width: 100%; height: 100vh; }
+</style>
+
+<div class="geolonia"
+     data-lat="35.679" data-lng="139.759" data-zoom="14"
+     data-marker="off"
+     data-geojson="/data/geojson-basics.geojson"></div>
+
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+</LiveCode>
+
+## GeoJSON ファイルを開くには
+
+GeoJSON ファイルの中身を確かめる方法は、目的によって次の 3 つがあります。
+
+- **テキストエディタで開く**：中身をそのまま読み書きできます。JSON の文法の誤り（カンマの過不足など）を見つけるには、JSON に対応したエディタを使うと便利です。
+- **QGIS で開く**：QGIS は無料で使えるオープンソースの GIS ソフトウェアです。GeoJSON ファイルをウィンドウにドラッグ＆ドロップすると、地図のレイヤーとして読み込まれます。`properties` の中身は属性テーブルで表として確かめられます。
+- **Geolonia Maps の地図に表示する**：上の例のように、embed の `data-geojson` 属性に GeoJSON ファイルの URL を書きます。HTML ファイルを直接開いた状態（`file://`）では地図が表示されないので、簡易ローカルサーバーを起動して開いてください。手順は [embed の Step 0](/tutorials/embed/first-map/#ブラウザで開く) にあります。
+
+## Geolonia Maps で GeoJSON を使う
+
+GeoJSON を使って地図にデータを重ねる方法は、次のページで説明しています。
+
+- [外部データ（GeoJSON）を地図に読み込むには](/howto/geojson-data/)：embed、maps-suite、maps-react のそれぞれで GeoJSON を読み込む手順です。
+- [SimpleStyle とは](/explanation/simplestyle/)：`properties` に色やサイズを書いて、フィーチャーごとに見た目を決める取り決めです。
+- [marker-symbol で使えるアイコン](/explanation/marker-symbol/)：点のマーカーに表示できるアイコンの一覧です。
+
+<Callout kind="info" title="データの作り方">
+GeoJSON は、QGIS などの GIS ソフトウェアで、ほかの形式（Shapefile や CSV など）から書き出して作ることもできます。座標の順序を手で書き写す必要がないので、取り違えを避けられます。
+</Callout>
