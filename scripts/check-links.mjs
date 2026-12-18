@@ -93,6 +93,7 @@ const isSlashlessPage = (p) => {
 // ── リンクを抽出する ──────────────────────────────────────
 // href と src のうち、`/` 始まりのサイト内絶対パスだけを対象にする。
 // `//example.com` はプロトコル相対の外部リンクなので除く。
+// 属性名は完全一致で見る。`data-href` のように名前が href で終わるだけの属性は除く。
 const targets = new Map(); // path -> Set(参照元)
 const hrefTargets = new Map(); // href だけの path -> Set(参照元)
 
@@ -103,7 +104,7 @@ const add = (map, p, from) => {
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
-  for (const m of html.matchAll(/(href|src)="(\/[^"]*)"/g)) {
+  for (const m of html.matchAll(/(?<![\w-])(href|src)="(\/[^"]*)"/g)) {
     const [, attr, raw] = m;
     if (raw.startsWith('//')) continue;
     let p = raw.split('#')[0].split('?')[0];

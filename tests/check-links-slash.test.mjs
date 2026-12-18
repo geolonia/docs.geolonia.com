@@ -86,6 +86,11 @@ test('href 以外（src）は対象外', async () => {
   assert.equal(r.code, 0, r.out);
 });
 
+test('data-href のように名前が href で終わるだけの属性は対象外', async () => {
+  const r = await check(site('<button data-href="/guide">x</button><a data-src="/guide">y</a>'));
+  assert.equal(r.code, 0, r.out);
+});
+
 test('リンク切れの検査はこれまでどおり効く', async () => {
   const r = await check(site('<a href="/missing/">x</a>'));
   assert.equal(r.code, 1, r.out);
