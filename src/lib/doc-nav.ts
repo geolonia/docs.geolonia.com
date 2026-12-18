@@ -35,9 +35,9 @@ export interface DocNavGroup {
 export interface DocNav {
   /** nav 要素の aria-label。 */
   label: string;
-  /** グループを持つセクション（チュートリアル / ハウツー）。 */
+  /** グループ（チュートリアル / ハウツー / 料金の「他のサービスの料金」）。 */
   groups: DocNavGroup[];
-  /** グループを持たないセクション（解説）。 */
+  /** グループに入れないリンク（解説、料金の Geolonia Maps のページ）。グループより先に描く。 */
   links: DocNavLink[];
 }
 
@@ -150,16 +150,18 @@ const EXPLANATION_PAGES: [string, string][] = [
   ['faq', 'よくある質問'],
 ];
 
-/**
- * 料金。ページ数が少ないのでフラットに並べる。先頭は料金表（/pricing/）。
- * 他社の料金のページは PROVIDERS から作るので、1 社だけを載せることはできない。
- */
+/** 料金。Geolonia Maps のページはフラットに並べる。先頭は料金表（/pricing/）。 */
 const PRICING_PAGES: [string, string][] = [
   ['/pricing/', '料金'],
   ['/pricing/estimate-budget/', '料金の目安'],
   ['/pricing/cost-reduction/', 'コスト削減診断'],
-  ...providerPages().map((p): [string, string] => [p.href, p.title]),
 ];
+
+/**
+ * 他社の料金のページは、フラットなリンクの後にグループとしてまとめる。
+ * PROVIDERS から作るので、1 社だけを載せることはできない。
+ */
+const PROVIDER_GROUP_LABEL = '他のサービスの料金';
 
 /** 末尾スラッシュを落として比較する。 */
 function isCurrent(href: string, currentPath: string): boolean {
@@ -205,6 +207,14 @@ export function buildDocNav(section: SectionKind, currentPath: string): DocNav {
   } else if (section === 'pricing') {
     label = '料金';
     links = PRICING_PAGES.map(([href, title]) => link(href, title, currentPath));
+    groups = [
+      {
+        label: PROVIDER_GROUP_LABEL,
+        mono: false,
+        links: providerPages().map((p) => link(p.href, p.label, currentPath)),
+        open: false,
+      },
+    ];
   } else {
     label = '解説';
     links = EXPLANATION_PAGES.map(([slug, title]) => link(`/explanation/${slug}/`, title, currentPath));

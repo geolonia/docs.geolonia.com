@@ -21,7 +21,7 @@ test('どの社にも、URL に使える重複しない slug がある', () => {
 test('料金のページの一覧は、PROVIDERS の全社を同じ形で含む', () => {
   assert.deepEqual(
     providerPages(),
-    Object.entries(PROVIDERS).map(([id, p]) => ({ id, href: `/pricing/${p.slug}/`, title: `${p.label} の料金` })),
+    Object.entries(PROVIDERS).map(([id, p]) => ({ id, href: `/pricing/${p.slug}/`, label: p.label, title: `${p.label} の料金` })),
   );
 });
 
@@ -35,15 +35,25 @@ test('どの社のページも 1 つのテンプレートから作り、社ご�
   }
 });
 
-test('料金のサイドバーは、全社の料金のページへリンクする', () => {
-  const hrefs = buildDocNav('pricing', '/pricing').links.map((l) => l.href);
-  for (const pg of providerPages()) assert.ok(hrefs.includes(pg.href), pg.href);
+test('料金のサイドバーは、全社の料金のページを「他のサービスの料金」にまとめる', () => {
+  const nav = buildDocNav('pricing', '/pricing');
+  assert.deepEqual(nav.groups.map((g) => g.label), ['他のサービスの料金']);
+  assert.deepEqual(
+    nav.groups[0].links.map((l) => [l.href, l.label]),
+    providerPages().map((pg) => [pg.href, pg.label]),
+  );
+  // 他社のページはグループの中だけに出し、フラットなリンクには混ぜない
+  const flat = nav.links.map((l) => l.href);
+  for (const pg of providerPages()) assert.ok(!flat.includes(pg.href), pg.href);
 });
 
-test('料金のサイドバーは、表示中の社のページに印を付ける', () => {
+test('料金のサイドバーは、表示中の社のページに印を付け、そのグループを開く', () => {
   for (const pg of providerPages()) {
-    const current = buildDocNav('pricing', pg.href.replace(/\/$/, '')).links.filter((l) => l.current);
+    const nav = buildDocNav('pricing', pg.href.replace(/\/$/, ''));
+    const current = nav.groups.flatMap((g) => g.links).filter((l) => l.current);
     assert.deepEqual(current.map((l) => l.href), [pg.href]);
+    assert.equal(nav.groups[0].open, true);
+    assert.ok(nav.links.every((l) => !l.current));
   }
 });
 

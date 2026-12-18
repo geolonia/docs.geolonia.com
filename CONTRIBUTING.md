@@ -168,7 +168,7 @@ import LiveCode from '../../components/LiveCode.astro'
 リファレンス（`/reference/`）のサイドバーだけは例外で、TypeDoc が出すファイル名から
 `src/lib/api-nav.ts` が機械的に組むので、手で維持する一覧はありません。
 
-他社の料金のページ（`/pricing/google-maps/`、`/pricing/mapbox/`）も例外です。1 社だけを取り上げないよう、どの社のページも `src/pages/pricing/[provider].astro` から作ります。サイドバー、`/pricing/`、`/pricing/cost-reduction/` のリンクは、`src/lib/cost-reduction/calc.mjs` の `PROVIDERS` から `providerPages()` で作ります。社を足すときは `PROVIDERS` に足すだけで、どのリンクにも載ります。料金を直したときは、同じファイルの `PRICES_CHECKED`（料金を確認した日）も直してください。
+他社の料金のページ（`/pricing/google-maps/`、`/pricing/mapbox/`）も例外です。1 社だけを取り上げないよう、どの社のページも `src/pages/pricing/[provider].astro` から作ります。サイドバーの「他のサービスの料金」のグループと、`/pricing/`、`/pricing/cost-reduction/` のリンクは、`src/lib/cost-reduction/calc.mjs` の `PROVIDERS` から `providerPages()` で作ります。社を足すときは `PROVIDERS` に足すだけで、どのリンクにも載ります。料金を直したときは、同じファイルの `PRICES_CHECKED`（料金を確認した日）も直してください。
 
 ## 動くコードを載せる：LiveCode
 

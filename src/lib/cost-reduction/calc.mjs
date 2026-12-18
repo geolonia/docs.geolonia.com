@@ -86,10 +86,11 @@ export const EXAMPLE_LOADS = [30_000, 100_000, 500_000, 1_000_000, 5_000_000];
  * 各社の料金のページ（src/pages/pricing/[provider].astro）の一覧。
  * サイドバー、/pricing/、/pricing/cost-reduction/ のリンクはここから作るので、
  * 1 社だけを載せることはできない。
- * @returns {{ id: string, href: string, title: string }[]}
+ * label は社名（サイドバーのグループの中で使う）、title はページの title。
+ * @returns {{ id: string, href: string, label: string, title: string }[]}
  */
 export function providerPages() {
-  return Object.entries(PROVIDERS).map(([id, p]) => ({ id, href: `/pricing/${p.slug}/`, title: `${p.label} の料金` }));
+  return Object.entries(PROVIDERS).map(([id, p]) => ({ id, href: `/pricing/${p.slug}/`, label: p.label, title: `${p.label} の料金` }));
 }
 
 /** 他社の月額（USD） */
