@@ -112,8 +112,10 @@ export function buildApiTree(
     const parsed = parseEntryName(base);
     if (!parsed) continue;
 
-    const href = `/reference/${dir}/${base}`;
-    const item: NavItem = { name: parsed.name, href, current: currentPath === href };
+    // href は末尾スラッシュ付き（ページの正規の URL）。付けないと毎回 308 を経由する。
+    // currentPath はスラッシュを落として渡ってくるので、比べるのはスラッシュの無い形。
+    const path = `/reference/${dir}/${base}`;
+    const item: NavItem = { name: parsed.name, href: `${path}/`, current: currentPath === path };
     if (!bucket.entries.has(parsed.kind)) bucket.entries.set(parsed.kind, []);
     bucket.entries.get(parsed.kind)!.push(item);
   }

@@ -2,8 +2,8 @@
 # sitemap-index.xml は名前が固定で、/sitemap.xml ではないため、書かないと
 # 見つけてもらえない。
 #
-# 本番の robots.txt にある content signal のコメントは、Cloudflare の managed
-# robots.txt が配信時に足すもので、ここには書かない。
+# 配信されるのはこのファイルの内容だけで、Cloudflare は何も書き足さない。
+# Content-Signal（AI の学習などへの利用の可否）を示すなら、ここに書く。
 
 User-agent: *
 Allow: /
