@@ -6,11 +6,11 @@ import DocLayout from '../../layouts/DocLayout.astro';
 import Callout from '../../components/Callout.astro';
 import ProviderPriceTable from '../../components/ProviderPriceTable.astro';
 import PricingAssumptions from '../../components/PricingAssumptions.astro';
+import ProviderPageLinks from '../../components/ProviderPageLinks.astro';
 import {
   PROVIDERS,
   EXAMPLE_LOADS,
   providerCostUsd,
-  providerPages,
   rateRange,
 } from '../../lib/cost-reduction/calc.mjs';
 import { monthlyCostJpy } from '../../lib/pricing.mjs';
@@ -44,7 +44,6 @@ const BILL_OPTIONS = [
 ];
 const billLabel = (n: number) => (n >= 10_000 ? `約 ${(n / 10_000).toLocaleString('ja-JP')} 万円` : `約 ${n.toLocaleString('ja-JP')} 円`);
 const fmt = (n: number) => n.toLocaleString('ja-JP');
-const pages = providerPages();
 
 // 試算例。表示回数から各社の月額を出す
 const examples = EXAMPLE_LOADS.map((loads) => ({
@@ -177,7 +176,7 @@ const examples = EXAMPLE_LOADS.map((loads) => ({
   <div class="cr-tables">
     {providers.map(([id]) => <ProviderPriceTable id={id} />)}
   </div>
-  <p>各社の料金の詳しい説明は、{pages.map((pg, i) => <>{i > 0 && '、'}<a href={pg.href}>{pg.title}</a></>)}のページにあります。</p>
+  <p>各社の料金の詳しい説明は、<ProviderPageLinks />のページにあります。</p>
 
   <h2>試算の前提</h2>
   <PricingAssumptions ids={providers.map(([id]) => id)}>

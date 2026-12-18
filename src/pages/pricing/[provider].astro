@@ -79,6 +79,7 @@ const others = providerPages().filter((pg) => pg.id !== id);
   <p>1 米ドル {latestRate.toFixed(2)} 円（{fmtMonth(latestMonth)}の月平均）で円に換算した料金と、同じ回数を Geolonia Maps で表示した場合の月額です（いずれも税抜）。</p>
   <div class="cr-table-wrap">
     <table class="cr-num-table">
+      <caption>{p.label} と Geolonia Maps の月額（税抜）</caption>
       <thead>
         <tr>
           <th scope="col">月の地図表示回数</th>
@@ -106,6 +107,7 @@ const others = providerPages().filter((pg) => pg.id !== id);
   <p>過去 5 年のドル円の月平均は、最も円高だった{fmtMonth(fx.min.month)}が {fx.min.rate.toFixed(2)} 円、最も円安だった{fmtMonth(fx.max.month)}が {fx.max.rate.toFixed(2)} 円でした。それぞれのレートで、{p.label} の料金を円に換算すると次のとおりです（税抜）。</p>
   <div class="cr-table-wrap">
     <table class="cr-num-table">
+      <caption>{p.label} の円での月額（税抜）</caption>
       <thead>
         <tr>
           <th scope="col">月の地図表示回数</th>

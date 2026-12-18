@@ -8,7 +8,7 @@ kicker: Geolonia Maps
 ---
 import Callout from '../../components/Callout.astro'
 import PricingTiers from '../../components/PricingTiers.astro'
-import { providerPages } from '../../lib/cost-reduction/calc.mjs'
+import ProviderPageLinks from '../../components/ProviderPageLinks.astro'
 import {
   FREE_LOADS,
   PRO_MONTHLY_JPY,
@@ -85,7 +85,7 @@ Pro プランでは、月の地図表示回数が {fmt(PRO_INCLUDED_LOADS)} 回�
 
 Google Maps や Mapbox をお使いの場合は、[コスト削減診断](/pricing/cost-reduction/)で、先月のおおよその請求額から Geolonia Maps の月額を試算できます。
 
-各社の料金と、同じ表示回数での Geolonia Maps の月額は、{providerPages().map((p, i) => <>{i > 0 && '、'}<a href={p.href}>{p.title}</a></>)}のページで比べられます。
+各社の料金と、同じ表示回数での Geolonia Maps の月額は、<ProviderPageLinks />のページで比べられます。
 
 ## オプションとお問い合わせ
 

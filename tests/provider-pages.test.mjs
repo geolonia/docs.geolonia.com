@@ -47,13 +47,20 @@ test('料金のサイドバーは、表示中の社のページに印を付け�
   }
 });
 
-// 両ページのリンクは providerPages() から作るので、ソースではその呼び出しを確かめる。
-// 社ごとの URL を手で書くと、片方の社だけを載せられてしまう。
+// /pricing/ と /pricing/cost-reduction/ のリンクは ProviderPageLinks で出す。
+// 部品は providerPages() の全件をそのまま並べ、絞り込まない。社ごとの URL を手で書くと、
+// 片方の社だけを載せられてしまうので、ページ側にも書かせない。
+test('ProviderPageLinks は providerPages() の全件を絞り込まずに並べる', async () => {
+  const source = await read('src/components/ProviderPageLinks.astro');
+  const body = source.split(/^---$/m).at(-1);
+  assert.match(body, /^\{providerPages\(\)\.map\(/m);
+  assert.doesNotMatch(body, /\.(filter|slice|splice|find)\(/);
+});
+
 for (const path of ['src/pages/pricing/index.mdx', 'src/pages/pricing/cost-reduction.astro']) {
-  test(`${path} は、全社の料金のページへのリンクを providerPages() から作る`, async () => {
+  test(`${path} は、全社の料金のページへのリンクを ProviderPageLinks で出す`, async () => {
     const source = await read(path);
-    assert.match(source, /providerPages\(\)/);
-    assert.match(source, /\.map\(\((?:p|pg), i\) => <>\{i > 0 && '、'\}<a href=\{(?:p|pg)\.href\}>\{(?:p|pg)\.title\}<\/a><\/>\)/);
+    assert.match(source, /<ProviderPageLinks \/>/);
     for (const p of Object.values(PROVIDERS)) {
       assert.ok(!source.includes(`/pricing/${p.slug}/`), `${p.slug} の URL を手で書いている`);
     }
