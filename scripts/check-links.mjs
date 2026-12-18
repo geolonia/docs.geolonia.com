@@ -13,6 +13,11 @@
  * public/_redirects も読む。実体のページが無くても転送先があるなら健全とみなす。
  * 転送先はさらに解決するので、転送先が404なら落ちる。
  *
+ * もう1つ、ページを指すのに末尾スラッシュの無い href でも落とす。ページの URL は
+ * スラッシュ付きが正規形で、付けないリンクは毎回 308 の転送を経由する。対象は
+ * dist/ に `<path>/index.html` があるものだけで、ファイル（.xml や .png など）と、
+ * _redirects でだけ解決するリンクは対象にしない。後者は意図して書いた転送である。
+ *
  * 使い方:
  *   npm run build && npm run check:links
  */
@@ -55,8 +60,8 @@ const walk = (dir) => {
 walk(DIST);
 
 // ── パスがビルド出力に存在するか ───────────────────────────
-// 末尾スラッシュ無しでも index.html があれば良しとする。Astro が 307 で
-// スラッシュ付きへ送るため、本番でも 200 に行き着く。
+// 末尾スラッシュ無しでも index.html があれば存在するとみなす（配信側が
+// スラッシュ付きへ転送する）。スラッシュの有無は別の検査で見る。
 const existsAsFile = (p) => {
   const rel = p.replace(/^\//, '');
   const candidates = p.endsWith('/')
@@ -78,15 +83,30 @@ const resolves = (p) => {
   return false;
 };
 
+// ページ（`<path>/index.html`）を指すのに末尾スラッシュが無いか。
+const isSlashlessPage = (p) => {
+  if (p.endsWith('/')) return false;
+  const index = path.join(DIST, p.replace(/^\//, ''), 'index.html');
+  return fs.existsSync(index) && fs.statSync(index).isFile();
+};
+
 // ── リンクを抽出する ──────────────────────────────────────
 // href と src のうち、`/` 始まりのサイト内絶対パスだけを対象にする。
 // `//example.com` はプロトコル相対の外部リンクなので除く。
+// `data-src`（遅延読み込みのデモ）なども、リンク切れの検査には含める。末尾スラッシュの
+// 検査は、属性名が `href` ちょうどのものだけを見る（`data-href` や `xlink:href` は除く）。
 const targets = new Map(); // path -> Set(参照元)
+const hrefTargets = new Map(); // 属性名が href の path -> Set(参照元)
+
+const add = (map, p, from) => {
+  if (!map.has(p)) map.set(p, new Set());
+  map.get(p).add(from);
+};
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
-  for (const m of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
-    const raw = m[1];
+  for (const m of html.matchAll(/([\w:-]*(?:href|src))="(\/[^"]*)"/g)) {
+    const [, attr, raw] = m;
     if (raw.startsWith('//')) continue;
     let p = raw.split('#')[0].split('?')[0];
     if (!p) continue;
@@ -95,27 +115,33 @@ for (const file of htmlFiles) {
     } catch {
       // 不正なエスケープはそのまま扱う
     }
-    if (!targets.has(p)) targets.set(p, new Set());
-    targets.get(p).add(path.relative(DIST, file));
+    const from = path.relative(DIST, file);
+    add(targets, p, from);
+    if (attr === 'href') add(hrefTargets, p, from);
   }
 }
 
 // ── 判定 ──────────────────────────────────────────────────
 const broken = [...targets.keys()].filter((p) => !resolves(p)).sort();
+const slashless = [...hrefTargets.keys()].filter(isSlashlessPage).sort();
 
 console.log(`dist/ の HTML ${htmlFiles.length} 件から内部リンク ${targets.size} 種類を検査しました。`);
 console.log(`_redirects の規則: ${redirects.size} 件`);
 
-if (broken.length === 0) {
-  console.log('リンク切れはありません。');
-  process.exit(0);
-}
+const report = (title, paths, map) => {
+  console.error(`\n${title} ${paths.length} 件:`);
+  for (const p of paths) {
+    const refs = [...map.get(p)].sort();
+    const shown = refs.slice(0, 5);
+    console.error(`\n  ${p}`);
+    console.error(`    参照元 ${refs.length} 件: ${shown.join(', ')}${refs.length > shown.length ? ' ほか' : ''}`);
+  }
+};
 
-console.error(`\nリンク切れ ${broken.length} 件:`);
-for (const p of broken) {
-  const refs = [...targets.get(p)].sort();
-  const shown = refs.slice(0, 5);
-  console.error(`\n  ${p}`);
-  console.error(`    参照元 ${refs.length} 件: ${shown.join(', ')}${refs.length > shown.length ? ' ほか' : ''}`);
-}
-process.exit(1);
+if (broken.length === 0) console.log('リンク切れはありません。');
+else report('リンク切れ', broken, targets);
+
+if (slashless.length === 0) console.log('末尾スラッシュの無いページへのリンクはありません。');
+else report('末尾スラッシュの無いページへのリンク（`/` を付けてください）', slashless, hrefTargets);
+
+process.exit(broken.length || slashless.length ? 1 : 0);
