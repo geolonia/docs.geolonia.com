@@ -4,11 +4,11 @@ title: 'Interface: MarkerLabel'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / MarkerLabel
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / MarkerLabel
 
 # Interface: MarkerLabel
 

@@ -4,21 +4,21 @@ title: 'Interface: CircleOptions'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / CircleOptions
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / CircleOptions
 
 # Interface: CircleOptions
 
-[Circle](/reference/suite/geolonia.maps.Class.Circle) を構築するためのオプションです。
+[Circle](/reference/suite/geolonia.maps.Class.Circle/) を構築するためのオプションです。
 
 ## Properties
 
 ### center?
 
-> `optional` **center?**: [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)
+> `optional` **center?**: [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/)
 
 円の中心座標です。
 
@@ -43,7 +43,7 @@ page: reference
 
 ### map?
 
-> `optional` **map?**: [`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+> `optional` **map?**: [`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 円を追加する地図です。省略する（または `null` を渡す）と、取り外した状態で作成します。
 

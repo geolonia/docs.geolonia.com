@@ -4,11 +4,11 @@ title: 'Class: Polygon'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / Polygon
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / Polygon
 
 # Class: Polygon
 
@@ -18,14 +18,14 @@ page: reference
 塗り潰し領域などを表現するのに使用します。最初のリングが外周、それ以降の
 リングは内側の穴 (holes) として描画されます。
 
-パスは [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray)`<`[MVCArray](/reference/suite/geolonia.maps.Class.MVCArray)`<`[LatLng](/reference/suite/geolonia.maps.Class.LatLng)`>>` として
+パスは [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray/)`<`[MVCArray](/reference/suite/geolonia.maps.Class.MVCArray/)`<`[LatLng](/reference/suite/geolonia.maps.Class.LatLng/)`>>` として
 管理されるため、`polygon.getPath().push(...)` や外側の MVCArray への
 `insertAt` などの変異操作を行うとポリゴンは自動的に再描画されます。
 
 ポリゴンをクリックすると `"click"` イベントを発火します。リスナーには、クリック
-位置の `latLng`（[LatLng](/reference/suite/geolonia.maps.Class.LatLng)）と元の DOM イベントの `domEvent` を持つ
+位置の `latLng`（[LatLng](/reference/suite/geolonia.maps.Class.LatLng/)）と元の DOM イベントの `domEvent` を持つ
 オブジェクトが渡されます。非表示（`visible: false`）の間は発火しません。
-図形上のクリックでは、地図（[Map](/reference/suite/geolonia.maps.Class.Map)）の `"click"` イベントは発火しません。
+図形上のクリックでは、地図（[Map](/reference/suite/geolonia.maps.Class.Map/)）の `"click"` イベントは発火しません。
 
 ## Example
 
@@ -56,7 +56,7 @@ const donut = new geolonia.maps.Polygon({
 
 ## Extends
 
-- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 ## Constructors
 
@@ -70,7 +70,7 @@ const donut = new geolonia.maps.Polygon({
 
 ##### options?
 
-[`PolygonOptions`](/reference/suite/geolonia.maps.Interface.PolygonOptions)
+[`PolygonOptions`](/reference/suite/geolonia.maps.Interface.PolygonOptions/)
 
 初期のパス、地図、描画スタイルです。`paths` と `map`
   の両方が指定された場合、ポリゴンはすぐに表示されます。
@@ -81,13 +81,13 @@ const donut = new geolonia.maps.Polygon({
 
 #### Overrides
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject#constructor)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject/#constructor)
 
 ## Methods
 
 ### addListener()
 
-> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
 指定した名前のイベントが発火するたびに実行されるハンドラを登録します。
 
@@ -102,20 +102,20 @@ const donut = new geolonia.maps.Polygon({
 
 ##### handler
 
-[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler)
+[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler/)
 
 イベントが発火するたびに、そのイベントの引数とともに呼び出されます。
 
 #### Returns
 
-[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
-[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener) ハンドル。登録を解除するには `remove()` を
+[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/) ハンドル。登録を解除するには `remove()` を
   呼び出します。
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject#addlistener)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject/#addlistener)
 
 ***
 
@@ -137,7 +137,7 @@ const donut = new geolonia.maps.Polygon({
 
 ##### target
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 バインド先のオブジェクト。
 
@@ -160,7 +160,7 @@ const donut = new geolonia.maps.Polygon({
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject#bindto)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject/#bindto)
 
 ***
 
@@ -185,49 +185,49 @@ const donut = new geolonia.maps.Polygon({
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`get`](/reference/suite/geolonia.maps.Class.MVCObject#get)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`get`](/reference/suite/geolonia.maps.Class.MVCObject/#get)
 
 ***
 
 ### getMap()
 
-> **getMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+> **getMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 このポリゴンが追加されている地図を返します。取り外された状態の場合は `null` を返します。
 
 #### Returns
 
-[`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+[`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 ***
 
 ### getPath()
 
-> **getPath**(): [`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)\>
+> **getPath**(): [`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray/)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)\>
 
 ポリゴンの最初の輪郭 (外周) を返します。
 
-返される [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray) を直接変異させると、ポリゴンは自動的に再描画されます。
-リングが 1 つも無い場合は空の [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray) を返します。
+返される [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray/) を直接変異させると、ポリゴンは自動的に再描画されます。
+リングが 1 つも無い場合は空の [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray/) を返します。
 
 #### Returns
 
-[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)\>
+[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray/)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)\>
 
 ***
 
 ### getPaths()
 
-> **getPaths**(): [`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray)\<[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)\>\>
+> **getPaths**(): [`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray/)\<[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray/)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)\>\>
 
-すべての輪郭を [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray)`<`[MVCArray](/reference/suite/geolonia.maps.Class.MVCArray)`<`[LatLng](/reference/suite/geolonia.maps.Class.LatLng)`>>` として返します。
+すべての輪郭を [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray/)`<`[MVCArray](/reference/suite/geolonia.maps.Class.MVCArray/)`<`[LatLng](/reference/suite/geolonia.maps.Class.LatLng/)`>>` として返します。
 
 返される MVCArray を直接変異させると、ポリゴンは自動的に再描画されます。
 最初のリングが外周、それ以降のリングは穴として扱われます。
 
 #### Returns
 
-[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray)\<[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)\>\>
+[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray/)\<[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray/)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)\>\>
 
 ***
 
@@ -260,7 +260,7 @@ const donut = new geolonia.maps.Polygon({
 > **notify**(`key`): `void`
 
 プロパティの `{key}_changed` イベントを手動で発火し、そのすべてのリスナーに
-通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject#set) で再代入されるのではなく、その場で
+通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject/#set) で再代入されるのではなく、その場で
 変更された場合に役立ちます。
 
 #### Parameters
@@ -277,7 +277,7 @@ const donut = new geolonia.maps.Polygon({
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject#notify)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject/#notify)
 
 ***
 
@@ -286,7 +286,7 @@ const donut = new geolonia.maps.Polygon({
 > **set**(`key`, `value`): `void`
 
 名前付きプロパティを設定し、その `{key}_changed` イベントを発火します。
-[bindTo](/reference/suite/geolonia.maps.Class.MVCObject#bindto) でバインドされた値を置き換える場合は、
+[bindTo](/reference/suite/geolonia.maps.Class.MVCObject/#bindto) でバインドされた値を置き換える場合は、
 先にバインディングを削除します。
 
 #### Parameters
@@ -309,7 +309,7 @@ const donut = new geolonia.maps.Polygon({
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`set`](/reference/suite/geolonia.maps.Class.MVCObject#set)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`set`](/reference/suite/geolonia.maps.Class.MVCObject/#set)
 
 ***
 
@@ -323,7 +323,7 @@ const donut = new geolonia.maps.Polygon({
 
 ##### map
 
-[`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+[`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 ポリゴンを描画する地図、または取り外す場合は `null` です。
 
@@ -343,7 +343,7 @@ const donut = new geolonia.maps.Polygon({
 
 ##### options
 
-[`PolygonOptions`](/reference/suite/geolonia.maps.Interface.PolygonOptions)
+[`PolygonOptions`](/reference/suite/geolonia.maps.Interface.PolygonOptions/)
 
 更新するオプションです。指定されていないものは変更されません。
 
@@ -363,9 +363,9 @@ const donut = new geolonia.maps.Polygon({
 
 ##### path
 
-[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)\> \| [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)[]
+[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray/)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)\> \| [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/)[]
 
-新しい輪郭です。[MVCArray](/reference/suite/geolonia.maps.Class.MVCArray) または配列を受け付けます。
+新しい輪郭です。[MVCArray](/reference/suite/geolonia.maps.Class.MVCArray/) または配列を受け付けます。
 
 #### Returns
 
@@ -383,9 +383,9 @@ const donut = new geolonia.maps.Polygon({
 
 ##### paths
 
-[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)\> \| [`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray)\<[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)\>\> \| [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)[] \| [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)[][]
+[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray/)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)\> \| [`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray/)\<[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray/)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)\>\> \| [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/)[] \| [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/)[][]
 
-新しいパスです。ネストした [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray) や配列などを受け付けます。
+新しいパスです。ネストした [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray/) や配列などを受け付けます。
 
 #### Returns
 
@@ -414,7 +414,7 @@ const donut = new geolonia.maps.Polygon({
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject#setvalues)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject/#setvalues)
 
 ***
 
@@ -479,7 +479,7 @@ const donut = new geolonia.maps.Polygon({
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject#unbind)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject/#unbind)
 
 ***
 
@@ -495,4 +495,4 @@ const donut = new geolonia.maps.Polygon({
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject#unbindall)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject/#unbindall)

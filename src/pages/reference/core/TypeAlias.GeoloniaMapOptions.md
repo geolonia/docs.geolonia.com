@@ -14,7 +14,7 @@ page: reference
 
 > **GeoloniaMapOptions** = `MapOptions` & `object`
 
-[GeoloniaMap](/reference/core/Class.GeoloniaMap) のコンストラクタに渡すオプション。
+[GeoloniaMap](/reference/core/Class.GeoloniaMap/) のコンストラクタに渡すオプション。
 
 MapLibre GL JS の `MapOptions` を拡張し、Geolonia 固有の設定
 （API キー、スタイル、マーカー、各種コントロール、GeoJSON 表示など）を
@@ -42,17 +42,17 @@ Geolonia の API キー。Geolonia がホストするスタイルやタイルを
 
 ### choropleth?
 
-> `optional` **choropleth?**: `string` \| [`ChoroplethOptions`](/reference/core/TypeAlias.ChoroplethOptions)
+> `optional` **choropleth?**: `string` \| [`ChoroplethOptions`](/reference/core/TypeAlias.ChoroplethOptions/)
 
 `geojson` のポリゴンを、プロパティの値で塗り分ける（コロプレス）。
-プロパティ名の文字列、または [ChoroplethOptions](/reference/core/TypeAlias.ChoroplethOptions) を指定する。
-数値の値は連続した色で、`colors` に [ColorMap](/reference/core/TypeAlias.ColorMap) を渡したときは値ごとの色で塗る。
+プロパティ名の文字列、または [ChoroplethOptions](/reference/core/TypeAlias.ChoroplethOptions/) を指定する。
+数値の値は連続した色で、`colors` に [ColorMap](/reference/core/TypeAlias.ColorMap/) を渡したときは値ごとの色で塗る。
 地物の simplestyle の `fill` より優先する。地物に `fill-opacity` がないときの不透明度は、
 背景の地図が透けるよう 1 ではなく 0.7 にする。
 
 ### circle?
 
-> `optional` **circle?**: [`CircleOptions`](/reference/core/TypeAlias.CircleOptions)
+> `optional` **circle?**: [`CircleOptions`](/reference/core/TypeAlias.CircleOptions/)
 
 `geojson` のポイントの円の大きさと色を、プロパティの値で変える。
 指定するとクラスタリングは行わず、`marker-symbol` を持つポイントも円で描く（アイコンとタイトルは表示しない）。
@@ -101,11 +101,11 @@ Geolonia の API キー。Geolonia がホストするスタイルやタイルを
 
 ### extrusion?
 
-> `optional` **extrusion?**: `string` \| [`ExtrusionOptions`](/reference/core/TypeAlias.ExtrusionOptions)
+> `optional` **extrusion?**: `string` \| [`ExtrusionOptions`](/reference/core/TypeAlias.ExtrusionOptions/)
 
 `geojson` のポリゴンを、プロパティの値に応じた高さで立体的に描く。
 プロパティ名の文字列を渡すと、そのプロパティで高さと色の両方を決める。
-高さと色を別のプロパティにするときは [ExtrusionOptions](/reference/core/TypeAlias.ExtrusionOptions) を指定する。
+高さと色を別のプロパティにするときは [ExtrusionOptions](/reference/core/TypeAlias.ExtrusionOptions/) を指定する。
 地物の simplestyle の `fill` と `choropleth` より優先する。立体に見せるには `pitch` も指定する。
 
 ### fullscreenControl?
@@ -158,10 +158,10 @@ Geolonia のロゴコントロール。`true` / `false`、または表示位置�
 
 ### heatmap?
 
-> `optional` **heatmap?**: `boolean` \| `string` \| [`HeatmapOptions`](/reference/core/TypeAlias.HeatmapOptions)
+> `optional` **heatmap?**: `boolean` \| `string` \| [`HeatmapOptions`](/reference/core/TypeAlias.HeatmapOptions/)
 
 `geojson` のポイントをヒートマップで描く。`true` で重みなし、
-プロパティ名の文字列でその値を重みにする。[HeatmapOptions](/reference/core/TypeAlias.HeatmapOptions) も指定できる。
+プロパティ名の文字列でその値を重みにする。[HeatmapOptions](/reference/core/TypeAlias.HeatmapOptions/) も指定できる。
 指定するとクラスタリングとポイントのマーカーは表示しない。
 
 ### lang?
@@ -200,11 +200,11 @@ Geolonia のロゴコントロール。`true` / `false`、または表示位置�
 
 ### mask?
 
-> `optional` **mask?**: `string` \| [`MaskOptions`](/reference/core/TypeAlias.MaskOptions)
+> `optional` **mask?**: `string` \| [`MaskOptions`](/reference/core/TypeAlias.MaskOptions/)
 
-指定した範囲（市区町村の境界など）の外側を暗くする。境界の GeoJSON の URL、または [MaskOptions](/reference/core/TypeAlias.MaskOptions) を指定する。
+指定した範囲（市区町村の境界など）の外側を暗くする。境界の GeoJSON の URL、または [MaskOptions](/reference/core/TypeAlias.MaskOptions/) を指定する。
 マスクは既定では背景の地図のすべてのレイヤーの上に入れるので、範囲の外は地名のラベルも含めて暗くなる。
-`geojson` と `simpleVector` の地物はマスクの上に表示する。入れる位置は [MaskOptions.beforeId](/reference/core/TypeAlias.MaskOptions#beforeid) で変えられる。
+`geojson` と `simpleVector` の地物はマスクの上に表示する。入れる位置は [MaskOptions.beforeId](/reference/core/TypeAlias.MaskOptions/#beforeid) で変えられる。
 `center`、`bounds`、`geojson`、`simpleVector` が未指定のときは、境界の範囲に自動的にフィットする。
 
 ### navigationControl?
@@ -246,7 +246,7 @@ Worker の再起動（MapLibre 6.16 以降）で MapLibre がスタイルを作�
 
 ### rasterTiles?
 
-> `optional` **rasterTiles?**: [`RasterTilesOptions`](/reference/core/TypeAlias.RasterTilesOptions)
+> `optional` **rasterTiles?**: [`RasterTilesOptions`](/reference/core/TypeAlias.RasterTilesOptions/)
 
 他の配信元のラスタタイル（ハザードマップ、地理院タイルなど）を 1 枚重ねる。
 スタイルの最初の symbol レイヤの下（ラベルの下）に重ね、symbol レイヤが無いスタイルでは一番上に重ねる。

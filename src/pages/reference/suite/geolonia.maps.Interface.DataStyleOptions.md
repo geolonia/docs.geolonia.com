@@ -4,15 +4,15 @@ title: 'Interface: DataStyleOptions'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / DataStyleOptions
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / DataStyleOptions
 
 # Interface: DataStyleOptions
 
-[Data](/reference/suite/geolonia.maps.Class.Data) に追加された地物の描画スタイルです。
+[Data](/reference/suite/geolonia.maps.Class.Data/) に追加された地物の描画スタイルです。
 
 ## Properties
 

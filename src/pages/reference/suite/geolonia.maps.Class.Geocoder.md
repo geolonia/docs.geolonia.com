@@ -4,11 +4,11 @@ title: 'Class: Geocoder'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / Geocoder
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / Geocoder
 
 # Class: Geocoder
 
@@ -42,7 +42,7 @@ map.fitBounds(results[0].geometry.viewport);
 
 ### geocode()
 
-> **geocode**(`request`, `callback?`): `Promise`\<[`GeocoderResponse`](/reference/suite/geolonia.maps.Interface.GeocoderResponse)\>
+> **geocode**(`request`, `callback?`): `Promise`\<[`GeocoderResponse`](/reference/suite/geolonia.maps.Interface.GeocoderResponse/)\>
 
 住所を検索します。
 
@@ -50,7 +50,7 @@ map.fitBounds(results[0].geometry.viewport);
 
 ##### request
 
-[`GeocoderRequest`](/reference/suite/geolonia.maps.Interface.GeocoderRequest)
+[`GeocoderRequest`](/reference/suite/geolonia.maps.Interface.GeocoderRequest/)
 
 検索するリクエスト。`address` が必要です。
 
@@ -58,12 +58,12 @@ map.fitBounds(results[0].geometry.viewport);
 
 (`results`, `status`) => `void`
 
-指定すると、結果（失敗時は `null`）と [GeocoderStatus](/reference/suite/geolonia.maps.Variable.GeocoderStatus) を渡して呼び出します。
+指定すると、結果（失敗時は `null`）と [GeocoderStatus](/reference/suite/geolonia.maps.Variable.GeocoderStatus/) を渡して呼び出します。
 
 #### Returns
 
-`Promise`\<[`GeocoderResponse`](/reference/suite/geolonia.maps.Interface.GeocoderResponse)\>
+`Promise`\<[`GeocoderResponse`](/reference/suite/geolonia.maps.Interface.GeocoderResponse/)\>
 
-結果に解決される Promise。失敗した場合は [MapsRequestError](/reference/suite/geolonia.maps.Class.MapsRequestError) で reject されます。
+結果に解決される Promise。失敗した場合は [MapsRequestError](/reference/suite/geolonia.maps.Class.MapsRequestError/) で reject されます。
   `fulfillOnZeroResults` が `true` なら、住所を特定できなかった場合も空の `results` で解決します。
   `callback` を指定した場合、Promise を扱わなくても未処理の reject にはなりません。

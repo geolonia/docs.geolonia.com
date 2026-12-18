@@ -4,17 +4,17 @@ title: 'Variable: GeocoderLocationType'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / GeocoderLocationType
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / GeocoderLocationType
 
 # Variable: GeocoderLocationType
 
 > `const` **GeocoderLocationType**: `object`
 
-[GeocoderGeometry.location](/reference/suite/geolonia.maps.Interface.GeocoderGeometry#location) の正確さを表す値です。
+[GeocoderGeometry.location](/reference/suite/geolonia.maps.Interface.GeocoderGeometry/#location) の正確さを表す値です。
 
 ## Type Declaration
 

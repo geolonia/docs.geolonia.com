@@ -4,11 +4,11 @@ title: 'Class: Circle'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / Circle
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / Circle
 
 # Class: Circle
 
@@ -19,9 +19,9 @@ MapLibre の GeoJSON fill/line ソース・レイヤーを利用し、
 Haversine の逆計算で円周上の座標列を近似ポリゴンとして生成します。
 
 円をクリックすると `"click"` イベントを発火します。リスナーには、クリック
-位置の `latLng`（[LatLng](/reference/suite/geolonia.maps.Class.LatLng)）と元の DOM イベントの `domEvent` を持つ
+位置の `latLng`（[LatLng](/reference/suite/geolonia.maps.Class.LatLng/)）と元の DOM イベントの `domEvent` を持つ
 オブジェクトが渡されます。非表示（`visible: false`）の間は発火しません。
-図形上のクリックでは、地図（[Map](/reference/suite/geolonia.maps.Class.Map)）の `"click"` イベントは発火しません。
+図形上のクリックでは、地図（[Map](/reference/suite/geolonia.maps.Class.Map/)）の `"click"` イベントは発火しません。
 
 ## Example
 
@@ -41,7 +41,7 @@ circle.setRadius(1000);
 
 ## Extends
 
-- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 ## Constructors
 
@@ -55,7 +55,7 @@ circle.setRadius(1000);
 
 ##### options?
 
-[`CircleOptions`](/reference/suite/geolonia.maps.Interface.CircleOptions)
+[`CircleOptions`](/reference/suite/geolonia.maps.Interface.CircleOptions/)
 
 初期の中心、半径、地図、描画スタイルです。`center` と `map`
   の両方が指定された場合、円はすぐに表示されます。
@@ -66,13 +66,13 @@ circle.setRadius(1000);
 
 #### Overrides
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject#constructor)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject/#constructor)
 
 ## Methods
 
 ### addListener()
 
-> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
 指定した名前のイベントが発火するたびに実行されるハンドラを登録します。
 
@@ -87,20 +87,20 @@ circle.setRadius(1000);
 
 ##### handler
 
-[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler)
+[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler/)
 
 イベントが発火するたびに、そのイベントの引数とともに呼び出されます。
 
 #### Returns
 
-[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
-[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener) ハンドル。登録を解除するには `remove()` を
+[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/) ハンドル。登録を解除するには `remove()` を
   呼び出します。
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject#addlistener)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject/#addlistener)
 
 ***
 
@@ -122,7 +122,7 @@ circle.setRadius(1000);
 
 ##### target
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 バインド先のオブジェクト。
 
@@ -145,7 +145,7 @@ circle.setRadius(1000);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject#bindto)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject/#bindto)
 
 ***
 
@@ -170,44 +170,44 @@ circle.setRadius(1000);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`get`](/reference/suite/geolonia.maps.Class.MVCObject#get)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`get`](/reference/suite/geolonia.maps.Class.MVCObject/#get)
 
 ***
 
 ### getBounds()
 
-> **getBounds**(): [`LatLngBounds`](/reference/suite/geolonia.maps.Class.LatLngBounds) \| `null`
+> **getBounds**(): [`LatLngBounds`](/reference/suite/geolonia.maps.Class.LatLngBounds/) \| `null`
 
 円のバウンディングボックスを返します。
 中心または半径が未設定の場合は `null` を返します。
 
 #### Returns
 
-[`LatLngBounds`](/reference/suite/geolonia.maps.Class.LatLngBounds) \| `null`
+[`LatLngBounds`](/reference/suite/geolonia.maps.Class.LatLngBounds/) \| `null`
 
 ***
 
 ### getCenter()
 
-> **getCenter**(): [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng) \| `null`
+> **getCenter**(): [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/) \| `null`
 
 円の中心座標を返します。設定されていない場合は `null` を返します。
 
 #### Returns
 
-[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng) \| `null`
+[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/) \| `null`
 
 ***
 
 ### getMap()
 
-> **getMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+> **getMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 この円が追加されている地図を返します。取り外された状態の場合は `null` を返します。
 
 #### Returns
 
-[`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+[`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 ***
 
@@ -252,7 +252,7 @@ circle.setRadius(1000);
 > **notify**(`key`): `void`
 
 プロパティの `{key}_changed` イベントを手動で発火し、そのすべてのリスナーに
-通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject#set) で再代入されるのではなく、その場で
+通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject/#set) で再代入されるのではなく、その場で
 変更された場合に役立ちます。
 
 #### Parameters
@@ -269,7 +269,7 @@ circle.setRadius(1000);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject#notify)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject/#notify)
 
 ***
 
@@ -278,7 +278,7 @@ circle.setRadius(1000);
 > **set**(`key`, `value`): `void`
 
 名前付きプロパティを設定し、その `{key}_changed` イベントを発火します。
-[bindTo](/reference/suite/geolonia.maps.Class.MVCObject#bindto) でバインドされた値を置き換える場合は、
+[bindTo](/reference/suite/geolonia.maps.Class.MVCObject/#bindto) でバインドされた値を置き換える場合は、
 先にバインディングを削除します。
 
 #### Parameters
@@ -301,7 +301,7 @@ circle.setRadius(1000);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`set`](/reference/suite/geolonia.maps.Class.MVCObject#set)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`set`](/reference/suite/geolonia.maps.Class.MVCObject/#set)
 
 ***
 
@@ -315,7 +315,7 @@ circle.setRadius(1000);
 
 ##### center
 
-[`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)
+[`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/)
 
 新しい中心座標です。
 
@@ -335,7 +335,7 @@ circle.setRadius(1000);
 
 ##### map
 
-[`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+[`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 円を描画する地図、または取り外す場合は `null` です。
 
@@ -355,7 +355,7 @@ circle.setRadius(1000);
 
 ##### options
 
-[`CircleOptions`](/reference/suite/geolonia.maps.Interface.CircleOptions)
+[`CircleOptions`](/reference/suite/geolonia.maps.Interface.CircleOptions/)
 
 更新するオプションです。指定されていないものは変更されません。
 
@@ -406,7 +406,7 @@ circle.setRadius(1000);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject#setvalues)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject/#setvalues)
 
 ***
 
@@ -471,7 +471,7 @@ circle.setRadius(1000);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject#unbind)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject/#unbind)
 
 ***
 
@@ -487,4 +487,4 @@ circle.setRadius(1000);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject#unbindall)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject/#unbindall)

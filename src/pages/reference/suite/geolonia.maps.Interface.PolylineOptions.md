@@ -4,21 +4,21 @@ title: 'Interface: PolylineOptions'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / PolylineOptions
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / PolylineOptions
 
 # Interface: PolylineOptions
 
-[Polyline](/reference/suite/geolonia.maps.Class.Polyline) を構築するためのオプションです。
+[Polyline](/reference/suite/geolonia.maps.Class.Polyline/) を構築するためのオプションです。
 
 ## Properties
 
 ### map?
 
-> `optional` **map?**: [`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+> `optional` **map?**: [`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 折れ線を追加する地図です。省略する（または `null` を渡す）と、取り外した状態で作成します。
 
@@ -26,12 +26,12 @@ page: reference
 
 ### path?
 
-> `optional` **path?**: [`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)\> \| [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)[]
+> `optional` **path?**: [`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray/)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)\> \| [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/)[]
 
 折れ線を構成する順序付きの頂点座標です。
 2 点未満のパスは表示されません。
 
-[MVCArray](/reference/suite/geolonia.maps.Class.MVCArray) を渡すとその配列が直接使われ、
+[MVCArray](/reference/suite/geolonia.maps.Class.MVCArray/) を渡すとその配列が直接使われ、
 以降の変異操作 (`push`, `setAt` など) で自動的に再描画されます。
 
 ***

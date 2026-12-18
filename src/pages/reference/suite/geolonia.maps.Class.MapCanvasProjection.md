@@ -4,28 +4,28 @@ title: 'Class: MapCanvasProjection'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / MapCanvasProjection
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / MapCanvasProjection
 
 # Class: MapCanvasProjection
 
 現在の地図ビューにおける地理座標と画面上のピクセル位置の相互変換を行います。
-[Map.getProjection](/reference/suite/geolonia.maps.Class.Map#getprojection) から、またはオーバーレイ内では
-[OverlayView.getProjection](/reference/suite/geolonia.maps.Class.OverlayView#getprojection) から取得します。
+[Map.getProjection](/reference/suite/geolonia.maps.Class.Map/#getprojection) から、またはオーバーレイ内では
+[OverlayView.getProjection](/reference/suite/geolonia.maps.Class.OverlayView/#getprojection) から取得します。
 
 ## Remarks
 
 ピクセル座標は地図のオーバーレイコンテナを基準とするため、
-[MapPanes](/reference/suite/geolonia.maps.Interface.MapPanes) のペインに追加した要素と位置が揃います。
+[MapPanes](/reference/suite/geolonia.maps.Interface.MapPanes/) のペインに追加した要素と位置が揃います。
 
 ## Methods
 
 ### fromDivPixelToLatLng()
 
-> **fromDivPixelToLatLng**(`pixel`): [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng) \| `null`
+> **fromDivPixelToLatLng**(`pixel`): [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/) \| `null`
 
 オーバーレイコンテナ内のピクセル位置を、地理座標の点に変換します。
 
@@ -45,9 +45,9 @@ page: reference
 
 #### Returns
 
-[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng) \| `null`
+[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/) \| `null`
 
-対応する [LatLng](/reference/suite/geolonia.maps.Class.LatLng)。取得できない場合は `null`。
+対応する [LatLng](/reference/suite/geolonia.maps.Class.LatLng/)。取得できない場合は `null`。
 
 ***
 
@@ -61,7 +61,7 @@ page: reference
 
 ##### latLng
 
-[`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)
+[`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/)
 
 変換する点。
 

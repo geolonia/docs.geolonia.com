@@ -4,16 +4,16 @@ title: 'Interface: Symbol'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / Symbol
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / Symbol
 
 # Interface: Symbol
 
 ベクター記号によるマーカーアイコンの定義です。
-SVG パスまたは定義済みの [SymbolPath](/reference/suite/geolonia.maps.Variable.SymbolPath) を指定し、
+SVG パスまたは定義済みの [SymbolPath](/reference/suite/geolonia.maps.Variable.SymbolPath/) を指定し、
 色やサイズを設定することで、画像アセット無しでマーカーを描画できます。
 
 ## Properties
@@ -36,9 +36,9 @@ SVG パスまたは定義済みの [SymbolPath](/reference/suite/geolonia.maps.V
 
 ### path
 
-> **path**: `string` \| [`SymbolPath`](/reference/suite/geolonia.maps.TypeAlias.SymbolPath)
+> **path**: `string` \| [`SymbolPath`](/reference/suite/geolonia.maps.TypeAlias.SymbolPath/)
 
-記号の形状です。[SymbolPath](/reference/suite/geolonia.maps.Variable.SymbolPath) の値または SVG パス記法の文字列を指定します。
+記号の形状です。[SymbolPath](/reference/suite/geolonia.maps.Variable.SymbolPath/) の値または SVG パス記法の文字列を指定します。
 
 ***
 

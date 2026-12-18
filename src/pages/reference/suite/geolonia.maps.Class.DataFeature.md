@@ -4,18 +4,18 @@ title: 'Class: DataFeature'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / DataFeature
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / DataFeature
 
 # Class: DataFeature
 
-[Data](/reference/suite/geolonia.maps.Class.Data) が保持する 1 件の地物です。
+[Data](/reference/suite/geolonia.maps.Class.Data/) が保持する 1 件の地物です。
 
 一般的な地図 SDK の Data レイヤーにおける Feature に相当します。
-ジオメトリと属性を保持し、[Data.setStyle](/reference/suite/geolonia.maps.Class.Data#setstyle) に渡すスタイル関数の引数になります。
+ジオメトリと属性を保持し、[Data.setStyle](/reference/suite/geolonia.maps.Class.Data/#setstyle) に渡すスタイル関数の引数になります。
 
 ## Example
 
@@ -40,7 +40,7 @@ feature.getProperty("name"); // "東京駅"
 
 ##### options?
 
-[`DataFeatureOptions`](/reference/suite/geolonia.maps.Interface.DataFeatureOptions)
+[`DataFeatureOptions`](/reference/suite/geolonia.maps.Interface.DataFeatureOptions/)
 
 識別子、ジオメトリ、属性です。
 

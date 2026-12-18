@@ -21,7 +21,7 @@ sidebar: api
 
 JavaScript から地図を命令的に操作するライブラリです。`geolonia.maps` 名前空間の下にクラスと型が並びます。
 
-- [maps-suite のリファレンス](/reference/suite/geolonia.Namespace.maps)
+- [maps-suite のリファレンス](/reference/suite/geolonia.Namespace.maps/)
 
 `Map` と `Marker` のほか、`InfoWindow` や `MarkerClusterer`、`Circle` や `Polygon` などの図形、`LatLng` や `LatLngBounds` といった値の型があります。ジオメトリの型が混在した GeoJSON をまとめて描画したいときは、`Map.data` から使う `Data` レイヤーがあります。
 

@@ -4,11 +4,11 @@ title: 'Class: OverlayView'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / OverlayView
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / OverlayView
 
 # Class: OverlayView
 
@@ -45,7 +45,7 @@ new LabelOverlay().setMap(map);
 
 ## Extends
 
-- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 ## Constructors
 
@@ -59,13 +59,13 @@ new LabelOverlay().setMap(map);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject#constructor)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject/#constructor)
 
 ## Methods
 
 ### addListener()
 
-> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
 指定した名前のイベントが発火するたびに実行されるハンドラを登録します。
 
@@ -80,20 +80,20 @@ new LabelOverlay().setMap(map);
 
 ##### handler
 
-[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler)
+[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler/)
 
 イベントが発火するたびに、そのイベントの引数とともに呼び出されます。
 
 #### Returns
 
-[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
-[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener) ハンドル。登録を解除するには `remove()` を
+[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/) ハンドル。登録を解除するには `remove()` を
   呼び出します。
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject#addlistener)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject/#addlistener)
 
 ***
 
@@ -115,7 +115,7 @@ new LabelOverlay().setMap(map);
 
 ##### target
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 バインド先のオブジェクト。
 
@@ -138,7 +138,7 @@ new LabelOverlay().setMap(map);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject#bindto)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject/#bindto)
 
 ***
 
@@ -176,45 +176,45 @@ new LabelOverlay().setMap(map);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`get`](/reference/suite/geolonia.maps.Class.MVCObject#get)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`get`](/reference/suite/geolonia.maps.Class.MVCObject/#get)
 
 ***
 
 ### getMap()
 
-> **getMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+> **getMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 このオーバーレイが紐付いている地図を返します。紐付いていない場合は `null` を返します。
 
 #### Returns
 
-[`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+[`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 ***
 
 ### getPanes()
 
-> **getPanes**(): [`MapPanes`](/reference/suite/geolonia.maps.Interface.MapPanes) \| `null`
+> **getPanes**(): [`MapPanes`](/reference/suite/geolonia.maps.Interface.MapPanes/) \| `null`
 
-オーバーレイの要素を追加する [MapPanes](/reference/suite/geolonia.maps.Interface.MapPanes) を返します。オーバーレイが
+オーバーレイの要素を追加する [MapPanes](/reference/suite/geolonia.maps.Interface.MapPanes/) を返します。オーバーレイが
 まだ地図に追加されていない場合は `null` を返します。
 
 #### Returns
 
-[`MapPanes`](/reference/suite/geolonia.maps.Interface.MapPanes) \| `null`
+[`MapPanes`](/reference/suite/geolonia.maps.Interface.MapPanes/) \| `null`
 
 ***
 
 ### getProjection()
 
-> **getProjection**(): [`MapCanvasProjection`](/reference/suite/geolonia.maps.Class.MapCanvasProjection)
+> **getProjection**(): [`MapCanvasProjection`](/reference/suite/geolonia.maps.Class.MapCanvasProjection/)
 
-オーバーレイの要素を配置するための [MapCanvasProjection](/reference/suite/geolonia.maps.Class.MapCanvasProjection) を返します。
+オーバーレイの要素を配置するための [MapCanvasProjection](/reference/suite/geolonia.maps.Class.MapCanvasProjection/) を返します。
 [draw](#draw) の中で利用すると最も便利です。
 
 #### Returns
 
-[`MapCanvasProjection`](/reference/suite/geolonia.maps.Class.MapCanvasProjection)
+[`MapCanvasProjection`](/reference/suite/geolonia.maps.Class.MapCanvasProjection/)
 
 ***
 
@@ -223,7 +223,7 @@ new LabelOverlay().setMap(map);
 > **notify**(`key`): `void`
 
 プロパティの `{key}_changed` イベントを手動で発火し、そのすべてのリスナーに
-通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject#set) で再代入されるのではなく、その場で
+通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject/#set) で再代入されるのではなく、その場で
 変更された場合に役立ちます。
 
 #### Parameters
@@ -240,7 +240,7 @@ new LabelOverlay().setMap(map);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject#notify)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject/#notify)
 
 ***
 
@@ -275,7 +275,7 @@ new LabelOverlay().setMap(map);
 > **set**(`key`, `value`): `void`
 
 名前付きプロパティを設定し、その `{key}_changed` イベントを発火します。
-[bindTo](/reference/suite/geolonia.maps.Class.MVCObject#bindto) でバインドされた値を置き換える場合は、
+[bindTo](/reference/suite/geolonia.maps.Class.MVCObject/#bindto) でバインドされた値を置き換える場合は、
 先にバインディングを削除します。
 
 #### Parameters
@@ -298,7 +298,7 @@ new LabelOverlay().setMap(map);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`set`](/reference/suite/geolonia.maps.Class.MVCObject#set)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`set`](/reference/suite/geolonia.maps.Class.MVCObject/#set)
 
 ***
 
@@ -314,7 +314,7 @@ new LabelOverlay().setMap(map);
 
 ##### map
 
-[`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+[`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 オーバーレイを追加する地図。削除する場合は `null`。
 
@@ -345,7 +345,7 @@ new LabelOverlay().setMap(map);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject#setvalues)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject/#setvalues)
 
 ***
 
@@ -370,7 +370,7 @@ new LabelOverlay().setMap(map);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject#unbind)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject/#unbind)
 
 ***
 
@@ -386,4 +386,4 @@ new LabelOverlay().setMap(map);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject#unbindall)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject/#unbindall)

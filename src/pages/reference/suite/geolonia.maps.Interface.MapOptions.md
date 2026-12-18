@@ -4,15 +4,15 @@ title: 'Interface: MapOptions'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / MapOptions
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / MapOptions
 
 # Interface: MapOptions
 
-[Map](/reference/suite/geolonia.maps.Class.Map) を構築するためのオプションです。
+[Map](/reference/suite/geolonia.maps.Class.Map/) を構築するためのオプションです。
 
 ## Properties
 
@@ -26,7 +26,7 @@ page: reference
 
 ### center?
 
-> `optional` **center?**: [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)
+> `optional` **center?**: [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/)
 
 地図の初期中心です。デフォルトは `{ lat: 0, lng: 0 }` (経度 0 / 緯度 0)
 です。
@@ -104,7 +104,7 @@ page: reference
 
 3D 建物（対応スタイルの建物の立体表示）を有効にするかどうかです。
 一般的なベクター地図 SDK の挙動に合わせ、デフォルトは `true`（有効）です。
-地図を傾ける（[tilt](#tilt) や [setTilt](/reference/suite/geolonia.maps.Class.Map#settilt)）と
+地図を傾ける（[tilt](#tilt) や [setTilt](/reference/suite/geolonia.maps.Class.Map/#settilt)）と
 建物が立体で表示されます。立体表示を無効にしたい場合は `false` を指定します。
 
 ***

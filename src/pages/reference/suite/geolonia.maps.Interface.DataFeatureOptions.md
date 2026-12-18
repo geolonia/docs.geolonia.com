@@ -4,15 +4,15 @@ title: 'Interface: DataFeatureOptions'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / DataFeatureOptions
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / DataFeatureOptions
 
 # Interface: DataFeatureOptions
 
-[DataFeature](/reference/suite/geolonia.maps.Class.DataFeature) を構築するためのオプションです。
+[DataFeature](/reference/suite/geolonia.maps.Class.DataFeature/) を構築するためのオプションです。
 
 ## Properties
 
@@ -28,7 +28,7 @@ page: reference
 
 > `optional` **id?**: `string` \| `number`
 
-地物の識別子です。[Data.getFeatureById](/reference/suite/geolonia.maps.Class.Data#getfeaturebyid) で参照できます。
+地物の識別子です。[Data.getFeatureById](/reference/suite/geolonia.maps.Class.Data/#getfeaturebyid) で参照できます。
 
 ***
 

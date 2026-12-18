@@ -4,16 +4,16 @@ title: 'Class: MapElement'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / MapElement
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / MapElement
 
 # Class: MapElement
 
 `<geolonia-map>` カスタム要素は、プレーンな HTML で地図をページに配置する
-宣言的な方法です。内部で [Map](/reference/suite/geolonia.maps.Class.Map) を生成・管理しており、
+宣言的な方法です。内部で [Map](/reference/suite/geolonia.maps.Class.Map/) を生成・管理しており、
 [innerMap](#innermap) プロパティを通じてアクセスできます。
 
 この要素はモジュールの読み込み時に `geolonia-map` として自身を登録するため、
@@ -106,14 +106,14 @@ Geolonia の API キーです。
 
 #### Get Signature
 
-> **get** **center**(): [`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral) \| [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng) \| `undefined`
+> **get** **center**(): [`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral/) \| [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/) \| `undefined`
 
 地図の中心です。接続後に読み取ると現在の地図の値を反映し、書き込むと
 地図の中心を移動します。
 
 ##### Returns
 
-[`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral) \| [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng) \| `undefined`
+[`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral/) \| [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/) \| `undefined`
 
 #### Set Signature
 
@@ -123,9 +123,9 @@ Geolonia の API キーです。
 
 ###### value
 
-`string` \| [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng) \| `undefined`
+`string` \| [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/) \| `undefined`
 
-`{ lat, lng }` / [LatLng](/reference/suite/geolonia.maps.Class.LatLng) のほか、属性と同じ
+`{ lat, lng }` / [LatLng](/reference/suite/geolonia.maps.Class.LatLng/) のほか、属性と同じ
   `"lat,lng"` 形式の文字列も受け付けます。React のようにカスタム要素へ
   属性ではなくプロパティで値を渡すフレームワークからも同じ記述で動くように
   するためです。解釈できない文字列は無視され、現在の値を保ちます。
@@ -168,14 +168,14 @@ Geolonia の API キーです。
 
 #### Get Signature
 
-> **get** **innerMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+> **get** **innerMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
-この要素が管理する [Map](/reference/suite/geolonia.maps.Class.Map) インスタンスです。要素が DOM に接続される前は
+この要素が管理する [Map](/reference/suite/geolonia.maps.Class.Map/) インスタンスです。要素が DOM に接続される前は
 `null` になります。命令的な API のすべてを利用するために使用します。
 
 ##### Returns
 
-[`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+[`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 ***
 

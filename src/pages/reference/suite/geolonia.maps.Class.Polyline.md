@@ -4,11 +4,11 @@ title: 'Class: Polyline'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / Polyline
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / Polyline
 
 # Class: Polyline
 
@@ -17,14 +17,14 @@ page: reference
 一般的な地図 SDK の折れ線（Polyline）コンポーネントに相当します。ルート、経路、
 距離線などを表示するのに使用します。
 
-パスは [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray)`<`[LatLng](/reference/suite/geolonia.maps.Class.LatLng)`>` として管理されるため、
+パスは [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray/)`<`[LatLng](/reference/suite/geolonia.maps.Class.LatLng/)`>` として管理されるため、
 `polyline.getPath().push(...)` や `setAt` などの変異操作を行うと
 折れ線は自動的に再描画されます。
 
 折れ線をクリックすると `"click"` イベントを発火します。リスナーには、クリック
-位置の `latLng`（[LatLng](/reference/suite/geolonia.maps.Class.LatLng)）と元の DOM イベントの `domEvent` を持つ
+位置の `latLng`（[LatLng](/reference/suite/geolonia.maps.Class.LatLng/)）と元の DOM イベントの `domEvent` を持つ
 オブジェクトが渡されます。非表示（`visible: false`）の間は発火しません。
-図形上のクリックでは、地図（[Map](/reference/suite/geolonia.maps.Class.Map)）の `"click"` イベントは発火しません。
+図形上のクリックでは、地図（[Map](/reference/suite/geolonia.maps.Class.Map/)）の `"click"` イベントは発火しません。
 
 ## Example
 
@@ -46,7 +46,7 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 ## Extends
 
-- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 ## Constructors
 
@@ -60,7 +60,7 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 ##### options?
 
-[`PolylineOptions`](/reference/suite/geolonia.maps.Interface.PolylineOptions)
+[`PolylineOptions`](/reference/suite/geolonia.maps.Interface.PolylineOptions/)
 
 初期のパス、地図、描画スタイルです。`path` と `map`
   の両方が指定された場合、折れ線はすぐに表示されます。
@@ -71,13 +71,13 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 #### Overrides
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject#constructor)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject/#constructor)
 
 ## Methods
 
 ### addListener()
 
-> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
 指定した名前のイベントが発火するたびに実行されるハンドラを登録します。
 
@@ -92,20 +92,20 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 ##### handler
 
-[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler)
+[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler/)
 
 イベントが発火するたびに、そのイベントの引数とともに呼び出されます。
 
 #### Returns
 
-[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
-[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener) ハンドル。登録を解除するには `remove()` を
+[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/) ハンドル。登録を解除するには `remove()` を
   呼び出します。
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject#addlistener)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject/#addlistener)
 
 ***
 
@@ -127,7 +127,7 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 ##### target
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 バインド先のオブジェクト。
 
@@ -150,7 +150,7 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject#bindto)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject/#bindto)
 
 ***
 
@@ -175,34 +175,34 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`get`](/reference/suite/geolonia.maps.Class.MVCObject#get)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`get`](/reference/suite/geolonia.maps.Class.MVCObject/#get)
 
 ***
 
 ### getMap()
 
-> **getMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+> **getMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 この折れ線が追加されている地図を返します。取り外された状態の場合は `null` を返します。
 
 #### Returns
 
-[`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+[`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 ***
 
 ### getPath()
 
-> **getPath**(): [`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)\>
+> **getPath**(): [`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray/)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)\>
 
-折れ線を構成する頂点座標の [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray) を返します。
+折れ線を構成する頂点座標の [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray/) を返します。
 
-返される [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray) を直接変異させる（`push` / `setAt` / `removeAt` など）と、
+返される [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray/) を直接変異させる（`push` / `setAt` / `removeAt` など）と、
 折れ線は自動的に再描画されます。
 
 #### Returns
 
-[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)\>
+[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray/)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)\>
 
 ***
 
@@ -235,7 +235,7 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 > **notify**(`key`): `void`
 
 プロパティの `{key}_changed` イベントを手動で発火し、そのすべてのリスナーに
-通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject#set) で再代入されるのではなく、その場で
+通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject/#set) で再代入されるのではなく、その場で
 変更された場合に役立ちます。
 
 #### Parameters
@@ -252,7 +252,7 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject#notify)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject/#notify)
 
 ***
 
@@ -261,7 +261,7 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 > **set**(`key`, `value`): `void`
 
 名前付きプロパティを設定し、その `{key}_changed` イベントを発火します。
-[bindTo](/reference/suite/geolonia.maps.Class.MVCObject#bindto) でバインドされた値を置き換える場合は、
+[bindTo](/reference/suite/geolonia.maps.Class.MVCObject/#bindto) でバインドされた値を置き換える場合は、
 先にバインディングを削除します。
 
 #### Parameters
@@ -284,7 +284,7 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`set`](/reference/suite/geolonia.maps.Class.MVCObject#set)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`set`](/reference/suite/geolonia.maps.Class.MVCObject/#set)
 
 ***
 
@@ -298,7 +298,7 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 ##### map
 
-[`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+[`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 折れ線を描画する地図、または取り外す場合は `null` です。
 
@@ -318,7 +318,7 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 ##### options
 
-[`PolylineOptions`](/reference/suite/geolonia.maps.Interface.PolylineOptions)
+[`PolylineOptions`](/reference/suite/geolonia.maps.Interface.PolylineOptions/)
 
 更新するオプションです。指定されていないものは変更されません。
 
@@ -338,10 +338,10 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 ##### path
 
-[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)\> \| [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)[]
+[`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray/)\<[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)\> \| [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/)[]
 
-新しいパスです。[MVCArray](/reference/suite/geolonia.maps.Class.MVCArray) または配列を受け付けます。
-  配列を渡した場合は内部で [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray) に変換されます。
+新しいパスです。[MVCArray](/reference/suite/geolonia.maps.Class.MVCArray/) または配列を受け付けます。
+  配列を渡した場合は内部で [MVCArray](/reference/suite/geolonia.maps.Class.MVCArray/) に変換されます。
 
 #### Returns
 
@@ -370,7 +370,7 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject#setvalues)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject/#setvalues)
 
 ***
 
@@ -435,7 +435,7 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject#unbind)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject/#unbind)
 
 ***
 
@@ -451,4 +451,4 @@ polyline.getPath().push(new geolonia.maps.LatLng(35.658, 139.7016));
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject#unbindall)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject/#unbindall)

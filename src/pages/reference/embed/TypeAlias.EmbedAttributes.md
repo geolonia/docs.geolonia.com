@@ -21,14 +21,14 @@ page: reference
 `parseAtts` がコンテナの `dataset` を読み、以下に示す既定値を補う。
 `data-*` で指定された値は文字列のまま保持され、未指定の数値フィールドには
 数値の既定値が入る。on/off のフラグはリテラル文字列 `'on'` / `'off'` である。
-この形はそのまま登録済みの [EmbedPlugin](/reference/embed/TypeAlias.EmbedPlugin) に渡されるため、後方互換のために
+この形はそのまま登録済みの [EmbedPlugin](/reference/embed/TypeAlias.EmbedPlugin/) に渡されるため、後方互換のために
 構造を安定させている。地図自体はこの値から `attsToOptions` を経て構築される。
 
 ## Indexable
 
 > \[`otherKey`: `string`\]: `string` \| `number` \| `undefined`
 
-追加の `data-*` 属性はそのまま透過される（[EmbedPlugin](/reference/embed/TypeAlias.EmbedPlugin) が利用する
+追加の `data-*` 属性はそのまま透過される（[EmbedPlugin](/reference/embed/TypeAlias.EmbedPlugin/) が利用する
 プラグイン固有の属性など）。
 
 ## Properties

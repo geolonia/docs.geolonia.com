@@ -4,11 +4,11 @@ title: 'Class: MarkerClusterer'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / MarkerClusterer
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / MarkerClusterer
 
 # Class: MarkerClusterer
 
@@ -25,7 +25,7 @@ page: reference
 
 クラスタリングは MapLibre 組み込みの GeoJSON クラスタリング
 （Supercluster）を利用しています。マーカーがクラスタラーの管理対象である間は、
-[setMap](/reference/suite/geolonia.maps.Class.Marker#setmap) で自分で地図を変更しないでください。
+[setMap](/reference/suite/geolonia.maps.Class.Marker/#setmap) で自分で地図を変更しないでください。
 
 ## Example
 
@@ -40,7 +40,7 @@ clusterer.addMarker(marker4);
 
 ## Extends
 
-- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 ## Constructors
 
@@ -54,7 +54,7 @@ clusterer.addMarker(marker4);
 
 ##### options?
 
-[`MarkerClustererOptions`](/reference/suite/geolonia.maps.Interface.MarkerClustererOptions)
+[`MarkerClustererOptions`](/reference/suite/geolonia.maps.Interface.MarkerClustererOptions/)
 
 描画先の地図と、クラスタリングするマーカーの初期セットです。
 
@@ -64,13 +64,13 @@ clusterer.addMarker(marker4);
 
 #### Overrides
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject#constructor)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject/#constructor)
 
 ## Methods
 
 ### addListener()
 
-> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
 指定した名前のイベントが発火するたびに実行されるハンドラを登録します。
 
@@ -85,20 +85,20 @@ clusterer.addMarker(marker4);
 
 ##### handler
 
-[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler)
+[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler/)
 
 イベントが発火するたびに、そのイベントの引数とともに呼び出されます。
 
 #### Returns
 
-[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
-[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener) ハンドル。登録を解除するには `remove()` を
+[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/) ハンドル。登録を解除するには `remove()` を
   呼び出します。
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject#addlistener)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject/#addlistener)
 
 ***
 
@@ -112,7 +112,7 @@ clusterer.addMarker(marker4);
 
 ##### marker
 
-[`Marker`](/reference/suite/geolonia.maps.Class.Marker)
+[`Marker`](/reference/suite/geolonia.maps.Class.Marker/)
 
 管理するマーカーです。
 
@@ -132,7 +132,7 @@ clusterer.addMarker(marker4);
 
 ##### markers
 
-[`Marker`](/reference/suite/geolonia.maps.Class.Marker)[]
+[`Marker`](/reference/suite/geolonia.maps.Class.Marker/)[]
 
 管理するマーカーです。
 
@@ -160,7 +160,7 @@ clusterer.addMarker(marker4);
 
 ##### target
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 バインド先のオブジェクト。
 
@@ -183,7 +183,7 @@ clusterer.addMarker(marker4);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject#bindto)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject/#bindto)
 
 ***
 
@@ -220,31 +220,31 @@ clusterer.addMarker(marker4);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`get`](/reference/suite/geolonia.maps.Class.MVCObject#get)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`get`](/reference/suite/geolonia.maps.Class.MVCObject/#get)
 
 ***
 
 ### getMap()
 
-> **getMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+> **getMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 クラスタラーが追加されている地図を返します。取り外されている場合は `null` を返します。
 
 #### Returns
 
-[`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+[`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 ***
 
 ### getMarkers()
 
-> **getMarkers**(): [`Marker`](/reference/suite/geolonia.maps.Class.Marker)[]
+> **getMarkers**(): [`Marker`](/reference/suite/geolonia.maps.Class.Marker/)[]
 
 現在クラスタラーが管理しているマーカーのコピーを返します。
 
 #### Returns
 
-[`Marker`](/reference/suite/geolonia.maps.Class.Marker)[]
+[`Marker`](/reference/suite/geolonia.maps.Class.Marker/)[]
 
 ***
 
@@ -253,7 +253,7 @@ clusterer.addMarker(marker4);
 > **notify**(`key`): `void`
 
 プロパティの `{key}_changed` イベントを手動で発火し、そのすべてのリスナーに
-通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject#set) で再代入されるのではなく、その場で
+通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject/#set) で再代入されるのではなく、その場で
 変更された場合に役立ちます。
 
 #### Parameters
@@ -270,7 +270,7 @@ clusterer.addMarker(marker4);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject#notify)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject/#notify)
 
 ***
 
@@ -285,7 +285,7 @@ clusterer.addMarker(marker4);
 
 ##### marker
 
-[`Marker`](/reference/suite/geolonia.maps.Class.Marker)
+[`Marker`](/reference/suite/geolonia.maps.Class.Marker/)
 
 管理を終了するマーカーです。
 
@@ -305,7 +305,7 @@ clusterer.addMarker(marker4);
 
 ##### markers
 
-[`Marker`](/reference/suite/geolonia.maps.Class.Marker)[]
+[`Marker`](/reference/suite/geolonia.maps.Class.Marker/)[]
 
 管理を終了するマーカーです。
 
@@ -320,7 +320,7 @@ clusterer.addMarker(marker4);
 > **set**(`key`, `value`): `void`
 
 名前付きプロパティを設定し、その `{key}_changed` イベントを発火します。
-[bindTo](/reference/suite/geolonia.maps.Class.MVCObject#bindto) でバインドされた値を置き換える場合は、
+[bindTo](/reference/suite/geolonia.maps.Class.MVCObject/#bindto) でバインドされた値を置き換える場合は、
 先にバインディングを削除します。
 
 #### Parameters
@@ -343,7 +343,7 @@ clusterer.addMarker(marker4);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`set`](/reference/suite/geolonia.maps.Class.MVCObject#set)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`set`](/reference/suite/geolonia.maps.Class.MVCObject/#set)
 
 ***
 
@@ -358,7 +358,7 @@ clusterer.addMarker(marker4);
 
 ##### map
 
-[`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+[`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 クラスターを描画する地図、または取り外す場合は `null` です。
 
@@ -389,7 +389,7 @@ clusterer.addMarker(marker4);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject#setvalues)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject/#setvalues)
 
 ***
 
@@ -414,7 +414,7 @@ clusterer.addMarker(marker4);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject#unbind)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject/#unbind)
 
 ***
 
@@ -430,4 +430,4 @@ clusterer.addMarker(marker4);
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject#unbindall)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject/#unbindall)

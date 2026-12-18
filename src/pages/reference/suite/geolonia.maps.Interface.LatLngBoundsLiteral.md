@@ -4,17 +4,17 @@ title: 'Interface: LatLngBoundsLiteral'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / LatLngBoundsLiteral
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / LatLngBoundsLiteral
 
 # Interface: LatLngBoundsLiteral
 
 矩形の地理的範囲を、その各辺によって表現するプレーンオブジェクトです。
 
-これは [LatLngBounds](/reference/suite/geolonia.maps.Class.LatLngBounds) に対応する、軽量でシリアライズ可能な型です。
+これは [LatLngBounds](/reference/suite/geolonia.maps.Class.LatLngBounds/) に対応する、軽量でシリアライズ可能な型です。
 
 ## Example
 

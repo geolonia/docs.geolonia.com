@@ -4,22 +4,22 @@ title: 'Interface: CameraOptions'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / CameraOptions
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / CameraOptions
 
 # Interface: CameraOptions
 
-[Map.moveCamera](/reference/suite/geolonia.maps.Class.Map#movecamera) で受け付けるカメラの各プロパティです。
+[Map.moveCamera](/reference/suite/geolonia.maps.Class.Map/#movecamera) で受け付けるカメラの各プロパティです。
 指定されたプロパティのみが即時に反映され、省略された項目は現在値のままです。
 
 ## Properties
 
 ### center?
 
-> `optional` **center?**: [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)
+> `optional` **center?**: [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/)
 
 地図の中心です。
 

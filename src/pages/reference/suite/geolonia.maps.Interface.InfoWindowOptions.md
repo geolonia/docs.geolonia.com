@@ -4,15 +4,15 @@ title: 'Interface: InfoWindowOptions'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / InfoWindowOptions
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / InfoWindowOptions
 
 # Interface: InfoWindowOptions
 
-[InfoWindow](/reference/suite/geolonia.maps.Class.InfoWindow) を構築するためのオプションです。
+[InfoWindow](/reference/suite/geolonia.maps.Class.InfoWindow/) を構築するためのオプションです。
 
 ## Properties
 

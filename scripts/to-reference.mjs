@@ -6,7 +6,7 @@
  *
  * やること:
  *   - frontmatter を付ける（layout / title / page）。title は H1 から取る
- *   - 相対 .md リンクをサイト内の絶対パスへ書き換える
+ *   - 相対 .md リンクをサイト内の絶対パス（末尾スラッシュ付き）へ書き換える
  *   - README.md は index.md にリネームする
  *   - 取り込み先（destDir）の既存の .md を消してから書き出す。上流で削除された
  *     シンボルのページを残さないため。destDir の外（reference/index.md など）は触らない
@@ -117,7 +117,9 @@ const rewriteLinks = (body) =>
     if (!file.endsWith('.md')) return whole;
     const resolved = skipRedirect.get(file) ?? file;
     const name = resolved.slice(0, -3); // strip .md
-    const routePath = name === 'README' ? `${routeBase}/` : `${routeBase}/${name}`;
+    // 末尾にスラッシュを付ける。サイトのページの URL はスラッシュ付きが正規形で、
+    // 付けないと毎回 308 のリダイレクトを経由し、検索エンジンにも両方の形が知られる。
+    const routePath = name === 'README' ? `${routeBase}/` : `${routeBase}/${name}/`;
     return `](${routePath}${anchor ? `#${anchor}` : ''})`;
   });
 
