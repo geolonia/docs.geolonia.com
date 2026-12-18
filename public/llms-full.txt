@@ -3853,6 +3853,64 @@ Each style has a Japanese and an English version, changing the language of label
 
 ---
 
+## What GeoJSON Is
+
+URL: https://docs.geolonia.com/explanation/geojson/
+
+**GeoJSON** is a file format for writing geographic data in JSON: the location and shape of things on a map, together with information about them (names, categories and so on). It was standardised in 2016 as RFC 7946. Files usually use the `.geojson` extension, sometimes `.json`. The media type is `application/geo+json`. embed, maps-suite and maps-react all read GeoJSON directly and overlay it on the map.
+
+```json
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [139.767125, 35.681236] },
+      "properties": { "title": "東京駅" }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[139.767125, 35.681236], [139.763, 35.6755], [139.7595, 35.6745]]
+      },
+      "properties": { "title": "東京駅から日比谷へ" }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [139.7505, 35.6795], [139.7585, 35.6795], [139.7585, 35.6875], [139.7505, 35.6875], [139.7505, 35.6795]
+        ]]
+      },
+      "properties": { "title": "皇居のあたり" }
+    }
+  ]
+}
+```
+
+- **`FeatureCollection`**: a container that lists features in `features`.
+- **`Feature`**: one thing on the map, such as a shop, a road or an area. It has a `geometry` and `properties`.
+- **`geometry`**: the location and shape, given by `type` and `coordinates`.
+- **`properties`**: information about the feature. The names and contents are up to whoever makes the data.
+
+The geometry types are `Point`, `LineString` (two or more positions), `Polygon` (an array of rings), `MultiPoint`, `MultiLineString`, `MultiPolygon`, and `GeometryCollection` (which lists geometries in `geometries` instead of `coordinates`). A polygon ring is closed by making its first and last positions the same. The first ring is the outer boundary; any further rings are the boundaries of holes.
+
+### Coordinates are longitude, latitude
+
+Positions are written **`[longitude, latitude]`**, for example `[139.767125, 35.681236]` for Tokyo Station, in degrees of WGS 84. A third value may give the altitude. Many map screens show latitude first, and embed's `data-lat` / `data-lng` and maps-suite's `{ lat, lng }` also put latitude first, so the order is easy to swap when copying values. Swapping them for a place in Japan gives a latitude above 90 degrees, which does not exist, so the feature is not shown in the right place.
+
+### Opening a GeoJSON file
+
+- **A text editor** shows and edits the contents. An editor with JSON support helps find syntax errors.
+- **QGIS**, a free and open-source GIS application, loads a GeoJSON file dropped onto its window as a layer; the attribute table shows `properties` as a table.
+- **A Geolonia Maps map**: put the file's URL in embed's `data-geojson` attribute. Serve the page from a local server rather than opening the HTML file directly (`file://`).
+
+Loading GeoJSON with each library is at https://docs.geolonia.com/howto/geojson-data/. Styling features from `properties` is at https://docs.geolonia.com/explanation/simplestyle/.
+
+---
+
 ## Icons Available for marker-symbol
 
 URL: https://docs.geolonia.com/explanation/marker-symbol/

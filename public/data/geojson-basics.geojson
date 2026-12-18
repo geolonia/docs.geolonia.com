@@ -1,0 +1,28 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [139.767125, 35.681236] },
+      "properties": { "title": "東京駅" }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[139.767125, 35.681236], [139.763, 35.6755], [139.7595, 35.6745]]
+      },
+      "properties": { "title": "東京駅から日比谷へ" }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [139.7505, 35.6795], [139.7585, 35.6795], [139.7585, 35.6875], [139.7505, 35.6875], [139.7505, 35.6795]
+        ]]
+      },
+      "properties": { "title": "皇居のあたり" }
+    }
+  ]
+}

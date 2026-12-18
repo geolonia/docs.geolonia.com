@@ -167,6 +167,8 @@ import LiveCode from '../../components/LiveCode.astro'
 残っていないこと**を確認してください（置換した側だけ見ていると、置換されなかった側は
 視界に入りません）。
 
+ハウツーと解説は、載せ忘れを `npm test` で検出します。ハウツーは `tests/doc-nav.test.mjs` が、サイドバーと索引ページの分類と並びが一致するかを見ます。解説は `tests/explanation-nav.test.mjs` が、`src/pages/explanation/` のページがすべてサイドバーに載り、索引ページからリンクされているかを見ます（`embed-migration/v1-to-v5` と `v1-to-v6` は `/explanation/embed-migration/` からリンクするので、索引ページの検査からは外しています）。
+
 リファレンス（`/reference/`）のサイドバーだけは例外で、TypeDoc が出すファイル名から
 `src/lib/api-nav.ts` が機械的に組むので、手で維持する一覧はありません。
 
