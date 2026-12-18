@@ -4,17 +4,17 @@ title: 'Class: AdvancedMarkerElement'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / AdvancedMarkerElement
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / AdvancedMarkerElement
 
 # Class: AdvancedMarkerElement
 
 任意の DOM 要素を見た目として持つマーカーです。
 
-[Marker](/reference/suite/geolonia.maps.Class.Marker) の画像アイコンよりもリッチなコンテンツが必要な場合に使用します。
+[Marker](/reference/suite/geolonia.maps.Class.Marker/) の画像アイコンよりもリッチなコンテンツが必要な場合に使用します。
 例えば、スタイル付きのラベル、絵文字、任意のカスタム HTML などです。要素は
 [content](#content) プロパティを通じていつでも
 割り当てまたは置き換えできます。このマーカーは `"click"` イベントを発火します。
@@ -34,7 +34,7 @@ const marker = new geolonia.maps.AdvancedMarkerElement({
 
 ## Extends
 
-- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 ## Constructors
 
@@ -48,7 +48,7 @@ const marker = new geolonia.maps.AdvancedMarkerElement({
 
 ##### options?
 
-[`AdvancedMarkerElementOptions`](/reference/suite/geolonia.maps.Interface.AdvancedMarkerElementOptions)
+[`AdvancedMarkerElementOptions`](/reference/suite/geolonia.maps.Interface.AdvancedMarkerElementOptions/)
 
 初期の位置、地図、タイトル、コンテンツ要素です。
   `position` と `map` の両方が指定されている場合、マーカーはすぐに表示されます。
@@ -59,7 +59,7 @@ const marker = new geolonia.maps.AdvancedMarkerElement({
 
 #### Overrides
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject#constructor)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject/#constructor)
 
 ## Accessors
 
@@ -95,7 +95,7 @@ const marker = new geolonia.maps.AdvancedMarkerElement({
 
 ### addListener()
 
-> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
 指定した名前のイベントが発火するたびに実行されるハンドラを登録します。
 
@@ -110,20 +110,20 @@ const marker = new geolonia.maps.AdvancedMarkerElement({
 
 ##### handler
 
-[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler)
+[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler/)
 
 イベントが発火するたびに、そのイベントの引数とともに呼び出されます。
 
 #### Returns
 
-[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
-[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener) ハンドル。登録を解除するには `remove()` を
+[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/) ハンドル。登録を解除するには `remove()` を
   呼び出します。
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject#addlistener)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject/#addlistener)
 
 ***
 
@@ -145,7 +145,7 @@ const marker = new geolonia.maps.AdvancedMarkerElement({
 
 ##### target
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 バインド先のオブジェクト。
 
@@ -168,7 +168,7 @@ const marker = new geolonia.maps.AdvancedMarkerElement({
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject#bindto)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject/#bindto)
 
 ***
 
@@ -193,19 +193,19 @@ const marker = new geolonia.maps.AdvancedMarkerElement({
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`get`](/reference/suite/geolonia.maps.Class.MVCObject#get)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`get`](/reference/suite/geolonia.maps.Class.MVCObject/#get)
 
 ***
 
 ### getMap()
 
-> **getMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+> **getMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 このマーカーが追加されている地図を返します。取り外された状態の場合は `null` を返します。
 
 #### Returns
 
-[`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+[`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 ***
 
@@ -226,13 +226,13 @@ SDK がカバーしていないマーカーの機能に直接アクセスする�
 
 ### getPosition()
 
-> **getPosition**(): [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng) \| `null`
+> **getPosition**(): [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/) \| `null`
 
 マーカーの位置を返します。位置がない場合は `null` を返します。
 
 #### Returns
 
-[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng) \| `null`
+[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/) \| `null`
 
 ***
 
@@ -253,7 +253,7 @@ SDK がカバーしていないマーカーの機能に直接アクセスする�
 > **notify**(`key`): `void`
 
 プロパティの `{key}_changed` イベントを手動で発火し、そのすべてのリスナーに
-通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject#set) で再代入されるのではなく、その場で
+通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject/#set) で再代入されるのではなく、その場で
 変更された場合に役立ちます。
 
 #### Parameters
@@ -270,7 +270,7 @@ SDK がカバーしていないマーカーの機能に直接アクセスする�
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject#notify)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject/#notify)
 
 ***
 
@@ -279,7 +279,7 @@ SDK がカバーしていないマーカーの機能に直接アクセスする�
 > **set**(`key`, `value`): `void`
 
 名前付きプロパティを設定し、その `{key}_changed` イベントを発火します。
-[bindTo](/reference/suite/geolonia.maps.Class.MVCObject#bindto) でバインドされた値を置き換える場合は、
+[bindTo](/reference/suite/geolonia.maps.Class.MVCObject/#bindto) でバインドされた値を置き換える場合は、
 先にバインディングを削除します。
 
 #### Parameters
@@ -302,7 +302,7 @@ SDK がカバーしていないマーカーの機能に直接アクセスする�
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`set`](/reference/suite/geolonia.maps.Class.MVCObject#set)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`set`](/reference/suite/geolonia.maps.Class.MVCObject/#set)
 
 ***
 
@@ -316,7 +316,7 @@ SDK がカバーしていないマーカーの機能に直接アクセスする�
 
 ##### map
 
-[`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+[`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 マーカーを表示する地図です。取り外す場合は `null` を渡します。
 
@@ -336,7 +336,7 @@ SDK がカバーしていないマーカーの機能に直接アクセスする�
 
 ##### latLng
 
-[`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng) \| `null`
+[`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/) \| `null`
 
 新しい位置です。
 
@@ -387,7 +387,7 @@ SDK がカバーしていないマーカーの機能に直接アクセスする�
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject#setvalues)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject/#setvalues)
 
 ***
 
@@ -412,7 +412,7 @@ SDK がカバーしていないマーカーの機能に直接アクセスする�
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject#unbind)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject/#unbind)
 
 ***
 
@@ -428,4 +428,4 @@ SDK がカバーしていないマーカーの機能に直接アクセスする�
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject#unbindall)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject/#unbindall)

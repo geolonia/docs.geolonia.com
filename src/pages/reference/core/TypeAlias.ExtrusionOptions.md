@@ -14,20 +14,20 @@ page: reference
 
 > **ExtrusionOptions** = `object`
 
-[GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions) の `extrusion` の詳細な指定。
+[GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions/) の `extrusion` の詳細な指定。
 
 ## Properties
 
 ### color?
 
-> `optional` **color?**: `string` \| [`ExtrusionColorOptions`](/reference/core/TypeAlias.ExtrusionColorOptions)
+> `optional` **color?**: `string` \| [`ExtrusionColorOptions`](/reference/core/TypeAlias.ExtrusionColorOptions/)
 
-色に使うプロパティ名、または [ExtrusionColorOptions](/reference/core/TypeAlias.ExtrusionColorOptions)。省略すると `height` と同じプロパティで色分けする。
+色に使うプロパティ名、または [ExtrusionColorOptions](/reference/core/TypeAlias.ExtrusionColorOptions/)。省略すると `height` と同じプロパティで色分けする。
 
 ***
 
 ### height
 
-> **height**: `string` \| [`ExtrusionHeightOptions`](/reference/core/TypeAlias.ExtrusionHeightOptions)
+> **height**: `string` \| [`ExtrusionHeightOptions`](/reference/core/TypeAlias.ExtrusionHeightOptions/)
 
-高さに使うプロパティ名、または [ExtrusionHeightOptions](/reference/core/TypeAlias.ExtrusionHeightOptions)。
+高さに使うプロパティ名、または [ExtrusionHeightOptions](/reference/core/TypeAlias.ExtrusionHeightOptions/)。

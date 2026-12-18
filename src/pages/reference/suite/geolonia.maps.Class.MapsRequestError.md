@@ -4,15 +4,15 @@ title: 'Class: MapsRequestError'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / MapsRequestError
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / MapsRequestError
 
 # Class: MapsRequestError
 
-[Geocoder.geocode](/reference/suite/geolonia.maps.Class.Geocoder#geocode) が失敗したときに reject される Error です。
+[Geocoder.geocode](/reference/suite/geolonia.maps.Class.Geocoder/#geocode) が失敗したときに reject される Error です。
 
 ## Extends
 
@@ -32,7 +32,7 @@ page: reference
 
 ##### code
 
-[`GeocoderStatus`](/reference/suite/geolonia.maps.TypeAlias.GeocoderStatus)
+[`GeocoderStatus`](/reference/suite/geolonia.maps.TypeAlias.GeocoderStatus/)
 
 #### Returns
 
@@ -46,7 +46,7 @@ page: reference
 
 ### code
 
-> `readonly` **code**: [`GeocoderStatus`](/reference/suite/geolonia.maps.TypeAlias.GeocoderStatus)
+> `readonly` **code**: [`GeocoderStatus`](/reference/suite/geolonia.maps.TypeAlias.GeocoderStatus/)
 
 失敗の状態。
 

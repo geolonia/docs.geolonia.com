@@ -4,11 +4,11 @@ title: 'Class: LatLng'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / LatLng
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / LatLng
 
 # Class: LatLng
 
@@ -58,13 +58,13 @@ a.lng(); // 139.7671
 
 > **new LatLng**(`latLngLiteral`): `LatLng`
 
-[LatLngLiteral](/reference/suite/geolonia.maps.Interface.LatLngLiteral) オブジェクトから点を作成します。
+[LatLngLiteral](/reference/suite/geolonia.maps.Interface.LatLngLiteral/) オブジェクトから点を作成します。
 
 #### Parameters
 
 ##### latLngLiteral
 
-[`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral)
+[`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral/)
 
 `lat` と `lng` プロパティを持つオブジェクト。
 
@@ -120,14 +120,14 @@ a.lng(); // 139.7671
 
 ### toJSON()
 
-> **toJSON**(): [`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral)
+> **toJSON**(): [`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral/)
 
-この点のプレーンな [LatLngLiteral](/reference/suite/geolonia.maps.Interface.LatLngLiteral) コピーを返します。`JSON.stringify`
+この点のプレーンな [LatLngLiteral](/reference/suite/geolonia.maps.Interface.LatLngLiteral/) コピーを返します。`JSON.stringify`
 に適しています。
 
 #### Returns
 
-[`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral)
+[`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral/)
 
 ***
 

@@ -4,17 +4,17 @@ title: 'Class: MVCArray<T>'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / MVCArray
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / MVCArray
 
 # Class: MVCArray\<T\>
 
 内容が変化したときにイベントを発火するミュータブルな配列です。
 
-[MVCObject](/reference/suite/geolonia.maps.Class.MVCObject) を継承しているため、`addListener`/`bindTo`/`notify` を
+[MVCObject](/reference/suite/geolonia.maps.Class.MVCObject/) を継承しているため、`addListener`/`bindTo`/`notify` を
 引き継ぎます。要素数は `length` MVC プロパティとして公開されます
 (`get("length")` を使用するか、`length_changed` をリッスンしてください)。
 
@@ -27,7 +27,7 @@ page: reference
 
 ## Extends
 
-- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 ## Type Parameters
 
@@ -53,13 +53,13 @@ page: reference
 
 #### Overrides
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject#constructor)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject/#constructor)
 
 ## Methods
 
 ### addListener()
 
-> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
 指定した名前のイベントが発火するたびに実行されるハンドラを登録します。
 
@@ -74,20 +74,20 @@ page: reference
 
 ##### handler
 
-[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler)
+[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler/)
 
 イベントが発火するたびに、そのイベントの引数とともに呼び出されます。
 
 #### Returns
 
-[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
-[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener) ハンドル。登録を解除するには `remove()` を
+[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/) ハンドル。登録を解除するには `remove()` を
   呼び出します。
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject#addlistener)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject/#addlistener)
 
 ***
 
@@ -109,7 +109,7 @@ page: reference
 
 ##### target
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 バインド先のオブジェクト。
 
@@ -132,7 +132,7 @@ page: reference
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject#bindto)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject/#bindto)
 
 ***
 
@@ -187,7 +187,7 @@ page: reference
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`get`](/reference/suite/geolonia.maps.Class.MVCObject#get)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`get`](/reference/suite/geolonia.maps.Class.MVCObject/#get)
 
 ***
 
@@ -260,7 +260,7 @@ page: reference
 > **notify**(`key`): `void`
 
 プロパティの `{key}_changed` イベントを手動で発火し、そのすべてのリスナーに
-通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject#set) で再代入されるのではなく、その場で
+通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject/#set) で再代入されるのではなく、その場で
 変更された場合に役立ちます。
 
 #### Parameters
@@ -277,7 +277,7 @@ page: reference
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject#notify)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject/#notify)
 
 ***
 
@@ -336,7 +336,7 @@ page: reference
 > **set**(`key`, `value`): `void`
 
 名前付きプロパティを設定し、その `{key}_changed` イベントを発火します。
-[bindTo](/reference/suite/geolonia.maps.Class.MVCObject#bindto) でバインドされた値を置き換える場合は、
+[bindTo](/reference/suite/geolonia.maps.Class.MVCObject/#bindto) でバインドされた値を置き換える場合は、
 先にバインディングを削除します。
 
 #### Parameters
@@ -359,7 +359,7 @@ page: reference
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`set`](/reference/suite/geolonia.maps.Class.MVCObject#set)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`set`](/reference/suite/geolonia.maps.Class.MVCObject/#set)
 
 ***
 
@@ -407,7 +407,7 @@ page: reference
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject#setvalues)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject/#setvalues)
 
 ***
 
@@ -432,7 +432,7 @@ page: reference
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject#unbind)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject/#unbind)
 
 ***
 
@@ -448,4 +448,4 @@ page: reference
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject#unbindall)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject/#unbindall)

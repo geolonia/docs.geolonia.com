@@ -1,0 +1,11 @@
+# サイトマップの場所をクローラーに知らせる。@astrojs/sitemap が出力する
+# sitemap-index.xml は名前が固定で、/sitemap.xml ではないため、書かないと
+# 見つけてもらえない。
+#
+# 本番の robots.txt にある content signal のコメントは、Cloudflare の managed
+# robots.txt が配信時に足すもので、ここには書かない。
+
+User-agent: *
+Allow: /
+
+Sitemap: https://docs.geolonia.com/sitemap-index.xml

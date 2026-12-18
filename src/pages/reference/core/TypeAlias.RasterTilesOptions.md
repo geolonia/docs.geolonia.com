@@ -14,7 +14,7 @@ page: reference
 
 > **RasterTilesOptions** = `object`
 
-[GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions) の `rasterTiles` の指定。
+[GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions/) の `rasterTiles` の指定。
 
 ## Example
 

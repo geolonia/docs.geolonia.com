@@ -4,11 +4,11 @@ title: 'Class: LatLngBounds'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / LatLngBounds
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / LatLngBounds
 
 # Class: LatLngBounds
 
@@ -41,13 +41,13 @@ map.fitBounds(bounds);
 
 ##### sw?
 
-[`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral) \| [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)
+[`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral/) \| [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)
 
 南西（左下）の隅。
 
 ##### ne?
 
-[`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral) \| [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)
+[`LatLngLiteral`](/reference/suite/geolonia.maps.Interface.LatLngLiteral/) \| [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)
 
 北東（右上）の隅。
 
@@ -67,7 +67,7 @@ map.fitBounds(bounds);
 
 ##### latLng
 
-[`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)
+[`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/)
 
 判定対象の点。
 
@@ -108,7 +108,7 @@ map.fitBounds(bounds);
 
 ##### point
 
-[`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)
+[`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/)
 
 含める点。
 
@@ -120,37 +120,37 @@ map.fitBounds(bounds);
 
 ### getCenter()
 
-> **getCenter**(): [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)
+> **getCenter**(): [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)
 
 矩形の中心にある点を返します。
 
 #### Returns
 
-[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)
+[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)
 
 ***
 
 ### getNorthEast()
 
-> **getNorthEast**(): [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)
+> **getNorthEast**(): [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)
 
 北東（右上）の隅を返します。
 
 #### Returns
 
-[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)
+[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)
 
 ***
 
 ### getSouthWest()
 
-> **getSouthWest**(): [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)
+> **getSouthWest**(): [`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)
 
 南西（左下）の隅を返します。
 
 #### Returns
 
-[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng)
+[`LatLng`](/reference/suite/geolonia.maps.Class.LatLng/)
 
 ***
 
@@ -169,14 +169,14 @@ map.fitBounds(bounds);
 
 ### toJSON()
 
-> **toJSON**(): [`LatLngBoundsLiteral`](/reference/suite/geolonia.maps.Interface.LatLngBoundsLiteral)
+> **toJSON**(): [`LatLngBoundsLiteral`](/reference/suite/geolonia.maps.Interface.LatLngBoundsLiteral/)
 
-これらの矩形領域（地理的な範囲）のプレーンな [LatLngBoundsLiteral](/reference/suite/geolonia.maps.Interface.LatLngBoundsLiteral)
+これらの矩形領域（地理的な範囲）のプレーンな [LatLngBoundsLiteral](/reference/suite/geolonia.maps.Interface.LatLngBoundsLiteral/)
 コピーを返します。`JSON.stringify` に適しています。
 
 #### Returns
 
-[`LatLngBoundsLiteral`](/reference/suite/geolonia.maps.Interface.LatLngBoundsLiteral)
+[`LatLngBoundsLiteral`](/reference/suite/geolonia.maps.Interface.LatLngBoundsLiteral/)
 
 ***
 

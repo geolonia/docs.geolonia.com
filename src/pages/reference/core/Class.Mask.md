@@ -17,7 +17,7 @@ page: reference
 世界全体を覆う面から境界のポリゴンをくり抜いた面を、`fill` のレイヤーで塗ります。
 レイヤーは既定では、背景の地図のすべてのレイヤー（地名のラベルを含む）の上で、既定の ID の `SimpleStyle` と
 `SimpleStyleVector` のレイヤー（ID に `simple-style` を含む最初のレイヤー）の下に入れます。範囲の外は、地名のラベルも含めて暗くなります。
-[MaskOptions.beforeId](/reference/core/TypeAlias.MaskOptions#beforeid) を指定すると、そのレイヤーの下に入れます（最初のラベルのレイヤーを指定すれば、ラベルを明るく残せます）。
+[MaskOptions.beforeId](/reference/core/TypeAlias.MaskOptions/#beforeid) を指定すると、そのレイヤーの下に入れます（最初のラベルのレイヤーを指定すれば、ラベルを明るく残せます）。
 マスクより後に `beforeId` を指定せずに追加したレイヤーは最前面に入るので、マスクの上に表示されます。
 
 ソースとレイヤーの ID は `geolonia-mask`（境界線は `geolonia-mask-outline`）に固定なので、1 つの地図に追加できる Mask は 1 つです。
@@ -38,9 +38,9 @@ new Mask({ geojson: "./boundary.geojson", outline: true }).addTo(map);
 
 ##### option
 
-`string` \| [`MaskOptions`](/reference/core/TypeAlias.MaskOptions)
+`string` \| [`MaskOptions`](/reference/core/TypeAlias.MaskOptions/)
 
-境界の GeoJSON の URL、または [MaskOptions](/reference/core/TypeAlias.MaskOptions) です。
+境界の GeoJSON の URL、または [MaskOptions](/reference/core/TypeAlias.MaskOptions/) です。
 
 #### Returns
 

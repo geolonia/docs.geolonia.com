@@ -4,16 +4,16 @@ title: 'Interface: MapPanes'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / MapPanes
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / MapPanes
 
 # Interface: MapPanes
 
 オーバーレイが要素を追加できる DOM コンテナで、
-[OverlayView.getPanes](/reference/suite/geolonia.maps.Class.OverlayView#getpanes) から返されます。
+[OverlayView.getPanes](/reference/suite/geolonia.maps.Class.OverlayView/#getpanes) から返されます。
 
 ## Remarks
 

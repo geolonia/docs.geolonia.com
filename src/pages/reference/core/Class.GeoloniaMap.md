@@ -16,10 +16,10 @@ MapLibre GL JS の `Map` を拡張し、Geolonia 固有の機能を追加した�
 
 API キーによる認証、Geolonia のスタイルやタイルへの接続、PMTiles プロトコルの登録、
 デフォルトマーカーや各種コントロール、SimpleStyle による GeoJSON 表示、
-ジェスチャ操作、3D 表示などを、コンストラクタに渡す [GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions)
+ジェスチャ操作、3D 表示などを、コンストラクタに渡す [GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions/)
 だけで有効にできます。
 
-コンストラクタには [GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions) オブジェクトを渡します。
+コンストラクタには [GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions/) オブジェクトを渡します。
 ただし旧 embed API との後方互換のため、CSS セレクタ文字列や `HTMLElement`
 を直接渡すこともできます。その場合はコンテナ要素の `data-*` 属性が
 オプションとして読み込まれます。
@@ -79,9 +79,9 @@ MapLibre GL JS の `Map` を初期化します。あわせて Geolonia のロゴ
 
 ##### arg
 
-`string` \| `HTMLElement` \| [`GeoloniaMapOptions`](/reference/core/TypeAlias.GeoloniaMapOptions)
+`string` \| `HTMLElement` \| [`GeoloniaMapOptions`](/reference/core/TypeAlias.GeoloniaMapOptions/)
 
-地図の設定です。[GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions) オブジェクトのほか、
+地図の設定です。[GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions/) オブジェクトのほか、
   後方互換としてコンテナを指す CSS セレクタ文字列や `HTMLElement` も指定できます。
 
 #### Returns
@@ -248,7 +248,7 @@ map.remove();
 直接渡した場合は、`projection` オプションが無ければそのまま適用します。
 
 `projection` オプションを指定した地図では、スタイルの投影をオプションの値にします（渡したオブジェクトは変えません）。
-詳しくは [GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions) の `projection` を参照してください。
+詳しくは [GeoloniaMapOptions](/reference/core/TypeAlias.GeoloniaMapOptions/) の `projection` を参照してください。
 
 #### Parameters
 

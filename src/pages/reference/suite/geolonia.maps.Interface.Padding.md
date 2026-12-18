@@ -4,16 +4,16 @@ title: 'Interface: Padding'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / Padding
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / Padding
 
 # Interface: Padding
 
 表示領域の各辺に確保するピクセル単位のパディングです。
-[Map.fitBounds](/reference/suite/geolonia.maps.Class.Map#fitbounds) で使用されます。
+[Map.fitBounds](/reference/suite/geolonia.maps.Class.Map/#fitbounds) で使用されます。
 
 ## Properties
 

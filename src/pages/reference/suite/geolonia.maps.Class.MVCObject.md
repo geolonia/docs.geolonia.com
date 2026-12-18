@@ -4,15 +4,15 @@ title: 'Class: MVCObject'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / MVCObject
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / MVCObject
 
 # Class: MVCObject
 
-スイート内のすべてのコンポーネント（[Map](/reference/suite/geolonia.maps.Class.Map) や [Marker](/reference/suite/geolonia.maps.Class.Marker) など）の
+スイート内のすべてのコンポーネント（[Map](/reference/suite/geolonia.maps.Class.Map/) や [Marker](/reference/suite/geolonia.maps.Class.Marker/) など）の
 基底クラスです。
 
 3 つの構成要素を提供します。
@@ -37,18 +37,18 @@ marker.addListener("position_changed", () => {
 
 ## Extended by
 
-- [`AdvancedMarkerElement`](/reference/suite/geolonia.maps.Class.AdvancedMarkerElement)
-- [`Circle`](/reference/suite/geolonia.maps.Class.Circle)
-- [`Data`](/reference/suite/geolonia.maps.Class.Data)
-- [`InfoWindow`](/reference/suite/geolonia.maps.Class.InfoWindow)
-- [`Map`](/reference/suite/geolonia.maps.Class.Map)
-- [`Marker`](/reference/suite/geolonia.maps.Class.Marker)
-- [`MarkerClusterer`](/reference/suite/geolonia.maps.Class.MarkerClusterer)
-- [`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray)
-- [`OverlayView`](/reference/suite/geolonia.maps.Class.OverlayView)
-- [`Polygon`](/reference/suite/geolonia.maps.Class.Polygon)
-- [`Polyline`](/reference/suite/geolonia.maps.Class.Polyline)
-- [`Rectangle`](/reference/suite/geolonia.maps.Class.Rectangle)
+- [`AdvancedMarkerElement`](/reference/suite/geolonia.maps.Class.AdvancedMarkerElement/)
+- [`Circle`](/reference/suite/geolonia.maps.Class.Circle/)
+- [`Data`](/reference/suite/geolonia.maps.Class.Data/)
+- [`InfoWindow`](/reference/suite/geolonia.maps.Class.InfoWindow/)
+- [`Map`](/reference/suite/geolonia.maps.Class.Map/)
+- [`Marker`](/reference/suite/geolonia.maps.Class.Marker/)
+- [`MarkerClusterer`](/reference/suite/geolonia.maps.Class.MarkerClusterer/)
+- [`MVCArray`](/reference/suite/geolonia.maps.Class.MVCArray/)
+- [`OverlayView`](/reference/suite/geolonia.maps.Class.OverlayView/)
+- [`Polygon`](/reference/suite/geolonia.maps.Class.Polygon/)
+- [`Polyline`](/reference/suite/geolonia.maps.Class.Polyline/)
+- [`Rectangle`](/reference/suite/geolonia.maps.Class.Rectangle/)
 
 ## Constructors
 
@@ -64,7 +64,7 @@ marker.addListener("position_changed", () => {
 
 ### addListener()
 
-> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
 指定した名前のイベントが発火するたびに実行されるハンドラを登録します。
 
@@ -79,15 +79,15 @@ marker.addListener("position_changed", () => {
 
 ##### handler
 
-[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler)
+[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler/)
 
 イベントが発火するたびに、そのイベントの引数とともに呼び出されます。
 
 #### Returns
 
-[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
-[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener) ハンドル。登録を解除するには `remove()` を
+[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/) ハンドル。登録を解除するには `remove()` を
   呼び出します。
 
 ***

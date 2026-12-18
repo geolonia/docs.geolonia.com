@@ -4,21 +4,21 @@ title: 'Interface: GeocoderResult'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / GeocoderResult
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / GeocoderResult
 
 # Interface: GeocoderResult
 
-[Geocoder.geocode](/reference/suite/geolonia.maps.Class.Geocoder#geocode) の結果のひとつです。
+[Geocoder.geocode](/reference/suite/geolonia.maps.Class.Geocoder/#geocode) の結果のひとつです。
 
 ## Properties
 
 ### address\_components
 
-> **address\_components**: [`GeocoderAddressComponent`](/reference/suite/geolonia.maps.Interface.GeocoderAddressComponent)[]
+> **address\_components**: [`GeocoderAddressComponent`](/reference/suite/geolonia.maps.Interface.GeocoderAddressComponent/)[]
 
 細かい要素から順に並んだ、住所の構成要素。`geometry.location` が表す要素までを含みます。
 たとえば位置が丁目・町字の代表点なら、番地は含みません。
@@ -35,7 +35,7 @@ page: reference
 
 ### geometry
 
-> **geometry**: [`GeocoderGeometry`](/reference/suite/geolonia.maps.Interface.GeocoderGeometry)
+> **geometry**: [`GeocoderGeometry`](/reference/suite/geolonia.maps.Interface.GeocoderGeometry/)
 
 ***
 

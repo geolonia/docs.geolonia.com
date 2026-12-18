@@ -4,15 +4,15 @@ title: 'Interface: AdvancedMarkerElementOptions'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / AdvancedMarkerElementOptions
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / AdvancedMarkerElementOptions
 
 # Interface: AdvancedMarkerElementOptions
 
-[AdvancedMarkerElement](/reference/suite/geolonia.maps.Class.AdvancedMarkerElement) を構築するためのオプションです。
+[AdvancedMarkerElement](/reference/suite/geolonia.maps.Class.AdvancedMarkerElement/) を構築するためのオプションです。
 
 ## Properties
 
@@ -27,7 +27,7 @@ page: reference
 
 ### map?
 
-> `optional` **map?**: [`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+> `optional` **map?**: [`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 マーカーを追加する地図です。省略するか `null` を渡すと、取り外された状態で作成されます。
 
@@ -35,7 +35,7 @@ page: reference
 
 ### position?
 
-> `optional` **position?**: [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)
+> `optional` **position?**: [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/)
 
 マーカーを配置する位置です。
 

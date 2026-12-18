@@ -4,18 +4,18 @@ title: 'Interface: LatLngLiteral'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / LatLngLiteral
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / LatLngLiteral
 
 # Interface: LatLngLiteral
 
 地理座標上の点を緯度・経度として表現するプレーンオブジェクトです。
 
-これは [LatLng](/reference/suite/geolonia.maps.Class.LatLng) に対応する、軽量でシリアライズ可能な型です。位置を
-受け取るほとんどのメソッドは、[LatLngLiteralOrLatLng](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng) を通じて
+これは [LatLng](/reference/suite/geolonia.maps.Class.LatLng/) に対応する、軽量でシリアライズ可能な型です。位置を
+受け取るほとんどのメソッドは、[LatLngLiteralOrLatLng](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/) を通じて
 どちらの形式でも受け付けます。
 
 ## Example

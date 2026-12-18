@@ -15,7 +15,7 @@ page: reference
 > **EmbedPlugin**\<`PluginAttributes`\> = (`map`, `target`, `atts`) => `void`
 
 埋め込みプラグインの型。地図インスタンス、対象のコンテナ要素、正規化済みの
-[EmbedAttributes](/reference/embed/TypeAlias.EmbedAttributes) を受け取って呼び出される。
+[EmbedAttributes](/reference/embed/TypeAlias.EmbedAttributes/) を受け取って呼び出される。
 
 呼び出しのタイミングは地図の生成時点で異なる。`DOMContentLoaded` 後に生成された
 地図では生成直後に呼び出される。それ以前に生成された地図では `DOMContentLoaded`
@@ -26,7 +26,7 @@ page: reference
 
 ### PluginAttributes
 
-`PluginAttributes` *extends* [`EmbedPluginAttributes`](/reference/embed/TypeAlias.EmbedPluginAttributes) = [`EmbedPluginAttributes`](/reference/embed/TypeAlias.EmbedPluginAttributes)
+`PluginAttributes` *extends* [`EmbedPluginAttributes`](/reference/embed/TypeAlias.EmbedPluginAttributes/) = [`EmbedPluginAttributes`](/reference/embed/TypeAlias.EmbedPluginAttributes/)
 
 ## Parameters
 
@@ -40,7 +40,7 @@ page: reference
 
 ### atts
 
-[`EmbedAttributes`](/reference/embed/TypeAlias.EmbedAttributes) & `PluginAttributes`
+[`EmbedAttributes`](/reference/embed/TypeAlias.EmbedAttributes/) & `PluginAttributes`
 
 ## Returns
 

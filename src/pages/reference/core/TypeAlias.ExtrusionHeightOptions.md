@@ -14,7 +14,7 @@ page: reference
 
 > **ExtrusionHeightOptions** = `object`
 
-[ExtrusionOptions.height](/reference/core/TypeAlias.ExtrusionOptions#height) の詳細な指定。
+[ExtrusionOptions.height](/reference/core/TypeAlias.ExtrusionOptions/#height) の詳細な指定。
 高さは `heightScale` を指定すれば「値 × `heightScale`」、指定しなければ `range` を 0 から `maxHeight` に比例して割り当てる。
 値が数値でない地物の高さは 0 にする。
 

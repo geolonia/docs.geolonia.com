@@ -4,24 +4,24 @@ title: 'Interface: RectangleOptions'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / RectangleOptions
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / RectangleOptions
 
 # Interface: RectangleOptions
 
-[Rectangle](/reference/suite/geolonia.maps.Class.Rectangle) を構築するためのオプションです。
+[Rectangle](/reference/suite/geolonia.maps.Class.Rectangle/) を構築するためのオプションです。
 
 ## Properties
 
 ### bounds?
 
-> `optional` **bounds?**: [`LatLngBoundsLiteralOrLatLngBounds`](/reference/suite/geolonia.maps.TypeAlias.LatLngBoundsLiteralOrLatLngBounds)
+> `optional` **bounds?**: [`LatLngBoundsLiteralOrLatLngBounds`](/reference/suite/geolonia.maps.TypeAlias.LatLngBoundsLiteralOrLatLngBounds/)
 
 矩形の地理的範囲です。
-[LatLngBounds](/reference/suite/geolonia.maps.Class.LatLngBounds) または [LatLngBoundsLiteral](/reference/suite/geolonia.maps.Interface.LatLngBoundsLiteral) のいずれかを受け付けます。
+[LatLngBounds](/reference/suite/geolonia.maps.Class.LatLngBounds/) または [LatLngBoundsLiteral](/reference/suite/geolonia.maps.Interface.LatLngBoundsLiteral/) のいずれかを受け付けます。
 
 ***
 
@@ -44,7 +44,7 @@ page: reference
 
 ### map?
 
-> `optional` **map?**: [`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+> `optional` **map?**: [`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 矩形を追加する地図です。省略する（または `null` を渡す）と、取り外した状態で作成します。
 

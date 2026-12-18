@@ -4,21 +4,21 @@ title: 'Class: Data'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / Data
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / Data
 
 # Class: Data
 
 GeoJSON の地物をまとめて保持し、地図上に描画するレイヤーです。
 
 一般的な地図 SDK の Data レイヤーに相当します。個別のクラス
-（[Marker](/reference/suite/geolonia.maps.Class.Marker) / [Polyline](/reference/suite/geolonia.maps.Class.Polyline) / [Polygon](/reference/suite/geolonia.maps.Class.Polygon)）と異なり、
+（[Marker](/reference/suite/geolonia.maps.Class.Marker/) / [Polyline](/reference/suite/geolonia.maps.Class.Polyline/) / [Polygon](/reference/suite/geolonia.maps.Class.Polygon/)）と異なり、
 ジオメトリの型が混在した FeatureCollection をそのまま扱えます。
 
-通常は [Map.data](/reference/suite/geolonia.maps.Class.Map#data) 経由で取得します。
+通常は [Map.data](/reference/suite/geolonia.maps.Class.Map/#data) 経由で取得します。
 
 ## Example
 
@@ -33,7 +33,7 @@ map.data.setStyle((feature) => ({
 
 ## Extends
 
-- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+- [`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 ## Constructors
 
@@ -47,7 +47,7 @@ map.data.setStyle((feature) => ({
 
 ##### options?
 
-[`DataOptions`](/reference/suite/geolonia.maps.Interface.DataOptions)
+[`DataOptions`](/reference/suite/geolonia.maps.Interface.DataOptions/)
 
 描画先の地図と初期スタイルです。
 
@@ -57,13 +57,13 @@ map.data.setStyle((feature) => ({
 
 #### Overrides
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject#constructor)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`constructor`](/reference/suite/geolonia.maps.Class.MVCObject/#constructor)
 
 ## Methods
 
 ### add()
 
-> **add**(`feature`): [`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature)
+> **add**(`feature`): [`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature/)
 
 地物を 1 件追加します。
 
@@ -71,21 +71,21 @@ map.data.setStyle((feature) => ({
 
 ##### feature
 
-[`DataFeatureOptions`](/reference/suite/geolonia.maps.Interface.DataFeatureOptions) \| [`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature)
+[`DataFeatureOptions`](/reference/suite/geolonia.maps.Interface.DataFeatureOptions/) \| [`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature/)
 
-[DataFeature](/reference/suite/geolonia.maps.Class.DataFeature) または [DataFeatureOptions](/reference/suite/geolonia.maps.Interface.DataFeatureOptions) です。
+[DataFeature](/reference/suite/geolonia.maps.Class.DataFeature/) または [DataFeatureOptions](/reference/suite/geolonia.maps.Interface.DataFeatureOptions/) です。
 
 #### Returns
 
-[`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature)
+[`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature/)
 
-追加された [DataFeature](/reference/suite/geolonia.maps.Class.DataFeature) を返します。
+追加された [DataFeature](/reference/suite/geolonia.maps.Class.DataFeature/) を返します。
 
 ***
 
 ### addGeoJson()
 
-> **addGeoJson**(`geojson`): [`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature)[]
+> **addGeoJson**(`geojson`): [`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature/)[]
 
 GeoJSON を読み込んで地物を追加します。
 
@@ -99,9 +99,9 @@ FeatureCollection または Feature です。
 
 #### Returns
 
-[`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature)[]
+[`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature/)[]
 
-追加された [DataFeature](/reference/suite/geolonia.maps.Class.DataFeature) の配列を返します。
+追加された [DataFeature](/reference/suite/geolonia.maps.Class.DataFeature/) の配列を返します。
 
 #### Throws
 
@@ -111,7 +111,7 @@ FeatureCollection でも Feature でもない場合に `TypeError` を投げま�
 
 ### addListener()
 
-> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+> **addListener**(`eventName`, `handler`): [`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
 指定した名前のイベントが発火するたびに実行されるハンドラを登録します。
 
@@ -126,20 +126,20 @@ FeatureCollection でも Feature でもない場合に `TypeError` を投げま�
 
 ##### handler
 
-[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler)
+[`EventHandler`](/reference/suite/geolonia.maps.TypeAlias.EventHandler/)
 
 イベントが発火するたびに、そのイベントの引数とともに呼び出されます。
 
 #### Returns
 
-[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener)
+[`MapsEventListener`](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/)
 
-[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener) ハンドル。登録を解除するには `remove()` を
+[MapsEventListener](/reference/suite/geolonia.maps.TypeAlias.MapsEventListener/) ハンドル。登録を解除するには `remove()` を
   呼び出します。
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject#addlistener)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`addListener`](/reference/suite/geolonia.maps.Class.MVCObject/#addlistener)
 
 ***
 
@@ -161,7 +161,7 @@ FeatureCollection でも Feature でもない場合に `TypeError` を投げま�
 
 ##### target
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/)
 
 バインド先のオブジェクト。
 
@@ -184,7 +184,7 @@ FeatureCollection でも Feature でもない場合に `TypeError` を投げま�
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject#bindto)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`bindTo`](/reference/suite/geolonia.maps.Class.MVCObject/#bindto)
 
 ***
 
@@ -229,13 +229,13 @@ FeatureCollection でも Feature でもない場合に `TypeError` を投げま�
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`get`](/reference/suite/geolonia.maps.Class.MVCObject#get)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`get`](/reference/suite/geolonia.maps.Class.MVCObject/#get)
 
 ***
 
 ### getFeatureById()
 
-> **getFeatureById**(`id`): [`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature) \| `undefined`
+> **getFeatureById**(`id`): [`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature/) \| `undefined`
 
 識別子から地物を取得します。
 
@@ -249,7 +249,7 @@ FeatureCollection でも Feature でもない場合に `TypeError` を投げま�
 
 #### Returns
 
-[`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature) \| `undefined`
+[`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature/) \| `undefined`
 
 見つからない場合は `undefined` を返します。
 
@@ -257,25 +257,25 @@ FeatureCollection でも Feature でもない場合に `TypeError` を投げま�
 
 ### getMap()
 
-> **getMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+> **getMap**(): [`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 このデータレイヤーが追加されている地図を返します。取り外された状態の場合は `null` を返します。
 
 #### Returns
 
-[`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+[`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 ***
 
 ### getStyle()
 
-> **getStyle**(): [`DataStyleOptions`](/reference/suite/geolonia.maps.Interface.DataStyleOptions) \| [`DataStyleFunction`](/reference/suite/geolonia.maps.TypeAlias.DataStyleFunction)
+> **getStyle**(): [`DataStyleOptions`](/reference/suite/geolonia.maps.Interface.DataStyleOptions/) \| [`DataStyleFunction`](/reference/suite/geolonia.maps.TypeAlias.DataStyleFunction/)
 
 現在設定されているスタイルを返します。
 
 #### Returns
 
-[`DataStyleOptions`](/reference/suite/geolonia.maps.Interface.DataStyleOptions) \| [`DataStyleFunction`](/reference/suite/geolonia.maps.TypeAlias.DataStyleFunction)
+[`DataStyleOptions`](/reference/suite/geolonia.maps.Interface.DataStyleOptions/) \| [`DataStyleFunction`](/reference/suite/geolonia.maps.TypeAlias.DataStyleFunction/)
 
 ***
 
@@ -284,7 +284,7 @@ FeatureCollection でも Feature でもない場合に `TypeError` を投げま�
 > **notify**(`key`): `void`
 
 プロパティの `{key}_changed` イベントを手動で発火し、そのすべてのリスナーに
-通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject#set) で再代入されるのではなく、その場で
+通知します。値が [set](/reference/suite/geolonia.maps.Class.MVCObject/#set) で再代入されるのではなく、その場で
 変更された場合に役立ちます。
 
 #### Parameters
@@ -301,7 +301,7 @@ FeatureCollection でも Feature でもない場合に `TypeError` を投げま�
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject#notify)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`notify`](/reference/suite/geolonia.maps.Class.MVCObject/#notify)
 
 ***
 
@@ -315,7 +315,7 @@ FeatureCollection でも Feature でもない場合に `TypeError` を投げま�
 
 ##### feature
 
-[`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature)
+[`DataFeature`](/reference/suite/geolonia.maps.Class.DataFeature/)
 
 削除する地物です。
 
@@ -330,7 +330,7 @@ FeatureCollection でも Feature でもない場合に `TypeError` を投げま�
 > **set**(`key`, `value`): `void`
 
 名前付きプロパティを設定し、その `{key}_changed` イベントを発火します。
-[bindTo](/reference/suite/geolonia.maps.Class.MVCObject#bindto) でバインドされた値を置き換える場合は、
+[bindTo](/reference/suite/geolonia.maps.Class.MVCObject/#bindto) でバインドされた値を置き換える場合は、
 先にバインディングを削除します。
 
 #### Parameters
@@ -353,7 +353,7 @@ FeatureCollection でも Feature でもない場合に `TypeError` を投げま�
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`set`](/reference/suite/geolonia.maps.Class.MVCObject#set)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`set`](/reference/suite/geolonia.maps.Class.MVCObject/#set)
 
 ***
 
@@ -367,7 +367,7 @@ FeatureCollection でも Feature でもない場合に `TypeError` を投げま�
 
 ##### map
 
-[`Map`](/reference/suite/geolonia.maps.Class.Map) \| `null`
+[`Map`](/reference/suite/geolonia.maps.Class.Map/) \| `null`
 
 描画先の地図、または取り外す場合は `null` です。
 
@@ -387,7 +387,7 @@ FeatureCollection でも Feature でもない場合に `TypeError` を投げま�
 
 ##### style
 
-[`DataStyleOptions`](/reference/suite/geolonia.maps.Interface.DataStyleOptions) \| [`DataStyleFunction`](/reference/suite/geolonia.maps.TypeAlias.DataStyleFunction)
+[`DataStyleOptions`](/reference/suite/geolonia.maps.Interface.DataStyleOptions/) \| [`DataStyleFunction`](/reference/suite/geolonia.maps.TypeAlias.DataStyleFunction/)
 
 静的なスタイル、または地物ごとにスタイルを返す関数です。
 
@@ -418,7 +418,7 @@ FeatureCollection でも Feature でもない場合に `TypeError` を投げま�
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject#setvalues)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`setValues`](/reference/suite/geolonia.maps.Class.MVCObject/#setvalues)
 
 ***
 
@@ -464,7 +464,7 @@ FeatureCollection を受け取るコールバックです。
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject#unbind)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbind`](/reference/suite/geolonia.maps.Class.MVCObject/#unbind)
 
 ***
 
@@ -480,4 +480,4 @@ FeatureCollection を受け取るコールバックです。
 
 #### Inherited from
 
-[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject#unbindall)
+[`MVCObject`](/reference/suite/geolonia.maps.Class.MVCObject/).[`unbindAll`](/reference/suite/geolonia.maps.Class.MVCObject/#unbindall)

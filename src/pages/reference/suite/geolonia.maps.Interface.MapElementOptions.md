@@ -4,15 +4,15 @@ title: 'Interface: MapElementOptions'
 page: reference
 ---
 
-[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps)
+[**@geolonia/maps-suite**](/reference/suite/geolonia.Namespace.maps/)
 
 ***
 
-[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps) / [geolonia](/reference/suite/geolonia.Namespace.maps) / [maps](/reference/suite/geolonia.Namespace.maps) / MapElementOptions
+[@geolonia/maps-suite](/reference/suite/geolonia.Namespace.maps/) / [geolonia](/reference/suite/geolonia.Namespace.maps/) / [maps](/reference/suite/geolonia.Namespace.maps/) / MapElementOptions
 
 # Interface: MapElementOptions
 
-[MapElement](/reference/suite/geolonia.maps.Class.MapElement) の HTML 属性とプロパティに反映される設定です。
+[MapElement](/reference/suite/geolonia.maps.Class.MapElement/) の HTML 属性とプロパティに反映される設定です。
 
 ## Properties
 
@@ -26,7 +26,7 @@ Geolonia の API キーです。
 
 ### center?
 
-> `optional` **center?**: [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng)
+> `optional` **center?**: [`LatLngLiteralOrLatLng`](/reference/suite/geolonia.maps.TypeAlias.LatLngLiteralOrLatLng/)
 
 地図の初期中心です。
 
