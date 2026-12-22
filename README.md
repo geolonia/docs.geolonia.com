@@ -26,7 +26,7 @@ npm run dev
 | `npm run preview` | ビルド結果をローカルで確認する |
 | `npm test` | `tests/` の単体テストを実行する |
 | `npm run lint:text` | 手書きページの文章を textlint で検査する |
-| `npm run check:links` | ビルド結果のリンク切れを検査する |
+| `npm run check:links` | ビルド結果のリンク切れ、末尾スラッシュの無いページへのリンク、`og:image` の画像の欠落を検査する |
 | `npm run check:emphasis` | 強調記法の崩れを検査する |
 
 CI は `npm test`、`npm run lint:text`、`npm run build`、`npm run check:links`、`npm run check:emphasis` の順に実行します。PR を出す前に、手元で同じ順に流すと CI と同じ範囲を確認できます。
