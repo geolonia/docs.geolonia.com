@@ -4241,14 +4241,14 @@ For readers who show `tile.openstreetmap.org` tiles (for example with Leaflet) a
 
 ### Data and tile servers are different things
 
-- Data: open data under the Open Database License (ODbL). According to https://www.openstreetmap.org/copyright you may copy, distribute, transmit and adapt it as long as you credit OpenStreetMap and its contributors; if you alter or build upon the data, you may distribute the result only under the same licence. Attribution follows the OSMF Attribution Guidelines (https://osmfoundation.org/wiki/Licence/Attribution_Guidelines): typically in a corner of an interactive map, crediting "OpenStreetMap" and making clear the data is under the ODbL; "© OpenStreetMap contributors" and "© OpenStreetMap" are accepted.
+- Data: open data under the Open Database License (ODbL). According to https://www.openstreetmap.org/copyright you may copy, distribute, transmit and adapt it as long as you credit OpenStreetMap and its contributors; a derivative database that is publicly used must be offered under the same licence, while produced works such as map images need attribution but not the same licence (see the ODbL text, https://opendatacommons.org/licenses/odbl/1-0/). Attribution follows the OSMF Attribution Guidelines (https://osmfoundation.org/wiki/Licence/Attribution_Guidelines): typically in a corner of an interactive map, crediting "OpenStreetMap" and making clear the data is under the ODbL; "© OpenStreetMap contributors" and "© OpenStreetMap" are accepted.
 - Tile servers (`tile.openstreetmap.org`): governed by the Tile Usage Policy (https://operations.osmfoundation.org/policies/tiles/), which opens with "OpenStreetMap (OSM) data is free for everyone to use. Our tile servers are not".
 
 ### What the tile usage policy says (summary checked on 2026-12-22)
 
 - Availability is best-effort, with no SLA or guarantee.
 - Access may be blocked without notice if usage degrades the service. Commercial services and those that seek donations should be especially aware that access may be withdrawn at any point.
-- Bulk downloading, prefetching tiles not being viewed, and offline downloads are not permitted.
+- Bulk downloading, offline downloads, and preloading regions or zoom levels the user is not viewing "just in case" are not permitted. Normal interactive viewing that requests the tiles for the current viewport, with the modest short-range look-ahead typical of browsers, is listed as permitted.
 - Attribution must be shown clearly on the map and not hidden.
 - Apps that fetch tiles directly send a valid User-Agent that identifies the application; browsers may keep their default User-Agent. Web pages send a valid Referer. According to the policy, modern browsers with default settings already meet these technical requirements. Honour caching headers and do not send no-cache headers by default.
 - If you cannot meet these requirements, use an alternative OSM-derived service or run your own tiles.
