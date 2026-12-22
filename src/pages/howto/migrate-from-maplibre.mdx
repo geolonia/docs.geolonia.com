@@ -156,7 +156,7 @@ Geolonia のスタイルとタイルを使うには、API キーが要ります�
 | OpenFreeMap、MapTiler などの配信元の style.json の URL | URL を Geolonia のスタイル名に置き換える。配信元の編集画面などで style.json に自前のソースとレイヤーを足していたなら、それを取り出して、同じように `load` の後で足し直す |
 | MapLibre のデモ用のスタイル（`demotiles.maplibre.org`） | Geolonia のスタイル名に置き換える |
 
-`GeoloniaMap` の `style` は文字列だけを受け付けます。オブジェクトを渡すと例外になります。ベースマップが要らず、自前のスタイルのオブジェクトだけを使い続けたい場合の方法は 2 つです。1 つは、style.json として配信して URL を渡す方法です。Geolonia のスタイルとタイルを使わない style.json なら、API キーは要りません。もう 1 つは、Geolonia のスタイルと API キーで地図を作った後に `map.setStyle()` で渡す方法です。`style` を省略すると Geolonia の既定のスタイルが使われるので、API キーが無いと地図を作る時点で例外になります。
+`GeoloniaMap` の `style` は文字列だけを受け付けます。オブジェクトを渡すと例外になります。ベースマップが要らず、自前のスタイルのオブジェクトだけを使い続けたい場合の方法は 2 つです。1 つは、[style.json](/explanation/map-style/) として配信して URL を渡す方法です。Geolonia のスタイルとタイルを使わない style.json なら、API キーは要りません。もう 1 つは、Geolonia のスタイルと API キーで地図を作った後に `map.setStyle()` で渡す方法です。`style` を省略すると Geolonia の既定のスタイルが使われるので、API キーが無いと地図を作る時点で例外になります。
 
 配信元の API キーを使っていた場合は、ほかの用途（同じ配信元のタイルを重ねる、地図以外の機能など）で使っていないことを確かめてから、設定からも消します。
 
