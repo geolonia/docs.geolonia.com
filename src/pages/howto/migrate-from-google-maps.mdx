@@ -78,7 +78,7 @@ marker.addListener("click", () => infoWindow.open({ map, anchor: marker }));
 
 変えたのは、ローダーを `import { geolonia }` にしたこと、クラスを `geolonia.maps` から取るようにしたこと、`apiKey` を渡したこと、CSS を 2 つ読み込んだことです。マーカーと InfoWindow の書き方は変わりません。
 
-- `maplibre-gl` は maps-suite が使う地図の描画ライブラリです。maps-suite は動く `maplibre-gl` の版を決めていて、npm は maps-suite を入れるときに、その版を自動でインストールします。`maplibre-gl` を別の版で入れ直すと、版が合わずにインストールが失敗します。npm 以外（pnpm や Yarn など）では、アプリから `maplibre-gl` と `@geolonia/maps-core` の CSS を読み込めないことがあります。その場合は、`npm view @geolonia/maps-suite peerDependencies dependencies` で版を確かめて、`maplibre-gl` と `@geolonia/maps-core` も同じ版で直接インストールします。
+- `maplibre-gl` は maps-suite が使う地図の描画ライブラリです。maps-suite は動く `maplibre-gl` の版を決めていて、npm は maps-suite を入れるときに、その版を自動でインストールします。`maplibre-gl` を別の版で入れ直すと、版が合わずにインストールが失敗します。npm 以外（pnpm や Yarn など）では、アプリから `maplibre-gl` と `@geolonia/maps-core` の CSS を読み込めないことがあります。その場合は、`npm view @geolonia/maps-suite@<入れた版> peerDependencies dependencies` で版を確かめて、`maplibre-gl` と `@geolonia/maps-core` も同じ版で直接インストールします。
 - パッケージは ES モジュールだけを提供しています。`require()` では読み込めないので、`import` で書きます。
 - CSS は `maplibre-gl/dist/maplibre-gl.css` と `@geolonia/maps-core/css` の 2 つが要ります。欠けると、コントロールや吹き出しの表示が崩れます。
 

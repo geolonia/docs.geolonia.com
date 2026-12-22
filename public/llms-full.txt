@@ -463,7 +463,7 @@ Install maps-suite. npm installs the matching version of maplibre-gl, the render
 npm install @geolonia/maps-suite
 ```
 
-maps-suite fixes the maplibre-gl version it works with, so do not install maplibre-gl at a different version; the install fails with a version conflict. With package managers other than npm (pnpm, Yarn and others), the app may not be able to import the CSS of `maplibre-gl` and `@geolonia/maps-core`; check the versions with `npm view @geolonia/maps-suite peerDependencies dependencies` and install both directly at those versions.
+maps-suite fixes the maplibre-gl version it works with, so do not install maplibre-gl at a different version; the install fails with a version conflict. With package managers other than npm (pnpm, Yarn and others), the app may not be able to import the CSS of `maplibre-gl` and `@geolonia/maps-core`; check the versions with `npm view @geolonia/maps-suite@<installed version> peerDependencies dependencies` and install both directly at those versions.
 
 ### Displaying a map
 

@@ -194,7 +194,7 @@ map.on("load", () => {
 
 ### 古い MapLibre GL JS から上げる場合
 
-v4 より前の MapLibre GL JS から上げる場合は、途中の版で入った次の変更にも合わせます（クラスタのメソッドは v4、ほかの 2 つは v5 で変わりました）。どれも、書き換えないとエラーも出ずに動かなくなることがあります。v5 から v6 で変わる点は、上の default export と ES モジュールのほかに MapLibre の [v5 から v6 への移行ガイド](https://maplibre.org/maplibre-gl-js/docs/guides/v5-to-v6-migration-guide/)にあります。
+v5 より前（v4 以前）の MapLibre GL JS から上げる場合は、途中の版で入った次の変更にも合わせます（クラスタのメソッドは v4、ほかの 2 つは v5 で変わりました）。どれも、書き換えないとエラーも出ずに動かなくなることがあります。v5 から v6 で変わる点は、上の default export と ES モジュールのほかに MapLibre の [v5 から v6 への移行ガイド](https://maplibre.org/maplibre-gl-js/docs/guides/v5-to-v6-migration-guide/)にあります。
 
 - `map.on()` は地図ではなく、登録を取り消すためのオブジェクトを返します。`map.on("load", a).on("click", b)` のようにつなげているなら、1 行ずつに分けます。
 - GeoJSON のソースの `getClusterExpansionZoom()`、`getClusterChildren()`、`getClusterLeaves()` は、コールバックを受け取らずに Promise を返します。`await` か `then()` で書き直します。
