@@ -3731,7 +3731,7 @@ The API key goes in the `key` parameter of the script URL. The CDN build include
 - Places, Directions and other service APIs (`importLibrary("places")` returns an empty object)
 - Reverse geocoding and addresses outside Japan
 
-The coding-agent version of this guide is the `geolonia-google-maps-migration` skill in Geolonia Agent Skills. Checked against `@geolonia/maps-suite` 2.2.2 and the CDN `maps-suite/v2`.
+The coding-agent version of this guide is the `geolonia-google-maps-migration` skill in Geolonia Agent Skills. Checked against `@geolonia/maps-suite` 2.2.3 with `maplibre-gl` 6.23.1, and the CDN `maps-suite/v2`.
 
 ---
 
