@@ -59,7 +59,7 @@ Geolonia Maps を使った開発を AI コーディングエージェントに�
 
 ## OpenStreetMap の地図を商用のサイトで使うには
 
-OpenStreetMap のデータは、出典の表示などライセンスの条件を守れば、商用のサイトに使えます。ただし、OpenStreetMap 財団のタイルサーバーには別の利用ポリシーがあります。2 つの違いと、地図の配信元が必要になる理由は [OpenStreetMap の地図を商用のサイトで使うには](/explanation/openstreetmap/) を参照してください。
+OpenStreetMap の「データ」と、OpenStreetMap 財団が運営する「タイルサーバー」は別のもので、それぞれに別の決まりがあります。2 つの違いと、利用者の多いサイトで地図の配信元が必要になる理由は [OpenStreetMap の地図を商用のサイトで使うには](/explanation/openstreetmap/) を参照してください。条件そのものは OpenStreetMap の公式の文書で確かめてください。
 
 ## 利用のルール
 

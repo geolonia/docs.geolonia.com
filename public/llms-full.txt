@@ -4237,23 +4237,18 @@ URL: https://docs.geolonia.com/explanation/embed-migration/v1-to-v5/ and https:/
 
 URL: https://docs.geolonia.com/explanation/openstreetmap/
 
-For readers who show `tile.openstreetmap.org` tiles (for example with Leaflet) and want to know whether they can keep doing so on a commercial site. OpenStreetMap data can be used commercially under its licence terms, such as attribution; the OpenStreetMap Foundation tile servers are a separate service with their own usage policy and no guarantee of availability, so sites with real traffic usually load maps from another provider.
+For readers who show `tile.openstreetmap.org` tiles (for example with Leaflet) and want to know whether they can keep doing so on a commercial site.
+
+This page was written by Geolonia, which is not affiliated with OpenStreetMap or the OpenStreetMap Foundation, as a guide to choosing a map provider. It is not official OpenStreetMap documentation and not legal advice. Check the licence and the tile server terms in the official documents below, and consult the OpenStreetMap Foundation or a professional if in doubt.
 
 ### Data and tile servers are different things
 
-- Data: open data under the Open Database License (ODbL). According to https://www.openstreetmap.org/copyright you may copy, distribute, transmit and adapt it as long as you credit OpenStreetMap and its contributors; a derivative database that is publicly used must be offered under the same licence, while produced works such as map images need attribution but not the same licence themselves; publicly using a produced work made from a derivative database still requires offering that derivative database under the ODbL (see the ODbL text, https://opendatacommons.org/licenses/odbl/1-0/). Attribution follows the OSMF Attribution Guidelines (https://osmfoundation.org/wiki/Licence/Attribution_Guidelines): typically in a corner of an interactive map, crediting "OpenStreetMap" and making clear the data is under the ODbL; "© OpenStreetMap contributors" and "© OpenStreetMap" are accepted.
-- Tile servers (`tile.openstreetmap.org`): governed by the Tile Usage Policy (https://operations.osmfoundation.org/policies/tiles/), which opens with "OpenStreetMap (OSM) data is free for everyone to use. Our tile servers are not".
+- Data: licensed under the Open Database License (ODbL). Official documents: https://www.openstreetmap.org/copyright and the attribution guidelines at https://osmfoundation.org/wiki/Licence/Attribution_Guidelines. The copyright page explains that the data may be copied, distributed and adapted as long as OpenStreetMap and its contributors are credited; there are further conditions, for example when distributing adapted data, so read that page and the ODbL itself when handling the data.
+- Tile servers (`tile.openstreetmap.org`): governed by the Tile Usage Policy (https://operations.osmfoundation.org/policies/tiles/), which opens with "OpenStreetMap (OSM) data is free for everyone to use. Our tile servers are not". It states that availability is best-effort with no SLA, that usage degrading the service may be blocked without notice, and recommends another provider or self-hosted tiles if you cannot meet its requirements. These points were checked on 2026-12-22; the policy changes and has many details, so read the original.
 
-### What the tile usage policy says (summary checked on 2026-12-22)
+### Why sites with real traffic use a tile provider
 
-- Availability is best-effort, with no SLA or guarantee.
-- Access may be blocked without notice if usage degrades the service. Commercial services and those that seek donations should be especially aware that access may be withdrawn at any point.
-- Bulk downloading, offline downloads, and preloading regions or zoom levels the user is not viewing "just in case" are not permitted. Normal interactive viewing that requests the tiles for the current viewport, with the modest short-range look-ahead typical of browsers, is listed as permitted.
-- Attribution must be shown clearly on the map and not hidden.
-- Apps that fetch tiles directly send a valid User-Agent that identifies the application; browsers may keep their default User-Agent. Web pages send a valid Referer. According to the policy, modern browsers with default settings already meet these technical requirements. Honour caching headers and do not send no-cache headers by default.
-- If you cannot meet these requirements, use an alternative OSM-derived service or run your own tiles.
-
-The policy does not prohibit commercial use as such. Because availability is not guaranteed, sites where the map is part of the product usually use a service that serves maps built from OpenStreetMap data (commercial and non-commercial ones exist) or serve their own tiles. Either way, OpenStreetMap attribution is still required.
+Because availability is not guaranteed and access can be blocked without notice, sites where the map is part of the product usually use a service that serves maps built from OpenStreetMap data (commercial and non-commercial ones exist) or serve their own tiles. Either way, when the map data comes from OpenStreetMap, OpenStreetMap attribution is required.
 
 ### Using Geolonia Maps
 
