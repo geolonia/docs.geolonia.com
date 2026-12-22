@@ -463,7 +463,7 @@ Install maps-suite. npm installs the matching version of maplibre-gl, the render
 npm install @geolonia/maps-suite
 ```
 
-maps-suite fixes the maplibre-gl version it works with, so do not install maplibre-gl at a different version; the install fails with a version conflict. With tools that do not install peer dependencies automatically, such as Yarn, check the version with `npm view @geolonia/maps-suite peerDependencies` and install that version.
+maps-suite fixes the maplibre-gl version it works with, so do not install maplibre-gl at a different version; the install fails with a version conflict. With package managers other than npm (pnpm, Yarn and others), the app may not be able to import the CSS of `maplibre-gl` and `@geolonia/maps-core`; check the versions with `npm view @geolonia/maps-suite peerDependencies dependencies` and install both directly at those versions.
 
 ### Displaying a map
 
@@ -3755,7 +3755,7 @@ Moving a map built with Mapbox GL JS to Geolonia Maps. Geolonia Maps renders wit
 
 ```sh
 npm uninstall mapbox-gl
-npm install @geolonia/maps-core maplibre-gl
+npm install @geolonia/maps-core maplibre-gl@6
 ```
 
 ```js
@@ -3830,7 +3830,7 @@ Switching a map built with MapLibre GL JS (on OpenStreetMap tiles or another pro
 
 ### Replace the map class, not the style URL
 
-Passing a Geolonia style URL to a plain `maplibregl.Map` is outside support (https://docs.geolonia.com/explanation/usage-rules/). The supported path is to create the map with `GeoloniaMap`, or with the CDN embed that uses it. `GeoloniaMap` handles Geolonia style URLs, the API key and attribution, and is a MapLibre GL JS `Map`, so the MapLibre GL JS API stays available.
+Passing a Geolonia style URL to a plain `maplibregl.Map` is outside support (https://docs.geolonia.com/explanation/usage-rules/). The supported path is to create the map with `GeoloniaMap`, or with the CDN embed that uses it. `GeoloniaMap` handles Geolonia style URLs, the API key and attribution, and extends the MapLibre GL JS `Map`, so its methods and events stay available.
 
 ### Choosing the target
 
@@ -3893,7 +3893,9 @@ Remove the MapLibre GL JS `<script>` and `<link>`; the embed includes the CSS an
 - `style` accepts strings only; a style object throws. Replace an inline raster style (OpenStreetMap tiles) or another provider's style.json URL with a Geolonia style name. Move your own sources and layers that lived in that style into `addSource` / `addLayer` inside `map.on("load", ...)`.
 - Attribution for Geolonia styles is shown automatically. `attributionControl` options such as `customAttribution` are not used; put your data's attribution in its source's `attribution`. Do not hide the attribution.
 - Basemap source IDs differ per style (`geolonia` for `geolonia/basic-v2`, `openmaptiles` for OpenFreeMap). Geolonia tiles follow the OpenMapTiles schema; check filters, and match `beforeId` to the new style's layer IDs.
-- Navigation controls are on by default (`navigationControl: false`); on scrollable pages, gesture handling asks for two fingers or a modifier key (`gestureHandling: false`); a loading animation is shown (`loader: false`); the Geolonia logo is shown at the bottom left.
+- Navigation controls are on by default (`navigationControl: false`); on scrollable pages, gesture handling asks for two fingers or a modifier key (`gestureHandling: false`); a loading animation is shown (`loader: false`); the Geolonia logo is shown at the bottom left. Other `Map` options mostly pass through, except that `style` must be a string and `attributionControl` is not used. To use your own style object, create the map with a Geolonia style and an API key first, then call `map.setStyle()`.
+- `text-font` in your own layers must name exactly one font that the Geolonia style uses (check `map.getStyle().layers`); unknown names or several fonts listed together render no text. Check that sprite images referenced by `icon-image` exist in the new sprite, or add them with `map.addImage()`.
+- When upgrading from older MapLibre GL JS to v6: `map.on()` returns a subscription, not the map, so split chains; cluster methods on GeoJSON sources return Promises; WebGL options go into `canvasContextAttributes`. See the MapLibre v5 to v6 migration guide for the rest.
 
 ### What stays the same
 

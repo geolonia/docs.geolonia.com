@@ -17,7 +17,7 @@ test('MapLibre のページのコードは、素の maplibregl.Map に Geolonia 
   for (const code of codeBlocks(source)) {
     const usesPlainMap = /new (maplibregl\.)?Map\(/.test(code);
     if (!usesPlainMap) continue;
-    assert.doesNotMatch(code, /geolonia\/|cdn\.geolonia\.com\/style|apiKey/, `素の Map に Geolonia のスタイルを渡している:\n${code}`);
+    assert.doesNotMatch(code, /geolonia\/|geolonia:\/\/|cdn\.geolonia\.com\/style|api\.geolonia\.com|apiKey/, `素の Map に Geolonia のスタイルを渡している:\n${code}`);
   }
 });
 

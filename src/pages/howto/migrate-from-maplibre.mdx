@@ -16,7 +16,7 @@ Geolonia Maps は、地図の描画に MapLibre GL JS を使っています。`@
 
 Geolonia のスタイルの URL を、素の `maplibregl.Map` の `style` に渡す使い方は、サポートの対象外です（[利用のルール](/explanation/usage-rules/#サポートの範囲)）。動作を保証せず、問い合わせにもお答えできません。このページでも、そのコードは扱いません。
 
-サポートの対象になるのは、`@geolonia/maps-core` の `GeoloniaMap` か、それを使う CDN の embed で地図を作る場合です。`GeoloniaMap` は Geolonia のスタイルの URL、API キー、出典の表示を引き受けます。`GeoloniaMap` は MapLibre GL JS の `Map` そのものなので、MapLibre GL JS の API はそのまま使い続けられます。
+サポートの対象になるのは、`@geolonia/maps-core` の `GeoloniaMap` か、それを使う CDN の embed で地図を作る場合です。`GeoloniaMap` は Geolonia のスタイルの URL、API キー、出典の表示を引き受けます。`GeoloniaMap` は MapLibre GL JS の `Map` を継承しているので、地図のメソッドとイベントはそのまま使い続けられます。
 
 ## 移行先を選ぶ
 
@@ -156,7 +156,7 @@ Geolonia のスタイルとタイルを使うには、API キーが要ります�
 | OpenFreeMap、MapTiler などの配信元の style.json の URL | URL を Geolonia のスタイル名に置き換える。配信元の編集画面などで style.json に自前のソースとレイヤーを足していたなら、それを取り出して、同じように `load` の後で足し直す |
 | MapLibre のデモ用のスタイル（`demotiles.maplibre.org`） | Geolonia のスタイル名に置き換える |
 
-`GeoloniaMap` の `style` は文字列だけを受け付けます。オブジェクトを渡すと例外になります。ベースマップが要らず、自前のスタイルのオブジェクトだけを使い続けたい場合は、style.json として配信して URL を渡すか、地図を作った後に `map.setStyle()` で渡します。
+`GeoloniaMap` の `style` は文字列だけを受け付けます。オブジェクトを渡すと例外になります。ベースマップが要らず、自前のスタイルのオブジェクトだけを使い続けたい場合は、style.json として配信して URL を渡すか、Geolonia のスタイルと API キーで地図を作った後に `map.setStyle()` で渡します。`style` を省略すると Geolonia の既定のスタイルが使われるので、API キーが無いと地図を作る時点で例外になります。
 
 配信元の API キーを使っていた場合は、ほかの用途（同じ配信元のタイルを重ねる、地図以外の機能など）で使っていないことを確かめてから、設定からも消します。
 
@@ -187,9 +187,22 @@ map.on("load", () => {
 - Geolonia のタイルは OpenMapTiles と同じ形式です。`transportation`、`building`、`place` などのレイヤー名（`source-layer`）は同じですが、属性の値まで同じとは限らないので、フィルターを書いたレイヤーは表示を確かめます。
 - `addLayer(layer, beforeId)` で自前のレイヤーをラベルの下に入れていたなら、`beforeId` を移行先のスタイルのレイヤー ID に合わせます。`map.getStyle().layers` で一覧を確かめます。
 
+### フォントとアイコン
+
+- 自前のレイヤーの `text-font` は、Geolonia のスタイルが使っているフォントから 1 つだけを指定します。使っているフォントは `map.getStyle().layers` の `text-font` で確かめます。Geolonia のフォントの配信にないフォント名を指定したり、複数のフォントを並べたりすると、文字が表示されません。
+- `icon-image` で今のスタイルのスプライトの画像を指していたなら、移行先のスプライトに同じ名前の画像があるかを確かめます。無ければ `map.addImage()` で足します。
+
+### 古い MapLibre GL JS から上げる場合
+
+`maplibre-gl` を v6 に上げると、次の書き方が変わります。どれも、書き換えないとエラーも出ずに動かなくなることがあります。そのほかは MapLibre の [v5 から v6 への移行ガイド](https://maplibre.org/maplibre-gl-js/docs/guides/v5-to-v6-migration-guide/)を参照してください。
+
+- `map.on()` は地図ではなく、登録を取り消すためのオブジェクトを返します。`map.on("load", a).on("click", b)` のようにつなげているなら、1 行ずつに分けます。
+- GeoJSON のソースの `getClusterExpansionZoom()`、`getClusterChildren()`、`getClusterLeaves()` は、コールバックを受け取らずに Promise を返します。`await` か `then()` で書き直します。
+- `preserveDrawingBuffer` などの WebGL のオプションは、`canvasContextAttributes` の中に書きます。
+
 ### 地図のオプションと既定値
 
-`GeoloniaMap` は MapLibre GL JS の `Map` を継承しているので、`Map` のオプションはそのまま渡せます。そのうえで、次の既定値が素の `Map` と違います。
+`GeoloniaMap` は MapLibre GL JS の `Map` を継承しているので、`Map` のオプションの多くはそのまま渡せます。ただし `style` は文字列だけを受け付け、`attributionControl` は使われません（Geolonia の出典の表示に置き換わります）。そのうえで、次の既定値が素の `Map` と違います。
 
 - ズームと回転のコントロールが既定で表示されます。自分で `map.addControl(new NavigationControl())` を書いていたなら、二重に表示されるので、どちらかを消します。既定のものを消すなら `navigationControl: false` を指定します。
 - スクロールできるページでは、地図を動かすのに 2 本指や修飾キーが要ります。今までと同じ操作にするなら `gestureHandling: false` を指定します。

@@ -55,7 +55,7 @@ new mapboxgl.Marker()
 
 ```sh
 npm uninstall mapbox-gl
-npm install @geolonia/maps-core maplibre-gl
+npm install @geolonia/maps-core maplibre-gl@6
 ```
 
 ```js
@@ -134,17 +134,17 @@ Mapbox のアクセストークン（`mapboxgl.accessToken`）の代わりに、
 
 ### 地図の見た目
 
-`mapbox://` で始まるスタイル、ソース、スプライト、フォントは使えません。`style` には Geolonia のスタイル名（`geolonia/basic-v2` など）か style.json の URL を指定します。使えるスタイルは [Geolonia Maps のスタイル一覧](/explanation/styles/)にあります。`mapbox://` を残すと、例外にはならずに地図が表示されないだけになるので、移行の前に検索して洗い出します。
+`mapbox://` で始まるスタイル、ソース、スプライト、フォントは使えません。`style` には Geolonia のスタイル名（`geolonia/basic-v2` など）か style.json の URL を指定します。使えるスタイルは [Geolonia Maps のスタイル一覧](/explanation/styles/)にあります。`mapbox://` を残すと、例外にはならずに地図が表示されないだけになるので、移行の前に検索して洗い出します。自前のレイヤーの `text-font` は、Geolonia のスタイルが使っているフォント（`map.getStyle().layers` で確かめられます）から 1 つだけを指定します。複数のフォントを並べると、文字が表示されません。
 
 Geolonia のタイルは OpenMapTiles と同じ形式で、Mapbox Streets とはレイヤーの名前も属性の名前も違います。ベースマップの道路や施設のレイヤー（`source-layer` の `road` や `poi_label` など）を参照している自前のレイヤーやフィルターは、OpenMapTiles のレイヤー名（`transportation` など）に合わせて書き直します。自前の GeoJSON やタイルから作ったレイヤーは、そのまま動きます。
 
 ### 地図のオプションと既定値
 
-`GeoloniaMap` は MapLibre GL JS の `Map` を継承しているので、`Map` のオプションはそのまま渡せます。そのうえで、次の既定値が Mapbox と違います。
+`GeoloniaMap` は MapLibre GL JS の `Map` を継承しているので、`Map` のオプションの多くはそのまま渡せます。ただし `style` は文字列だけを受け付け、`attributionControl` は使われません（Geolonia の出典の表示に置き換わります）。そのうえで、次の既定値が Mapbox と違います。
 
 - ズームと回転のコントロールが既定で表示されます。消すなら `navigationControl: false` を指定します。
 - スクロールできるページでは、地図を動かすのに 2 本指や修飾キーが要ります。Mapbox と同じ操作にするなら `gestureHandling: false` を指定します。
-- `style` は文字列だけを受け付けます。スタイルをオブジェクトで渡していたなら、style.json として配信して URL を渡すか、地図を作った後に `map.setStyle()` で渡します。
+- `style` は文字列だけを受け付けます。スタイルをオブジェクトで渡していたなら、style.json として配信して URL を渡すか、Geolonia のスタイルと API キーで地図を作った後に `map.setStyle()` で渡します。
 
 ### 名前が変わった API と書き方
 

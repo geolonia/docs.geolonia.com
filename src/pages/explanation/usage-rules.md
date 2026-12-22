@@ -12,7 +12,7 @@ Geolonia Maps を使うときに知っておいてほしい決まりをまとめ
 
 サポートの対象は、公式のライブラリ（embed、maps-suite、maps-react、maps-core）から Geolonia Maps を使う場合です。
 
-MapLibre GL JS などのほかのライブラリやツールから、Geolonia のスタイルやタイルを直接読み込む使い方は、サポートの対象外です。動作を保証せず、問い合わせにもお答えできません。MapLibre GL JS の API を使いたいときは、`@geolonia/maps-core` の `GeoloniaMap` で地図を作ってください。`GeoloniaMap` は MapLibre GL JS の `Map` を継承しているので、その API をそのまま使えます（[MapLibre GL JS で Geolonia Maps の地図を使うには](/howto/migrate-from-maplibre/)）。embed、maps-suite、maps-react で作った地図からも、`GeoloniaMap` を取り出せます（[地図インスタンスに直接アクセスする方法](/howto/maps-core-access/)）。
+MapLibre GL JS などのほかのライブラリやツールから、Geolonia のスタイルやタイルを直接読み込む使い方は、サポートの対象外です。動作を保証せず、問い合わせにもお答えできません。MapLibre GL JS の API を使いたいときは、`@geolonia/maps-core` の `GeoloniaMap` で地図を作ってください。`GeoloniaMap` は MapLibre GL JS の `Map` を継承しているので、地図のメソッドとイベントをそのまま使えます（[MapLibre GL JS で Geolonia Maps の地図を使うには](/howto/migrate-from-maplibre/)）。embed、maps-suite、maps-react で作った地図からも、`GeoloniaMap` を取り出せます（[地図インスタンスに直接アクセスする方法](/howto/maps-core-access/)）。
 
 ## 出典の表示
 
