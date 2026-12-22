@@ -52,10 +52,11 @@ quadrant: Diátaxis / 仕事 × 行動
 
 ## 他の地図サービスからの移行
 
-すでに使っている地図を、Geolonia Maps に移す手順です。どちらも同じ構成で、移行先の選び方、移行前後のコード、まだ無い機能をまとめています。
+すでに使っている地図を、Geolonia Maps に移す手順です。Google Maps と Mapbox のページは同じ構成で、移行先の選び方、移行前後のコード、まだ無い機能をまとめています。MapLibre GL JS のページは、地図のクラスを `GeoloniaMap` に置き換える手順です。
 
 - [Google Maps から移行するには](/howto/migrate-from-google-maps/)
 - [Mapbox から移行するには](/howto/migrate-from-mapbox/)
+- [MapLibre GL JS で Geolonia Maps の地図を使うには](/howto/migrate-from-maplibre/)
 
 ## CLI（コマンドライン）
 

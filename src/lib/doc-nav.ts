@@ -132,6 +132,7 @@ const HOWTO_GROUPS: { label: string; slugs: [string, string][] }[] = [
     slugs: [
       ['migrate-from-google-maps', 'Google Maps から移行するには'],
       ['migrate-from-mapbox', 'Mapbox から移行するには'],
+      ['migrate-from-maplibre', 'MapLibre GL JS で Geolonia Maps の地図を使うには'],
     ],
   },
   {

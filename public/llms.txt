@@ -62,6 +62,7 @@ For full documentation content, see: https://docs.geolonia.com/llms-full.txt
 - [Place a Map with HTML Tags Only (maps-suite)](https://docs.geolonia.com/howto/web-component/): The `<geolonia-map>` custom element, its attributes and `innerMap`
 - [How to Migrate from Google Maps](https://docs.geolonia.com/howto/migrate-from-google-maps/): Google Maps JavaScript API to `@geolonia/maps-suite` (npm) or the CDN `maps-suite/v2` (script tag); code before and after, what changes, and features not available yet
 - [How to Migrate from Mapbox](https://docs.geolonia.com/howto/migrate-from-mapbox/): Mapbox GL JS to `@geolonia/maps-core` (npm) or the CDN `embed/v6` (script tag); code before and after, what changes, and features not available yet
+- [Use Geolonia Maps from MapLibre GL JS](https://docs.geolonia.com/howto/migrate-from-maplibre/): Replace `maplibregl.Map` with `GeoloniaMap` from `@geolonia/maps-core` (npm) or the CDN `embed/v6` (script tag), instead of passing a Geolonia style URL to a plain `maplibregl.Map`; styles, attribution and basemap IDs to change
 - [Manage API Keys in YAML](https://docs.geolonia.com/howto/cli-map-keys/): `geolonia map-keys pull`, `plan` and `apply`
 
 ## Explanation
