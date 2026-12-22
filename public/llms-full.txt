@@ -457,11 +457,13 @@ Any build environment works. If you do not have one yet, the vanilla JavaScript 
 
 ### Installing
 
-Install maps-suite together with maplibre-gl, the rendering engine.
+Install maps-suite. npm installs the matching version of maplibre-gl, the rendering engine, automatically.
 
 ```
-npm install @geolonia/maps-suite maplibre-gl
+npm install @geolonia/maps-suite
 ```
+
+maps-suite fixes the maplibre-gl version it works with, so do not install maplibre-gl at a different version; the install fails with a version conflict. With tools that do not install peer dependencies automatically, such as Yarn, check the version with `npm view @geolonia/maps-suite peerDependencies` and install that version.
 
 ### Displaying a map
 
@@ -3670,7 +3672,7 @@ Moving a map built with the Google Maps JavaScript API to Geolonia Maps. `@geolo
 
 ```sh
 npm uninstall @googlemaps/js-api-loader
-npm install @geolonia/maps-suite maplibre-gl
+npm install @geolonia/maps-suite
 ```
 
 ```js
@@ -3691,7 +3693,7 @@ const infoWindow = new geolonia.maps.InfoWindow({ content: "<strong>東京駅</s
 marker.addListener("click", () => infoWindow.open({ map, anchor: marker }));
 ```
 
-The package is ESM only. Both CSS files are required.
+npm installs the `maplibre-gl` version that maps-suite requires; do not install it at a different version. The package is ESM only. Both CSS files are required.
 
 ### Code after migration (script tag)
 

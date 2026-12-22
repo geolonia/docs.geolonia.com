@@ -15,11 +15,13 @@ maps-suite は、Geolonia Maps を **JavaScript から命令的に操作する**
 
 ## インストールする
 
-maps-suite と、地図の描画エンジンである maplibre-gl をインストールします。
+maps-suite をインストールします。地図の描画エンジンである maplibre-gl は、maps-suite に合う版を npm が自動でインストールします。
 
 ```
-npm install @geolonia/maps-suite maplibre-gl
+npm install @geolonia/maps-suite
 ```
+
+maps-suite は動く maplibre-gl の版を決めているので、maplibre-gl を別の版で入れ直さないでください。版が合わずにインストールが失敗します。Yarn など、peer dependency を自動でインストールしないツールでは、`npm view @geolonia/maps-suite peerDependencies` で版を確かめて、同じ版を入れます。
 
 ## 地図を表示する
 
