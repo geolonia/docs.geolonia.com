@@ -4233,6 +4233,36 @@ URL: https://docs.geolonia.com/explanation/embed-migration/v1-to-v5/ and https:/
 
 ---
 
+## Using OpenStreetMap-Based Maps on Commercial Sites
+
+URL: https://docs.geolonia.com/explanation/openstreetmap/
+
+For readers who show `tile.openstreetmap.org` tiles (for example with Leaflet) and want to know whether they can keep doing so on a commercial site. OpenStreetMap data can be used commercially with attribution; the OpenStreetMap Foundation tile servers are a separate service with their own usage policy and no guarantee of availability, so sites with real traffic usually load maps from another provider.
+
+### Data and tile servers are different things
+
+- Data: open data under the Open Database License (ODbL). According to https://www.openstreetmap.org/copyright you may copy, distribute, transmit and adapt it as long as you credit OpenStreetMap and its contributors. Attribution follows the OSMF Attribution Guidelines (https://osmfoundation.org/wiki/Licence/Attribution_Guidelines): typically in a corner of an interactive map, crediting "OpenStreetMap" and making clear the data is under the ODbL; "© OpenStreetMap contributors" and "© OpenStreetMap" are accepted.
+- Tile servers (`tile.openstreetmap.org`): governed by the Tile Usage Policy (https://operations.osmfoundation.org/policies/tiles/), which opens with "OpenStreetMap (OSM) data is free for everyone to use. Our tile servers are not".
+
+### What the tile usage policy says (summary checked on 2026-12-22)
+
+- Availability is best-effort, with no SLA or guarantee.
+- Access may be blocked without notice if usage degrades the service. Commercial services and those that seek donations should be especially aware that access may be withdrawn at any point.
+- Bulk downloading, prefetching tiles not being viewed, and offline downloads are not permitted.
+- Attribution must be shown clearly on the map and not hidden.
+- Send a valid User-Agent that identifies the application, and a valid Referer from web pages. Honour caching headers and do not send no-cache headers by default.
+- If you cannot meet these requirements, use an alternative OSM-derived service or run your own tiles.
+
+The policy does not prohibit commercial use as such. Because availability is not guaranteed, sites where the map is part of the product usually use a service that serves maps built from OpenStreetMap data (commercial and non-commercial ones exist) or serve their own tiles. Either way, OpenStreetMap attribution is still required.
+
+### Using Geolonia Maps
+
+Geolonia Maps serves maps built from OpenStreetMap and other data from its own servers; no requests go to the OpenStreetMap Foundation tile servers. Pricing depends on the number of map loads (https://docs.geolonia.com/pricing/). The official libraries show attribution such as "© Geolonia" and "© OpenStreetMap" at the bottom right automatically; keep it visible (https://docs.geolonia.com/explanation/usage-rules/).
+
+Geolonia Maps is built on MapLibre GL JS and does not support Leaflet. Moving from Leaflet means rewriting the code that displays the map. Start a new map from the tutorials (https://docs.geolonia.com/tutorials/) and see the how-to guides (https://docs.geolonia.com/howto/) for markers and data.
+
+---
+
 ## Usage Rules
 
 URL: https://docs.geolonia.com/explanation/usage-rules/
