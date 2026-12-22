@@ -76,3 +76,14 @@ test('他のサイトの og:image と、og:image:width などは対象外', asyn
   });
   assert.equal(r.code, 0, r.out);
 });
+
+test('画像はパスと同じ名前のファイルだけを認める（.html や /index.html の補完はしない）', async () => {
+  for (const rel of ['og/a.png.html', 'og/a.png/index.html']) {
+    const r = await check({
+      'index.html': page(og('https://docs.geolonia.com/og/a.png')),
+      [rel]: '<html></html>',
+    });
+    assert.equal(r.code, 1, `${rel}: ${r.out}`);
+    assert.match(r.out, /\/og\/a\.png/);
+  }
+});

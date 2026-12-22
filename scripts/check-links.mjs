@@ -147,7 +147,12 @@ for (const file of htmlFiles) {
 // ── 判定 ──────────────────────────────────────────────────
 const broken = [...targets.keys()].filter((p) => !resolves(p)).sort();
 const slashless = [...hrefTargets.keys()].filter(isSlashlessPage).sort();
-const missingOg = [...ogImages.keys()].filter((p) => !existsAsFile(p) || p.endsWith('/')).sort();
+// 画像はパスと同じ名前の通常ファイルだけを認める。ページ用の .html や /index.html の補完はしない。
+const isExactFile = (p) => {
+  const full = path.join(DIST, p.replace(/^\//, ''));
+  return !p.endsWith('/') && fs.existsSync(full) && fs.statSync(full).isFile();
+};
+const missingOg = [...ogImages.keys()].filter((p) => !isExactFile(p)).sort();
 
 console.log(`dist/ の HTML ${htmlFiles.length} 件から内部リンク ${targets.size} 種類を検査しました。`);
 console.log(`_redirects の規則: ${redirects.size} 件`);
