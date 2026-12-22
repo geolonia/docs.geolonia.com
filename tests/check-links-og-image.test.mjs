@@ -87,3 +87,15 @@ test('画像はパスと同じ名前のファイルだけを認める（.html �
     assert.match(r.out, /\/og\/a\.png/);
   }
 });
+
+test('dist/ の外を指すパスや、デコードできないパスは画像が無いものとして落とす', async () => {
+  for (const url of ['https://docs.geolonia.com/%2e%2e%2fpackage.json', 'https://docs.geolonia.com/og/100%.png']) {
+    const r = await check({
+      'index.html': page(og(url)),
+      // dist/ の外（一時ディレクトリの直下）に実在するファイル
+      '../package.json': '{}',
+    });
+    assert.equal(r.code, 1, `${url}: ${r.out}`);
+    assert.match(r.out, /og:image の画像が dist\/ にありません/, url);
+  }
+});

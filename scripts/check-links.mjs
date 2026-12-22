@@ -65,12 +65,15 @@ walk(DIST);
 // ── パスがビルド出力に存在するか ───────────────────────────
 // 末尾スラッシュ無しでも index.html があれば存在するとみなす（配信側が
 // スラッシュ付きへ転送する）。スラッシュの有無は別の検査で見る。
+const DIST_ROOT = path.resolve(DIST);
+// デコード後の `..` で dist/ の外に出るパスは、外に同名のファイルがあっても認めない。
+const insideDist = (full) => path.resolve(full).startsWith(DIST_ROOT + path.sep);
 const existsAsFile = (p) => {
-  const rel = p.replace(/^\//, '');
+  const rel = p.replace(/^\/+/, '');
   const candidates = p.endsWith('/')
     ? [path.join(DIST, rel, 'index.html')]
     : [path.join(DIST, rel), path.join(DIST, `${rel}.html`), path.join(DIST, rel, 'index.html')];
-  return candidates.some((c) => fs.existsSync(c) && fs.statSync(c).isFile());
+  return candidates.some((c) => insideDist(c) && fs.existsSync(c) && fs.statSync(c).isFile());
 };
 
 // 転送を追って解決する。循環は打ち切って未解決とする。
@@ -140,7 +143,13 @@ for (const file of htmlFiles) {
       continue;
     }
     if (url.origin !== SITE_ORIGIN) continue;
-    add(ogImages, decodeURIComponent(url.pathname), path.relative(DIST, file));
+    let p = url.pathname;
+    try {
+      p = decodeURIComponent(p);
+    } catch {
+      // 不正なエスケープはそのまま扱う（そういう名前のファイルは無いので、画像が無いと報告される）
+    }
+    add(ogImages, p, path.relative(DIST, file));
   }
 }
 
@@ -149,8 +158,8 @@ const broken = [...targets.keys()].filter((p) => !resolves(p)).sort();
 const slashless = [...hrefTargets.keys()].filter(isSlashlessPage).sort();
 // 画像はパスと同じ名前の通常ファイルだけを認める。ページ用の .html や /index.html の補完はしない。
 const isExactFile = (p) => {
-  const full = path.join(DIST, p.replace(/^\//, ''));
-  return !p.endsWith('/') && fs.existsSync(full) && fs.statSync(full).isFile();
+  const full = path.join(DIST, p.replace(/^\/+/, ''));
+  return !p.endsWith('/') && insideDist(full) && fs.existsSync(full) && fs.statSync(full).isFile();
 };
 const missingOg = [...ogImages.keys()].filter((p) => !isExactFile(p)).sort();
 
