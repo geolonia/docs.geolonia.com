@@ -57,6 +57,10 @@ Geolonia Maps を使った開発を AI コーディングエージェントに�
 
 以前のドキュメントで案内していた `https://cdn.geolonia.com/v1/embed` を使っているサイトは、v5 か v6 に移ってください。どちらを選ぶかと移る手順は [Embed v1 からの移行](/explanation/embed-migration/) を参照してください。
 
+## OpenStreetMap の地図を商用のサイトで使うには
+
+OpenStreetMap の「データ」と、OpenStreetMap 財団が運営する「タイルサーバー」は別のもので、それぞれに別の決まりがあります。2 つの違いと、利用者の多いサイトで地図の配信元が必要になる理由は [OpenStreetMap の地図を商用のサイトで使うには](/explanation/openstreetmap/) を参照してください。条件そのものは OpenStreetMap の公式の文書で確かめてください。
+
 ## 利用のルール
 
 サポートの範囲、地図に表示する出典、地図の画面写真を記事などに載せるときの決まりは [利用のルール](/explanation/usage-rules/) を参照してください。
