@@ -134,7 +134,7 @@ Mapbox のアクセストークン（`mapboxgl.accessToken`）の代わりに、
 
 ### 地図の見た目
 
-`mapbox://` で始まるスタイル、ソース、スプライト、フォントは使えません。`style` には Geolonia のスタイル名（`geolonia/basic-v2` など）か style.json の URL を指定します。使えるスタイルは [Geolonia Maps のスタイル一覧](/explanation/styles/)にあります。`mapbox://` を残すと、例外にはならずに地図が表示されないだけになるので、移行の前に検索して洗い出します。自前のレイヤーの `text-font` は、Geolonia のスタイルが使っているフォント（`map.getStyle().layers` で確かめられます）から 1 つだけを指定します。複数のフォントを並べると、文字が表示されません。
+`mapbox://` で始まるスタイル、ソース、スプライト、フォントは使えません。`style` には Geolonia のスタイル名（`geolonia/basic-v2` など）か [style.json](/explanation/map-style/) の URL を指定します。使えるスタイルは [Geolonia Maps のスタイル一覧](/explanation/styles/)にあります。`mapbox://` を残すと、例外にはならずに地図が表示されないだけになるので、移行の前に検索して洗い出します。自前のレイヤーの `text-font` は、Geolonia のスタイルが使っているフォント（`map.getStyle().layers` で確かめられます）から 1 つだけを指定します。複数のフォントを並べると、文字が表示されません。
 
 Geolonia のタイルは OpenMapTiles と同じ形式で、Mapbox Streets とはレイヤーの名前も属性の名前も違います。ベースマップの道路や施設のレイヤー（`source-layer` の `road` や `poi_label` など）を参照している自前のレイヤーやフィルターは、OpenMapTiles のレイヤー名（`transportation` など）に合わせて書き直します。自前の GeoJSON やタイルから作ったレイヤーは、そのまま動きます。
 
