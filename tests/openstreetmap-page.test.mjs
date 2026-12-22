@@ -20,7 +20,7 @@ test('OpenStreetMap のページは、公式の 3 つの文書にリンクし、
 });
 
 test('OpenStreetMap のページは、商用の利用が禁止だとは書かない', () => {
-  assert.doesNotMatch(source, /商用[^。]*(禁止されて|できません|使えません)/);
+  assert.doesNotMatch(source, /商用[^。]*(禁止|禁じられ|禁じて(?!は)|できません|使えません)/);
 });
 
 test('OpenStreetMap のページは、ほかの地図の配信元を名指ししない', () => {
