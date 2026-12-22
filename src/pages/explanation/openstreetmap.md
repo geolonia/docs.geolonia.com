@@ -22,7 +22,7 @@ OpenStreetMap という名前は、次の 2 つを指すことがあります。
 
 ### データのライセンス
 
-OpenStreetMap の[著作権とライセンスのページ](https://www.openstreetmap.org/copyright)によると、OpenStreetMap はオープンデータで、ODbL のもとで提供されています。データは、OpenStreetMap とその協力者の出典を表示すれば、複製、配布、送信、加工ができます。ただし、データを加工したデータベース（派生データベース）を公開して使う場合は、そのデータベースも同じライセンスで提供する必要があります。データから作った地図の画像など（ライセンスの本文では Produced Work）にはこの条件はかからず、出典の表示が求められます。細かな条件は [ODbL の本文](https://opendatacommons.org/licenses/odbl/1-0/)を確かめてください。このページには、商用での利用を禁じる記述はありません。
+OpenStreetMap の[著作権とライセンスのページ](https://www.openstreetmap.org/copyright)によると、OpenStreetMap はオープンデータで、ODbL のもとで提供されています。データは、OpenStreetMap とその協力者の出典を表示すれば、複製、配布、送信、加工ができます。ただし、データを加工したデータベース（派生データベース）を公開して使う場合は、そのデータベースも同じライセンスで提供する必要があります。データから作った地図の画像など（ライセンスの本文では Produced Work）そのものにはこの条件はかからず、出典の表示が求められます。派生データベースから作った地図の画像を公開する場合は、画像ではなく元の派生データベースに条件がかかります。その派生データベースを同じライセンスで提供し、入手できるようにします。細かな条件は [ODbL の本文](https://opendatacommons.org/licenses/odbl/1-0/)を確かめてください。著作権とライセンスのページにも ODbL の本文にも、商用での利用を禁じる記述はありません。
 
 出典は、OpenStreetMap 財団の[出典の表示のガイドライン](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines)に従って表示します。ガイドラインでは、地図を動かせるサイトやアプリの場合、出典は地図の隅に置くのが一般的です。表示する文言は「OpenStreetMap」で、データが ODbL で提供されていることも分かるようにします。以前からの「© OpenStreetMap contributors」「© OpenStreetMap」という書き方も認められています。
 
