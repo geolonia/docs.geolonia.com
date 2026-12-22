@@ -45,7 +45,7 @@ Geolonia Maps は、OpenStreetMap のデータなどから作った地図を配�
 
 ### MapLibre GL JS を使っている場合
 
-MapLibre GL JS で OpenStreetMap のタイルを表示している場合は、地図を作るクラスを `@geolonia/maps-core` の `GeoloniaMap` に置き換えます。`GeoloniaMap` は MapLibre GL JS の `Map` を拡張したものなので、地図のメソッドとイベントはそのまま使えます。手順は [MapLibre GL JS で Geolonia Maps の地図を使うには](/howto/migrate-from-maplibre/)にあります。
+MapLibre GL JS で OpenStreetMap のタイルを表示している場合は、地図を作るクラスを `@geolonia/maps-core` の `GeoloniaMap` に置き換えます。`GeoloniaMap` は MapLibre GL JS の `Map` を拡張したものです。手順と、変わる点は [MapLibre GL JS で Geolonia Maps の地図を使うには](/howto/migrate-from-maplibre/)にあります。
 
 ### Leaflet を使っている場合
 
