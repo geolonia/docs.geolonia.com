@@ -58,7 +58,7 @@ CI は `npm test` → `npm run lint:text` → `npm run build` → `npm run check
 `npm run check:emphasis` の順で
 実行します。手元で同じ順に流せば、CI と同じ範囲を確認できます。
 
-`npm run check:links` は `dist/` の HTML を読み、2 つの点で落ちます。1 つはリンク切れです。もう 1 つは、ページを指すのに末尾スラッシュの無いサイト内リンク（`/howto/` ではなく `/howto`）です。ページの URL はスラッシュ付きが正規形で、付けないリンクは毎回 308 の転送を経由します。ファイル（`.xml` や `.png` など）へのリンクと、`public/_redirects` でだけ解決するリンクは、スラッシュの検査の対象外です。本文だけでなく、レイアウトやコンポーネントが組み立てるリンクもこの検査で見ます。
+`npm run check:links` は `dist/` の HTML を読み、3 つの点で落ちます。1 つ目はリンク切れです。2 つ目は、ページを指すのに末尾スラッシュの無いサイト内リンク（`/howto/` ではなく `/howto`）です。ページの URL はスラッシュ付きが正規形で、付けないリンクは毎回 308 の転送を経由します。ファイル（`.xml` や `.png` など）へのリンクと、`public/_redirects` でだけ解決するリンクは、スラッシュの検査の対象外です。本文だけでなく、レイアウトやコンポーネントが組み立てるリンクもこの検査で見ます。3 つ目は、`og:image` が `dist/` に無い画像を指しているページです（[OGP 画像](#ogp-画像)）。
 
 地図が実際に描画されるかは、ビルドだけでは分かりません。地図を含むページを足したときは
 `npm run preview` でブラウザまで確認してください。
@@ -479,6 +479,8 @@ CSS は `src/styles/` にまとまっていて、`BaseLayout` がこの順で読
 SNS やチャットにページの URL を貼ったときに出るカード画像は、ビルド時に自動生成されます。ページを足すだけで付いてくるので、書き手が用意するものはありません。
 
 生成しているのは `src/pages/og/[...route].ts` です。`src/pages/**/*.{md,mdx}` を走査して、1 ページにつき 1 枚の PNG（1200×630）を `/og/<ページのパス>.png` に書き出します。画像に載るのは frontmatter の `title` と、`description`（無ければ `kicker`）です。描画は [astro-og-canvas](https://github.com/delucis/astro-og-canvas) が Skia の Canvas API で行います。
+
+`.astro` で書いたページは、コンポーネントの中の値を外から読めないので走査では拾えません。代わりに `title` や `description` を `src/lib/astro-page-meta.mjs` に置き、ページ（`DocLayout` に渡す値）と画像の生成の両方がそこから読みます。`.astro` のページを足すときは、このファイルの `astroOgPages()` にも載せてください。載せ忘れは `tests/astro-page-meta.test.mjs` が見つけます。ビルドした後は、`npm run check:links` がすべての `og:image` について `dist/` に画像があるかを確かめます。
 
 | ページ | 画像 |
 |---|---|

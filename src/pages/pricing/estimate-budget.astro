@@ -3,17 +3,12 @@
 // 請求について知っておくこと（Free プランでは請求されないことなど）もここで説明する。計算は src/lib/estimate-budget/、
 // 料金そのものは /pricing/ と同じ src/lib/pricing.mjs。見た目は components.css の .eb-* と .cr-chart。
 import DocLayout from '../../layouts/DocLayout.astro';
+import { estimateBudgetMeta } from '../../lib/astro-page-meta.mjs';
 import Callout from '../../components/Callout.astro';
 import { FREE_LOADS, PRO_INCLUDED_LOADS, PRO_MONTHLY_JPY, monthlyCostJpy, withTax } from '../../lib/pricing.mjs';
 import { MAP_RATIOS, PAGE_VIEW_OPTIONS, estimate, pageViewLabel } from '../../lib/estimate-budget/calc.mjs';
 
-const frontmatter = {
-  title: '料金の目安',
-  htmlTitle: '料金の目安 — Geolonia Docs',
-  description: '月の地図表示回数と月額の関係をグラフで示し、サイトのページビューから月額の目安を出します。Free プランでは請求されないことなど、請求について知っておくことも説明します。',
-  page: 'pricing',
-  kicker: '料金',
-};
+const frontmatter = estimateBudgetMeta;
 
 const fmt = (n: number) => Math.round(n).toLocaleString('ja-JP');
 

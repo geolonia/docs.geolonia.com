@@ -2,11 +2,14 @@
 // スラッグは astro-og-canvas の既定規則に任せ、参照側（BaseLayout）は
 // src/lib/og.ts の ogImagePath() で同じパスを組み立てる。
 //
-// 対象は src/pages 配下の .md / .mdx 全部。デモページ（demos/inline/[id].astro）は
-// iframe 用で単体では共有されないため、拡張子の時点で対象外になる。
+// 対象は src/pages 配下の .md / .mdx 全部と、src/lib/astro-page-meta.mjs に載せた
+// .astro のページ。.astro の値はコンポーネントの外から読めないので、ページと共有する
+// モジュールから受け取る。デモページ（demos/inline/[id].astro）は iframe 用で単体では
+// 共有されないため対象外。
 import { createRequire } from 'node:module';
 import { OGImageRoute } from 'astro-og-canvas';
 import { packageLabel } from '../../lib/api-nav';
+import { astroOgPages } from '../../lib/astro-page-meta.mjs';
 
 // CanvasKit は woff2 を読めないため TTF が要る。Noto Sans JP は DS の
 // --font-family-base の先頭でもある。@fontsource は woff/woff2 しか配らないので、
@@ -22,7 +25,10 @@ const INK = [35, 32, 29] as [number, number, number]; // --color-structure-navy
 const MUTED = [90, 90, 90] as [number, number, number]; // --color-text-secondary
 
 export const { getStaticPaths, GET } = await OGImageRoute({
-  pages: import.meta.glob('/src/pages/**/*.{md,mdx}', { eager: true }),
+  pages: {
+    ...import.meta.glob('/src/pages/**/*.{md,mdx}', { eager: true }),
+    ...astroOgPages(),
+  },
 
   getImageOptions: (path, page: any) => {
     const fm = page.frontmatter ?? {};

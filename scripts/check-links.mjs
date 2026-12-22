@@ -97,6 +97,12 @@ const isSlashlessPage = (p) => {
 // 検査は、属性名が `href` ちょうどのものだけを見る（`data-href` や `xlink:href` は除く）。
 const targets = new Map(); // path -> Set(参照元)
 const hrefTargets = new Map(); // 属性名が href の path -> Set(参照元)
+const ogImages = new Map(); // og:image のサイト内パス -> Set(参照元)
+
+// og:image は SNS が取りに来る絶対 URL なので、上の `/` 始まりの抽出には掛からない。
+// 自サイト（astro.config.mjs の site）の URL だけをパスに直して、dist/ にファイルがあるかを見る。
+// 転送は追わない（SNS のクローラーが転送を追う保証は無いため）。
+const SITE_ORIGIN = 'https://docs.geolonia.com';
 
 const add = (map, p, from) => {
   if (!map.has(p)) map.set(p, new Set());
@@ -119,11 +125,26 @@ for (const file of htmlFiles) {
     add(targets, p, from);
     if (attr === 'href') add(hrefTargets, p, from);
   }
+  for (const m of html.matchAll(/<meta\s[^>]*>/g)) {
+    const tag = m[0];
+    if (!/\sproperty=["']og:image["']/.test(tag)) continue;
+    const content = tag.match(/\scontent=["']([^"']*)["']/)?.[1];
+    if (!content) continue;
+    let url;
+    try {
+      url = new URL(content, SITE_ORIGIN);
+    } catch {
+      continue;
+    }
+    if (url.origin !== SITE_ORIGIN) continue;
+    add(ogImages, decodeURIComponent(url.pathname), path.relative(DIST, file));
+  }
 }
 
 // ── 判定 ──────────────────────────────────────────────────
 const broken = [...targets.keys()].filter((p) => !resolves(p)).sort();
 const slashless = [...hrefTargets.keys()].filter(isSlashlessPage).sort();
+const missingOg = [...ogImages.keys()].filter((p) => !existsAsFile(p) || p.endsWith('/')).sort();
 
 console.log(`dist/ の HTML ${htmlFiles.length} 件から内部リンク ${targets.size} 種類を検査しました。`);
 console.log(`_redirects の規則: ${redirects.size} 件`);
@@ -144,4 +165,7 @@ else report('リンク切れ', broken, targets);
 if (slashless.length === 0) console.log('末尾スラッシュの無いページへのリンクはありません。');
 else report('末尾スラッシュの無いページへのリンク（`/` を付けてください）', slashless, hrefTargets);
 
-process.exit(broken.length || slashless.length ? 1 : 0);
+if (missingOg.length === 0) console.log(`og:image ${ogImages.size} 種類はすべて dist/ にあります。`);
+else report('og:image の画像が dist/ にありません', missingOg, ogImages);
+
+process.exit(broken.length || slashless.length || missingOg.length ? 1 : 0);
