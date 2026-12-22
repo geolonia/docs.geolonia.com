@@ -3,6 +3,7 @@
 // 切り替えた場合の月額を試算する。計算は src/lib/cost-reduction/、Geolonia Maps の
 // 料金は /pricing/ と同じ src/lib/pricing.mjs。見た目は components.css の .cr-*。
 import DocLayout from '../../layouts/DocLayout.astro';
+import { costReductionMeta } from '../../lib/astro-page-meta.mjs';
 import Callout from '../../components/Callout.astro';
 import ProviderPriceTable from '../../components/ProviderPriceTable.astro';
 import PricingAssumptions from '../../components/PricingAssumptions.astro';
@@ -16,13 +17,7 @@ import {
 import { monthlyCostJpy } from '../../lib/pricing.mjs';
 import usdjpy from '../../data/usdjpy-monthly.json';
 
-const frontmatter = {
-  title: 'コスト削減診断',
-  htmlTitle: 'Google Maps・Mapbox の料金が高いと感じたら：地図 API のコスト削減診断 — Geolonia Docs',
-  description: '先月の Google Maps や Mapbox のおおよその請求額を選ぶと、Geolonia Maps に切り替えた場合の月額と削減額を試算します。',
-  page: 'pricing',
-  kicker: '料金',
-};
+const frontmatter = costReductionMeta;
 
 // 為替は FRB 公表の月平均（src/data/usdjpy-monthly.json、npm run update:usdjpy で更新）。
 // 既定は手元にある一番新しい月

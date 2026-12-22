@@ -106,3 +106,9 @@ test('リンク切れの検査はこれまでどおり効く', async () => {
   assert.equal(r.code, 1, r.out);
   assert.match(r.out, /\/missing\//);
 });
+
+test('リンク切れの検査は dist/ の外を指すパスを認めない', async () => {
+  const r = await check({ ...site('<a href="/%2e%2e/package.json">x</a>'), '../package.json': '{}' });
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /package\.json/);
+});

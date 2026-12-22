@@ -4,6 +4,7 @@
 // 料金は src/lib/cost-reduction/calc.mjs、為替は src/data/usdjpy-monthly.json、
 // Geolonia Maps の料金は src/lib/pricing.mjs から読むので、料金を直すのは 1 か所で済む。
 import DocLayout from '../../layouts/DocLayout.astro';
+import { providerPageMeta } from '../../lib/astro-page-meta.mjs';
 import Callout from '../../components/Callout.astro';
 import ProviderPriceTable from '../../components/ProviderPriceTable.astro';
 import PricingAssumptions from '../../components/PricingAssumptions.astro';
@@ -25,13 +26,7 @@ export function getStaticPaths() {
 const { id } = Astro.props;
 const p = PROVIDERS[id];
 
-const frontmatter = {
-  title: `${p.label} の料金`,
-  htmlTitle: `${p.label} の料金：地図の表示の単価と円での月額 — Geolonia Docs`,
-  description: `${p.label} の地図の表示（${p.sku}）の料金です。無料枠、1,000 回あたりの単価、月の表示回数ごとの料金を米ドルと円で示し、Geolonia Maps と比べます。`,
-  page: 'pricing',
-  kicker: '料金',
-};
+const frontmatter = providerPageMeta(p);
 
 // 為替は手元にある一番新しい月の平均で円にする（コスト削減診断の既定と同じ）
 const rates = usdjpy.rates as [string, number][];

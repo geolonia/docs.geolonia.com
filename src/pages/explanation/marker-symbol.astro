@@ -11,6 +11,7 @@
 // 基準にするスタイルは geolonia/basic-v2。このドキュメントの例が使っている
 // 既定のスタイルに合わせている（旧サイトは basic を基準にしていた）。
 import DocLayout from '../../layouts/DocLayout.astro';
+import { markerSymbolMeta } from '../../lib/astro-page-meta.mjs';
 
 const STYLE = 'basic-v2';
 const SPRITE_BASE = `https://cdn.geolonia.com/sprites/${STYLE}@2x`;
@@ -32,12 +33,7 @@ const icons = Object.entries(sprite)
   .filter(([name]) => !INTERNAL.test(name))
   .sort(([a], [b]) => a.localeCompare(b));
 
-const frontmatter = {
-  title: 'marker-symbol で使えるアイコン',
-  description: 'GeoJSON の marker-symbol に指定できるアイコンの一覧です。',
-  page: 'explanation',
-  badge: 'explanation',
-};
+const frontmatter = markerSymbolMeta;
 ---
 
 <DocLayout frontmatter={frontmatter}>
