@@ -14,6 +14,8 @@ embed / maps-suite / maps-react はどれも、基盤に **maps-core の `Geolon
 
 各ライブラリが用意している機能で足りないときの逃げ道がこれです。取り出し方だけがライブラリごとに違います。
 
+すでに MapLibre GL JS で地図を作っていて、Geolonia Maps の地図に切り替えたい場合は、`@geolonia/maps-core` の `GeoloniaMap` で直接地図を作れます。手順は [MapLibre GL JS で Geolonia Maps の地図を使うには](/howto/migrate-from-maplibre/)を参照してください。
+
 ## コード
 
 下のデモはどれも同じことをしています。地図を動かすと、左上の枠に**現在のズームと中心座標**が出ます。ズームや中心を読む API は各ライブラリには用意されていないため、基盤のインスタンスから取得しています。

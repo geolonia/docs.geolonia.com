@@ -14,6 +14,7 @@ import {
   EXAMPLE_LOADS,
   providerCostUsd,
   providerPages,
+  providerMigrationPages,
   rateRange,
 } from '../../lib/cost-reduction/calc.mjs';
 import { monthlyCostJpy } from '../../lib/pricing.mjs';
@@ -58,6 +59,7 @@ const examples = EXAMPLE_LOADS.map((loads) => {
 const anyQuoted = examples.some((e) => e.quoted);
 
 const others = providerPages().filter((pg) => pg.id !== id);
+const migration = providerMigrationPages().find((pg) => pg.id === id);
 ---
 <DocLayout frontmatter={frontmatter}>
   <p>{p.label} の地図の表示（{p.sku}）は、月 {fmt(p.freeLoads)} 回まで無料です。それを超えると、1,000 回あたり {firstPaidUsd} ドルからの従量課金になります。表示回数が増えるほど、1,000 回あたりの単価は下がります。</p>
@@ -127,6 +129,9 @@ const others = providerPages().filter((pg) => pg.id !== id);
   <PricingAssumptions ids={[id]}>
     <li>{p.label} の料金は、地図の表示（{p.sku}）の分だけを扱っています。ジオコーディングや場所の検索など、地図の表示以外の API の料金は含みません。</li>
   </PricingAssumptions>
+
+  <h2>Geolonia Maps へ移行する</h2>
+  <p>{p.label} で作った地図を Geolonia Maps に移すときに、コードのどこを変えるかは<a href={migration.href}>{migration.title}</a>のページにあります。</p>
 
   <h2>ほかの地図 API の料金</h2>
   <ul>

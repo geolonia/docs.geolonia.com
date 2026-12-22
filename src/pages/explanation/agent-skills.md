@@ -47,6 +47,20 @@ Google Maps JavaScript API から `@geolonia/maps-suite` への移行を支援�
 
 `google.maps.*` と `geolonia.maps.*` の対応表と、細部が異なる API、まだ埋まっていない差分とその回避策が、参照ファイルに分かれて入っています。
 
+人が読むための同じ内容は、[Google Maps から移行するには](/howto/migrate-from-google-maps/)にあります。
+
+### geolonia-mapbox-migration
+
+Mapbox GL JS から Geolonia Maps への移行を支援します。移行先は、npm の `mapbox-gl` なら `@geolonia/maps-core`、script タグで読み込んだ Mapbox GL JS なら CDN の embed です。棚卸しからビルドと動作確認までを手順として持っています。手順には、インストール、worker の設定、スタイルの置き換えを含みます。
+
+Mapbox と MapLibre GL JS で書き方が違う API と、Mapbox だけにある機能の代わりに使うものが、参照ファイルに分かれて入っています。人が読むための同じ内容は、[Mapbox から移行するには](/howto/migrate-from-mapbox/)にあります。
+
+### geolonia-maplibre-migration
+
+MapLibre GL JS で書いた地図を Geolonia Maps の地図に切り替えるのを支援します。移行先は、npm の `maplibre-gl` なら `@geolonia/maps-core`、script タグで読み込んだ MapLibre GL JS なら CDN の embed です。`maplibregl.Map` を `GeoloniaMap` に置き換え、スタイル、出典、ベースマップを参照していたレイヤーを直すまでを手順として持っています。
+
+`GeoloniaMap` の既定値と worker の設定、スタイルの種類ごとの置き換え方が、参照ファイルに分かれて入っています。人が読むための同じ内容は、[MapLibre GL JS で Geolonia Maps の地図を使うには](/howto/migrate-from-maplibre/)にあります。
+
 ## 要件とインストール
 
 Claude Code の **v1.0.33 以降**が必要です。
@@ -85,14 +99,26 @@ skills/
 │   ├── geocoding.md           # 住所と座標の変換、住所正規化
 │   ├── styles.md              # スタイル一覧とカスタマイズ
 │   └── examples.md            # よくあるパターンのコード例
-└── geolonia-google-maps-migration/
+├── geolonia-google-maps-migration/
+│   ├── SKILL.md               # エントリーポイント。移行手順
+│   ├── AGENTS.md              # 凝縮版のクイックリファレンス
+│   └── references/
+│       ├── known-gaps.md      # まだ無い機能と回避策
+│       ├── api-differences.md # 細部が異なる API
+│       ├── marker-icons.md    # マーカーアイコン
+│       └── shapes.md          # 図形の移行
+├── geolonia-mapbox-migration/
+│   ├── SKILL.md               # エントリーポイント。移行手順
+│   ├── AGENTS.md              # 凝縮版のクイックリファレンス
+│   └── references/
+│       ├── known-gaps.md      # Mapbox だけにある機能と、その代わり
+│       └── api-differences.md # 書き方が違う API
+└── geolonia-maplibre-migration/
     ├── SKILL.md               # エントリーポイント。移行手順
     ├── AGENTS.md              # 凝縮版のクイックリファレンス
     └── references/
-        ├── known-gaps.md      # まだ無い機能と回避策
-        ├── api-differences.md # 細部が異なる API
-        ├── marker-icons.md    # マーカーアイコン
-        └── shapes.md          # 図形の移行
+        ├── api-differences.md     # GeoloniaMap の既定値、worker の設定
+        └── style-replacement.md   # スタイル、出典、ベースマップの ID の置き換え
 ```
 
 ## ライブラリの版に追随します

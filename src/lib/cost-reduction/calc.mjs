@@ -93,6 +93,15 @@ export function providerPages() {
   return Object.entries(PROVIDERS).map(([id, p]) => ({ id, href: `/pricing/${p.slug}/`, label: p.label, title: `${p.label} の料金` }));
 }
 
+/**
+ * 各社から Geolonia Maps へ移行する手順のページ（src/pages/howto/migrate-from-{slug}.mdx）の一覧。
+ * /pricing/cost-reduction/ と各社の料金のページのリンクはここから作るので、1 社だけを載せることはできない。
+ * @returns {{ id: string, href: string, title: string }[]}
+ */
+export function providerMigrationPages() {
+  return Object.entries(PROVIDERS).map(([id, p]) => ({ id, href: `/howto/migrate-from-${p.slug}/`, title: `${p.label} から移行するには` }));
+}
+
 /** 他社の月額（USD） */
 export function providerCostUsd(id, loads) {
   return tieredCost(PROVIDERS[id].tiers, loads, 1000);

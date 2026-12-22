@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { buildDocNav } from '../src/lib/doc-nav.ts';
 
-const GROUPS = ['基本', '見た目の制御', 'データの可視化', '高度な応用', 'CLI（コマンドライン）'];
+const GROUPS = ['基本', '見た目の制御', 'データの可視化', '高度な応用', '他の地図サービスからの移行', 'CLI（コマンドライン）'];
 
 const index = await readFile(new URL('../src/pages/howto/index.md', import.meta.url), 'utf8');
 
@@ -25,7 +25,7 @@ function indexGroups() {
   return groups;
 }
 
-test('サイドバーの分類は 基本 / 見た目の制御 / データの可視化 / 高度な応用 / CLI の順である', () => {
+test('サイドバーの分類は 基本 / 見た目の制御 / データの可視化 / 高度な応用 / 他の地図サービスからの移行 / CLI の順である', () => {
   assert.deepEqual(buildDocNav('howto', '/howto').groups.map((g) => g.label), GROUPS);
 });
 

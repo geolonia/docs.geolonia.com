@@ -10,7 +10,7 @@ badge: explanation
 
 ## 公式のライブラリ以外から使っても、サポートを受けられますか
 
-受けられません。サポートの対象は、公式のライブラリ（embed、maps-suite、maps-react）から使う場合です。MapLibre GL JS などのほかのライブラリやツールから、Geolonia のスタイルやタイルを直接読み込む使い方は、サポートの対象外です（[利用のルール](/explanation/usage-rules/#サポートの範囲)）。
+受けられません。サポートの対象は、公式のライブラリ（embed、maps-suite、maps-react、maps-core）から使う場合です。MapLibre GL JS などのほかのライブラリやツールから、Geolonia のスタイルやタイルを直接読み込む使い方は、サポートの対象外です（[利用のルール](/explanation/usage-rules/#サポートの範囲)）。MapLibre GL JS の API を使いたいときは、`@geolonia/maps-core` の `GeoloniaMap` で地図を作ります（[MapLibre GL JS で Geolonia Maps の地図を使うには](/howto/migrate-from-maplibre/)）。
 
 ## 出典として何を表示すればよいですか
 

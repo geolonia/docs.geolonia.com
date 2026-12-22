@@ -8,6 +8,7 @@ import Callout from '../../components/Callout.astro';
 import ProviderPriceTable from '../../components/ProviderPriceTable.astro';
 import PricingAssumptions from '../../components/PricingAssumptions.astro';
 import ProviderPageLinks from '../../components/ProviderPageLinks.astro';
+import ProviderMigrationLinks from '../../components/ProviderMigrationLinks.astro';
 import {
   PROVIDERS,
   EXAMPLE_LOADS,
@@ -172,6 +173,7 @@ const examples = EXAMPLE_LOADS.map((loads) => ({
     {providers.map(([id]) => <ProviderPriceTable id={id} />)}
   </div>
   <p>各社の料金の詳しい説明は、<ProviderPageLinks />のページにあります。</p>
+  <p>切り替えるときにコードのどこを変えるかは、<ProviderMigrationLinks />のページにあります。</p>
 
   <h2>試算の前提</h2>
   <PricingAssumptions ids={providers.map(([id]) => id)}>

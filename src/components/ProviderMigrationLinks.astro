@@ -1,0 +1,7 @@
+---
+// 他社から移行する手順のページへのリンクを「A から移行するには、B から移行するには」の形で並べる。
+// /pricing/cost-reduction/ から使う。1 社だけを載せられないよう、providerMigrationPages() の
+// 全件をそのまま出す（絞り込まない。tests/provider-pages.test.mjs で検査している）。
+import { providerMigrationPages } from '../lib/cost-reduction/calc.mjs';
+---
+{providerMigrationPages().map((pg, i) => <>{i > 0 && '、'}<a href={pg.href}>{pg.title}</a></>)}

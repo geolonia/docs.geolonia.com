@@ -1,0 +1,242 @@
+---
+layout: ../../layouts/DocLayout.astro
+title: MapLibre GL JS で Geolonia Maps の地図を使うには
+description: MapLibre GL JS で書いた地図を、@geolonia/maps-core の GeoloniaMap に置き換えて Geolonia Maps の地図にする手順です。移行先の選び方、移行前後のコード、変わることと変わらないことをまとめます。
+page: howto
+kicker: 移行
+badge: howto
+---
+import Callout from '../../components/Callout.astro'
+
+MapLibre GL JS で作った地図を、Geolonia Maps の地図に切り替える手順です。OpenStreetMap のタイルやほかの配信元のスタイルで地図を表示していて、日本の地図をきれいに表示したい人に向けて書いています。
+
+Geolonia Maps は、地図の描画に MapLibre GL JS を使っています。`@geolonia/maps-core` の `GeoloniaMap` は、MapLibre GL JS の `Map` を継承したクラスです。そのため、`new maplibregl.Map()` を `new GeoloniaMap()` に置き換えれば、`addSource`、`addLayer`、`Marker`、`Popup`、イベント、式（expressions）のように、今のコードの多くはそのまま動きます。
+
+## スタイルの URL ではなく、地図のクラスを置き換える
+
+Geolonia のスタイルの URL を、素の `maplibregl.Map` の `style` に渡す使い方は、サポートの対象外です（[利用のルール](/explanation/usage-rules/#サポートの範囲)）。動作を保証せず、問い合わせにもお答えできません。このページでも、そのコードは扱いません。
+
+サポートの対象になるのは、`@geolonia/maps-core` の `GeoloniaMap` か、それを使う CDN の embed で地図を作る場合です。`GeoloniaMap` は Geolonia のスタイルの URL、API キー、出典の表示を引き受けます。`GeoloniaMap` は MapLibre GL JS の `Map` を継承しているので、地図のメソッドとイベントはそのまま使い続けられます。
+
+## 移行先を選ぶ
+
+今の地図の読み込み方で、移行先が決まります。
+
+| 今の読み込み方 | 移行先 |
+| --- | --- |
+| npm の `maplibre-gl` を読み込み、バンドラーでビルドしている | npm の `@geolonia/maps-core` |
+| `<script src="https://unpkg.com/maplibre-gl@...">` などで読み込んでいる | CDN の embed（`https://cdn.geolonia.com/embed/v6/embed`） |
+| React で `react-map-gl/maplibre` を使っている | `@geolonia/maps-react`。ただし API は互換ではないので、[maps-react のチュートリアル](/tutorials/maps-react/)を見ながら書き直します |
+
+CDN の embed は、内部で `@geolonia/maps-core` を使っています。地図のクラスとオプションは同じで、違うのは読み込み方です。
+
+## 移行前後のコード
+
+OpenStreetMap のタイルで表示していた地図を例にします。東京駅にマーカーを置き、クリックで吹き出し（Popup）を開きます。
+
+### npm で読み込んでいる場合
+
+移行前（MapLibre GL JS と OpenStreetMap のタイル）:
+
+```js
+import "maplibre-gl/dist/maplibre-gl.css";
+import { Map, Marker, Popup } from "maplibre-gl";
+
+const map = new Map({
+  container: "map",
+  style: {
+    version: 8,
+    sources: {
+      osm: {
+        type: "raster",
+        tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+        tileSize: 256,
+        attribution: "&copy; OpenStreetMap contributors",
+      },
+    },
+    layers: [{ id: "osm", type: "raster", source: "osm" }],
+  },
+  center: [139.767125, 35.681236],
+  zoom: 15,
+});
+
+new Marker()
+  .setLngLat([139.767125, 35.681236])
+  .setPopup(new Popup().setHTML("<strong>東京駅</strong>"))
+  .addTo(map);
+```
+
+移行後（Geolonia Maps）:
+
+```sh
+npm install @geolonia/maps-core maplibre-gl@6
+```
+
+```js
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { Marker, Popup, setWorkerUrl } from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+import { GeoloniaMap } from "@geolonia/maps-core";
+
+setWorkerUrl(workerUrl);
+
+const map = new GeoloniaMap({
+  container: "map",
+  apiKey: "YOUR-API-KEY",
+  style: "geolonia/basic-v2",
+  center: [139.767125, 35.681236],
+  zoom: 15,
+});
+
+new Marker()
+  .setLngLat([139.767125, 35.681236])
+  .setPopup(new Popup().setHTML("<strong>東京駅</strong>"))
+  .addTo(map);
+```
+
+変えたのは、`Map` を `GeoloniaMap` にしたこと、`apiKey` を渡したこと、スタイルのオブジェクトを Geolonia のスタイル名にしたこと、CSS を 2 つ読み込んだこと、worker の場所を教えたことです。マーカーと Popup の書き方は変わりません。OpenStreetMap のタイルのために書いていた出典は、Geolonia のスタイルの出典が自動で表示されるので、ソースと一緒に消します。
+
+- `maplibre-gl` は v6 系にそろえます。`@geolonia/maps-core` は `maplibre-gl` の 5.24.1 以降を必要とするので、それより古い版が入っていると、`@geolonia/maps-core` だけを入れようとしても失敗します。上のコマンドのように、同じコマンドで上げます。`maplibre-gl` の v6 系は WebGL 2 を必要とします。WebGL 1 しか使えない端末も対象にするなら、`maplibre-gl@5`（5.24.1 以降）を選べます。v5 系では `setWorkerUrl()` は要りませんが、worker は Blob URL から動くので、Content-Security-Policy を設定しているページでは `worker-src blob:` を許可します。どちらにするかはインストールのときに決まります（CDN の embed は、WebGL 1 しか使えない端末では自動で切り替えます）。
+- 古い MapLibre GL JS から上げる場合、v6 には default export が無いので、`import maplibregl from "maplibre-gl"` は `import * as maplibregl from "maplibre-gl"` か、名前を指定した読み込みに書き換えます。
+- パッケージは ES モジュールだけを提供しています。`require()` では読み込めないので、`import` で書きます。
+- CSS は `maplibre-gl/dist/maplibre-gl.css` と `@geolonia/maps-core/css` の 2 つが要ります。
+- `setWorkerUrl()` は、地図を描画する Web Worker の場所を教えるためのものです。最初の地図を作る前に呼びます。忘れると、エラーも出ずに地図が読み込み中のまま止まります。上のコードは Vite の書き方です。webpack などの場合は [`@geolonia/maps-core` の Worker setup](https://github.com/geolonia/maps-core#worker-setup) を参照してください。すでに `setWorkerUrl()` を書いているなら、そのまま残します。
+
+### script タグで読み込んでいる場合
+
+移行前（MapLibre GL JS）:
+
+```html
+<link href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" rel="stylesheet" />
+<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<div id="map" style="height: 400px"></div>
+<script>
+  const map = new maplibregl.Map({ container: "map", style: "https://demotiles.maplibre.org/style.json", center: [139.767125, 35.681236], zoom: 15 });
+  new maplibregl.Marker()
+    .setLngLat([139.767125, 35.681236])
+    .setPopup(new maplibregl.Popup().setHTML("<strong>東京駅</strong>"))
+    .addTo(map);
+</script>
+```
+
+移行後（Geolonia Maps）:
+
+```html
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+<div id="map" style="height: 400px"></div>
+<script>
+  const map = new geolonia.Map({ container: "map", style: "geolonia/basic-v2", center: [139.767125, 35.681236], zoom: 15 });
+  new geolonia.Marker()
+    .setLngLat([139.767125, 35.681236])
+    .setPopup(new geolonia.Popup().setHTML("<strong>東京駅</strong>"))
+    .addTo(map);
+</script>
+```
+
+- MapLibre GL JS の `<script>` と `<link>` は消します。CSS と worker は embed に含まれています。消し忘れると、読み込む順番次第で `maplibregl` が素の MapLibre GL JS を指します。その場合、Geolonia のスタイルを素の `maplibregl.Map` へ渡す形になります。
+- API キーは、`<script>` の URL の `geolonia-api-key` で渡します。
+- クラスは、グローバル変数 `geolonia` から `geolonia.Map`、`geolonia.Marker`、`geolonia.Popup` のように使います。`geolonia.Marker` は、Geolonia の既定の見た目のマーカーになります。
+- `<script>` には `async`、`defer`、`type="module"` を付けず、普通に読み込みます。
+- `class="geolonia"` を付けた要素は、embed が自動で地図に変えます。ページの中で別の用途にこのクラス名を使っていないか確かめてください。
+
+## 変わること
+
+### API キー
+
+Geolonia のスタイルとタイルを使うには、API キーが要ります。キーは [Geolonia のコンソール](https://app.geolonia.com/)で発行します。コード例の `YOUR-API-KEY` はデモキーです。`localhost` などの開発環境に限り、地図が表示されます（[デモキーで無料で試せる環境](/explanation/free-referers/)）。`style` を省略すると Geolonia の既定のスタイルが使われるため、API キーが無いと例外になります。
+
+### スタイル
+
+`style` には Geolonia のスタイル名（`geolonia/basic-v2` など）を指定します。使えるスタイルは [Geolonia Maps のスタイル一覧](/explanation/styles/)にあります。今のスタイルの種類ごとに、次のように置き換えます。
+
+| 今のスタイル | 置き換え方 |
+| --- | --- |
+| `style` に `{ version: 8, ... }` のオブジェクトを書き、OpenStreetMap などのラスタータイルを読み込んでいる | オブジェクトを Geolonia のスタイル名に置き換える。同じオブジェクトに自前の GeoJSON などのソースとレイヤーも書いていたなら、それだけを取り出し、`map.on("load", ...)` の中で `addSource` と `addLayer` で足し直す |
+| OpenFreeMap、MapTiler などの配信元の style.json の URL | URL を Geolonia のスタイル名に置き換える。配信元の編集画面などで style.json に自前のソースとレイヤーを足していたなら、それを取り出して、同じように `load` の後で足し直す |
+| MapLibre のデモ用のスタイル（`demotiles.maplibre.org`） | Geolonia のスタイル名に置き換える |
+
+`GeoloniaMap` の `style` は文字列だけを受け付けます。オブジェクトを渡すと例外になります。ベースマップが要らず、自前のスタイルのオブジェクトだけを使い続けたい場合の方法は 2 つです。1 つは、style.json として配信して URL を渡す方法です。Geolonia のスタイルとタイルを使わない style.json なら、API キーは要りません。もう 1 つは、Geolonia のスタイルと API キーで地図を作った後に `map.setStyle()` で渡す方法です。`style` を省略すると Geolonia の既定のスタイルが使われるので、API キーが無いと地図を作る時点で例外になります。
+
+配信元の API キーを使っていた場合は、ほかの用途（同じ配信元のタイルを重ねる、地図以外の機能など）で使っていないことを確かめてから、設定からも消します。
+
+### 出典の表示
+
+Geolonia のスタイルの出典（「© Geolonia」「© OpenStreetMap」など）は、右下に自動で表示されます。自分で書き足す必要はありません。
+
+`GeoloniaMap` は MapLibre GL JS の出典のコントロール（`attributionControl`）を使わず、独自の出典の表示に置き換えます。`attributionControl: { customAttribution: "..." }` に書いていた出典は表示されません。自前のデータの出典は、そのデータのソースの `attribution` に書きます。Geolonia のスタイルの出典と並んで表示されます。
+
+```js
+map.on("load", () => {
+  map.addSource("shelters", {
+    type: "geojson",
+    data: "/shelters.geojson",
+    attribution: "避難所データ: ○○市",
+  });
+  map.addLayer({ id: "shelters", type: "circle", source: "shelters" });
+});
+```
+
+出典の表示を CSS などで消したり隠したりしないでください（[利用のルール](/explanation/usage-rules/#出典の表示)）。
+
+### ベースマップのソースとレイヤーの ID
+
+今のスタイルのベースマップを参照して足していたレイヤーは、書き直しが要ります。自前の GeoJSON やタイルから作ったレイヤーは、そのまま動きます。
+
+- ソースの ID はスタイルごとに違います。`geolonia/basic-v2` のベクトルタイルは `geolonia`、OpenFreeMap のスタイルは `openmaptiles` です。移行先のスタイルを読み込んだ後に `map.getStyle().sources` で確かめて、`source` を書き換えます。
+- Geolonia のタイルは OpenMapTiles と同じ形式です。`transportation`、`building`、`place` などのレイヤー名（`source-layer`）は同じですが、属性の値まで同じとは限らないので、フィルターを書いたレイヤーは表示を確かめます。
+- `addLayer(layer, beforeId)` で自前のレイヤーをラベルの下に入れていたなら、`beforeId` を移行先のスタイルのレイヤー ID に合わせます。`map.getStyle().layers` で一覧を確かめます。
+
+### フォントとアイコン
+
+- 自前のレイヤーの `text-font` は、Geolonia のスタイルが使っているフォントから 1 つだけを指定します。使っているフォントは `map.getStyle().layers` の `text-font` で確かめます。Geolonia のフォントの配信にないフォント名を指定したり、複数のフォントを並べたりすると、文字が表示されません。
+- `icon-image` で今のスタイルのスプライトの画像を指していたなら、移行先のスプライトに同じ名前の画像があるかを確かめます。無ければ `map.addImage()` で足します。
+
+### 古い MapLibre GL JS から上げる場合
+
+v5 より前（v4 以前）の MapLibre GL JS から上げる場合は、途中の版で入った次の変更にも合わせます（クラスタのメソッドは v4、ほかの 2 つは v5 で変わりました）。どれも、書き換えないとエラーも出ずに動かなくなることがあります。v5 から v6 で変わる点は、上の default export と ES モジュールのほかに MapLibre の [v5 から v6 への移行ガイド](https://maplibre.org/maplibre-gl-js/docs/guides/v5-to-v6-migration-guide/)にあります。
+
+- `map.on()` は地図ではなく、登録を取り消すためのオブジェクトを返します。`map.on("load", a).on("click", b)` のようにつなげているなら、1 行ずつに分けます。
+- GeoJSON のソースの `getClusterExpansionZoom()`、`getClusterChildren()`、`getClusterLeaves()` は、コールバックを受け取らずに Promise を返します。`await` か `then()` で書き直します。
+- `preserveDrawingBuffer` などの WebGL のオプションは、`canvasContextAttributes` の中に書きます。
+
+### 地図のオプションと既定値
+
+`GeoloniaMap` は MapLibre GL JS の `Map` を継承しているので、`Map` のオプションの多くはそのまま渡せます。ただし `style` は文字列だけを受け付け、`attributionControl` は使われません（Geolonia の出典の表示に置き換わります）。そのうえで、次の既定値が素の `Map` と違います。
+
+- ズームと回転のコントロールが既定で表示されます。自分で `map.addControl(new NavigationControl())` を書いていたなら、二重に表示されるので、どちらかを消します。既定のものを消すなら `navigationControl: false` を指定します。
+- スクロールできるページでは、地図を動かすのに 2 本指や修飾キーが要ります。今までと同じ操作にするなら `gestureHandling: false` を指定します。
+- 読み込み中にアニメーションを表示します。消すなら `loader: false` を指定します。
+- Geolonia のロゴが左下に表示されます。
+
+## 変わらないこと
+
+次のクラスとメソッドは、書き換えずに使えます。
+
+- `Marker`、`Popup`、`NavigationControl`、`ScaleControl` などのクラス（`maplibre-gl` から読み込んだまま使えます）
+- `addSource`、`addLayer`、`setPaintProperty`、`setFilter` などのスタイルの操作
+- `on("load")`、`on("click", layerId, ...)` などのイベント
+- `flyTo`、`easeTo`、`fitBounds` などのカメラの操作
+- `queryRenderedFeatures` と、データで見た目を変える式（expressions）
+- 自前の GeoJSON、ベクトルタイル、ラスタータイルのソース
+
+`pmtiles://` の読み込みは、`GeoloniaMap` が最初の地図を作るときに自動で登録します。最初の地図を作る前に自分で `addProtocol("pmtiles", ...)` を呼んでいたなら、その登録は `GeoloniaMap` の登録で上書きされます。地図を作った後に呼んだ登録は残ります。
+
+## コーディングエージェントで移行する
+
+この移行の手順は、Claude Code 用のプラグイン [Geolonia Agent Skills](/explanation/agent-skills/) にも `geolonia-maplibre-migration` スキルとして入っています。コーディングエージェントに移行を任せるときは、このプラグインを入れておくと、ここに書いた差分を踏まえてコードを書き換えます。
+
+## 確かめた版
+
+このページのコードは、`@geolonia/maps-core` 0.10.3 と `maplibre-gl` 6.23.1 の組み合わせと、CDN の `embed/v6`（`@geolonia/embed` 6.4.0）で動くことを確かめています。
+
+## 関連
+
+- [利用のルール](/explanation/usage-rules/) … サポートの範囲と、地図に表示する出典
+- [地図インスタンス（maps-core）に直接アクセスし、MapLibre GL JS の機能を利用するには](/howto/maps-core-access/) … embed、maps-suite、maps-react から `GeoloniaMap` を取り出す方法
+- [Mapbox から移行するには](/howto/migrate-from-mapbox/) … Mapbox GL JS から移行する場合の手順
+- [Google Maps から移行するには](/howto/migrate-from-google-maps/) … Google Maps JavaScript API から移行する場合の手順
+
+<Callout kind="info" title="移行の相談">
+移行の手順や、自社の利用量での見積もりについては、[お問い合わせフォーム](https://www.geolonia.com/contact/)からご連絡ください。
+</Callout>

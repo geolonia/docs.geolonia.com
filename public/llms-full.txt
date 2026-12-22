@@ -457,11 +457,13 @@ Any build environment works. If you do not have one yet, the vanilla JavaScript 
 
 ### Installing
 
-Install maps-suite together with maplibre-gl, the rendering engine.
+Install maps-suite. npm installs the matching version of maplibre-gl, the rendering engine, automatically.
 
 ```
-npm install @geolonia/maps-suite maplibre-gl
+npm install @geolonia/maps-suite
 ```
+
+maps-suite fixes the maplibre-gl version it works with, so do not install maplibre-gl at a different version; the install fails with a version conflict. With package managers other than npm (pnpm, Yarn and others), the app may not be able to import the CSS of `maplibre-gl` and `@geolonia/maps-core`; check the versions with `npm view @geolonia/maps-suite@<installed version> peerDependencies dependencies` and install both directly at those versions.
 
 ### Displaying a map
 
@@ -1259,6 +1261,14 @@ A collection of recipes that answer "how do I ..." as directly as possible, orga
 - Add a Custom Data Source (Vector Tiles and More): https://docs.geolonia.com/howto/custom-source/
 - Search by Address and Show That Place: https://docs.geolonia.com/howto/address-search/
 - Place a Map with HTML Tags Only (maps-suite): https://docs.geolonia.com/howto/web-component/
+
+### Migrating from Other Map Services
+
+Moving a map you already run to Geolonia Maps. The Google Maps and Mapbox pages have the same structure: choosing the target library, code before and after, and features that are not available yet. The MapLibre GL JS page replaces the map class with `GeoloniaMap`.
+
+- How to Migrate from Google Maps: https://docs.geolonia.com/howto/migrate-from-google-maps/
+- How to Migrate from Mapbox: https://docs.geolonia.com/howto/migrate-from-mapbox/
+- Use Geolonia Maps from MapLibre GL JS: https://docs.geolonia.com/howto/migrate-from-maplibre/
 
 ### CLI
 
@@ -2230,6 +2240,8 @@ function App() {
 URL: https://docs.geolonia.com/howto/maps-core-access/
 
 embed, maps-suite and maps-react all carry **the maps-core `GeoloniaMap`** underneath. `GeoloniaMap` extends the MapLibre GL JS `Map`, so once you have it, MapLibre GL JS APIs such as `on()`, `flyTo()` and `queryRenderedFeatures()` are available as they are. This is the escape hatch when what a library offers is not enough. Only the way you retrieve the instance differs per library.
+
+If you already build maps with MapLibre GL JS and want to switch them to Geolonia Maps, create the map directly with `GeoloniaMap` from `@geolonia/maps-core`; see https://docs.geolonia.com/howto/migrate-from-maplibre/.
 
 ### embed
 
@@ -3642,6 +3654,257 @@ Where there is movement, such as changing the map position afterwards or showing
 
 ---
 
+## How to Migrate from Google Maps
+
+URL: https://docs.geolonia.com/howto/migrate-from-google-maps/
+
+Moving a map built with the Google Maps JavaScript API to Geolonia Maps. `@geolonia/maps-suite` has classes with the same names as the Google Maps JavaScript API, so replacing `google.maps.X` with `geolonia.maps.X` is enough for much of the code. Not every API exists, so list what your code uses and check it against the features that are not available yet.
+
+### Choosing the target
+
+| How the map is loaded now | Move to |
+| --- | --- |
+| npm (`@googlemaps/js-api-loader` and a bundler) | npm `@geolonia/maps-suite` |
+| `<script src="https://maps.googleapis.com/maps/api/js?...">` | CDN maps-suite (`https://cdn.geolonia.com/maps-suite/v2/maps-suite.js`) |
+| React with `@vis.gl/react-google-maps` or similar | `@geolonia/maps-react`, which is not API compatible; rewrite following the maps-react tutorial |
+
+### Code after migration (npm)
+
+```sh
+npm uninstall @googlemaps/js-api-loader
+npm install @geolonia/maps-suite
+```
+
+```js
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { geolonia } from "@geolonia/maps-suite";
+
+const position = { lat: 35.681236, lng: 139.767125 };
+
+const map = new geolonia.maps.Map(document.getElementById("map"), {
+  apiKey: "YOUR-API-KEY",
+  center: position,
+  zoom: 15,
+});
+
+const marker = new geolonia.maps.Marker({ position, map, title: "東京駅" });
+const infoWindow = new geolonia.maps.InfoWindow({ content: "<strong>東京駅</strong>" });
+marker.addListener("click", () => infoWindow.open({ map, anchor: marker }));
+```
+
+npm installs the `maplibre-gl` version that maps-suite requires; do not install it at a different version. The package is ESM only. Both CSS files are required.
+
+### Code after migration (script tag)
+
+```html
+<div id="map" style="height: 400px"></div>
+<script src="https://cdn.geolonia.com/maps-suite/v2/maps-suite.js?key=YOUR-API-KEY"></script>
+<script>
+  const { geolonia } = GeoloniaMapsSuite;
+
+  const position = { lat: 35.681236, lng: 139.767125 };
+  const map = new geolonia.maps.Map(document.getElementById("map"), { center: position, zoom: 15 });
+  const marker = new geolonia.maps.Marker({ position, map, title: "東京駅" });
+  const infoWindow = new geolonia.maps.InfoWindow({ content: "<strong>東京駅</strong>" });
+  marker.addListener("click", () => infoWindow.open({ map, anchor: marker }));
+</script>
+```
+
+The API key goes in the `key` parameter of the script URL. The CDN build includes the CSS.
+
+### What changes
+
+- Use a Geolonia API key (issued at https://app.geolonia.com/) instead of a Google Cloud key. `YOUR-API-KEY` is a demo key that works only on development hosts such as `localhost`.
+- `mapTypeId` and JSON `styles` are not available. Choose the look with `style` (a Geolonia style name such as `geolonia/basic-v2`, or a style.json URL).
+- `MapOptions` accepts only `center`, `zoom`, `tilt`, `heading`, `style`, `apiKey`, `threeDimensional`, `disableDefaultUI`, `gestureHandling`, `minZoom` and `maxZoom`. Omitting `center` and `zoom` shows the whole world instead of failing. Buildings are 3D by default; pass `threeDimensional: false` for a flat map.
+- The first argument of `Map` must be an element; an ID string throws.
+
+### What stays the same
+
+`Map`, `Marker`, `InfoWindow`, `MarkerClusterer`, `AdvancedMarkerElement`, `Polyline`, `Polygon`, `Rectangle`, `Circle`, `LatLng`, `LatLngBounds`, `Point`, `Size`, marker `label` / `zIndex` / `SymbolPath` icons, `addListener`, camera methods, `map.data` (`addGeoJson`, `setStyle`), and `Geocoder` for Japanese addresses.
+
+### Not available yet
+
+- `draggable`, `editable` and `animation` on markers and shapes
+- `click` on `map.data` features (add your own layer through `map.getGeoloniaMap()`)
+- `maxWidth`, `pixelOffset` and `position` on `InfoWindow`
+- `mapTypeId`, `restriction`, and per-control options
+- Places, Directions and other service APIs (`importLibrary("places")` returns an empty object)
+- Reverse geocoding and addresses outside Japan
+
+The coding-agent version of this guide is the `geolonia-google-maps-migration` skill in Geolonia Agent Skills. Checked against `@geolonia/maps-suite` 2.2.3 with `maplibre-gl` 6.23.1, and the CDN `maps-suite/v2`.
+
+---
+
+## How to Migrate from Mapbox
+
+URL: https://docs.geolonia.com/howto/migrate-from-mapbox/
+
+Moving a map built with Mapbox GL JS to Geolonia Maps. Geolonia Maps renders with MapLibre GL JS, which forked from Mapbox GL JS v1.13, so APIs that date from v1 (`Map`, `Marker`, `Popup`, `addSource`, `addLayer`, events, expressions) mostly work after replacing the namespace. APIs that Mapbox added after the fork, and features that rely on Mapbox services, are not available.
+
+### Choosing the target
+
+| How the map is loaded now | Move to |
+| --- | --- |
+| npm `mapbox-gl` and a bundler | npm `@geolonia/maps-core` |
+| `<script src="https://api.mapbox.com/mapbox-gl-js/...">` | CDN embed (`https://cdn.geolonia.com/embed/v6/embed`) |
+| React with `react-map-gl` or similar | `@geolonia/maps-react`, which is not API compatible; rewrite following the maps-react tutorial |
+
+### Code after migration (npm)
+
+```sh
+npm uninstall mapbox-gl
+npm install @geolonia/maps-core maplibre-gl@6
+```
+
+```js
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { Marker, Popup, setWorkerUrl } from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+import { GeoloniaMap } from "@geolonia/maps-core";
+
+setWorkerUrl(workerUrl);
+
+const map = new GeoloniaMap({
+  container: "map",
+  apiKey: "YOUR-API-KEY",
+  style: "geolonia/basic-v2",
+  center: [139.767125, 35.681236],
+  zoom: 15,
+});
+
+new Marker()
+  .setLngLat([139.767125, 35.681236])
+  .setPopup(new Popup().setHTML("<strong>東京駅</strong>"))
+  .addTo(map);
+```
+
+`maplibre-gl` has no default export. Both CSS files are required. Call `setWorkerUrl()` before creating the first map, or the map stays loading with no error; the code above is for Vite (for webpack and others, see the Worker setup section of the `@geolonia/maps-core` README).
+
+### Code after migration (script tag)
+
+```html
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+<div id="map" style="height: 400px"></div>
+<script>
+  const map = new geolonia.Map({ container: "map", style: "geolonia/basic-v2", center: [139.767125, 35.681236], zoom: 15 });
+  new geolonia.Marker()
+    .setLngLat([139.767125, 35.681236])
+    .setPopup(new geolonia.Popup().setHTML("<strong>東京駅</strong>"))
+    .addTo(map);
+</script>
+```
+
+The embed includes the CSS and the worker. Load it without `async`, `defer` or `type="module"`. Elements with `class="geolonia"` are turned into maps automatically.
+
+### What changes
+
+- Use a Geolonia API key instead of `mapboxgl.accessToken`. No key is needed for an external style.json that uses neither Geolonia styles nor tiles.
+- `mapbox://` styles, sources, sprites and fonts do not load; a leftover `mapbox://` style fails silently. Geolonia tiles follow the OpenMapTiles schema, so layers that reference Mapbox Streets `source-layer`s (`road`, `poi_label`) must be rewritten.
+- Navigation controls are on by default (`navigationControl: false`); on scrollable pages, gesture handling asks for two fingers or a modifier key (`gestureHandling: false`). `style` accepts strings only.
+- `map.on()` returns a subscription, not the map. Cluster methods on GeoJSON sources return Promises. WebGL options go into `canvasContextAttributes`. `setFog()` becomes `setSky()`. CSS classes change from `mapboxgl-` to `maplibregl-`.
+
+### What stays the same
+
+`Marker`, `Popup` and the controls, `addSource`, `addLayer`, `setPaintProperty`, `setFilter`, events, `flyTo`, `easeTo`, `fitBounds`, `queryRenderedFeatures`, expressions, and your own GeoJSON, vector and raster sources.
+
+### Not available yet
+
+- Mapbox Studio styles (start from a Geolonia style, or rewrite sources, `source-layer`s and filters)
+- Mapbox Standard configuration (`setConfigProperty`, style imports, `slot`)
+- 3D model layers (`type: "model"`; use a custom layer with three.js, or `fill-extrusion`)
+- `getFreeCameraOptions()`
+- Geocoding outside Japanese addresses, Directions, Search Box, Isochrone and other Mapbox APIs
+
+The coding-agent version of this guide is the `geolonia-mapbox-migration` skill in Geolonia Agent Skills. Checked against `@geolonia/maps-core` 0.10.3 with `maplibre-gl` 6.23.1, and the CDN `embed/v6` (`@geolonia/embed` 6.4.0).
+
+---
+
+## Use Geolonia Maps from MapLibre GL JS
+
+URL: https://docs.geolonia.com/howto/migrate-from-maplibre/
+
+Switching a map built with MapLibre GL JS (on OpenStreetMap tiles or another provider's style) to a Geolonia Maps map. `GeoloniaMap` from `@geolonia/maps-core` extends the MapLibre GL JS `Map`, so after replacing `new maplibregl.Map()` with `new GeoloniaMap()`, most code (`addSource`, `addLayer`, `Marker`, `Popup`, events, expressions) keeps working.
+
+### Replace the map class, not the style URL
+
+Passing a Geolonia style URL to a plain `maplibregl.Map` is outside support (https://docs.geolonia.com/explanation/usage-rules/). The supported path is to create the map with `GeoloniaMap`, or with the CDN embed that uses it. `GeoloniaMap` handles Geolonia style URLs, the API key and attribution, and extends the MapLibre GL JS `Map`, so its methods and events stay available.
+
+### Choosing the target
+
+| How the map is loaded now | Move to |
+| --- | --- |
+| npm `maplibre-gl` and a bundler | npm `@geolonia/maps-core` |
+| `<script src="https://unpkg.com/maplibre-gl@...">` or similar | CDN embed (`https://cdn.geolonia.com/embed/v6/embed`) |
+| React with `react-map-gl/maplibre` | `@geolonia/maps-react`, which is not API compatible; rewrite following the maps-react tutorial |
+
+### Code after migration (npm)
+
+```sh
+npm install @geolonia/maps-core maplibre-gl@6
+```
+
+```js
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { Marker, Popup, setWorkerUrl } from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+import { GeoloniaMap } from "@geolonia/maps-core";
+
+setWorkerUrl(workerUrl);
+
+const map = new GeoloniaMap({
+  container: "map",
+  apiKey: "YOUR-API-KEY",
+  style: "geolonia/basic-v2",
+  center: [139.767125, 35.681236],
+  zoom: 15,
+});
+
+new Marker()
+  .setLngLat([139.767125, 35.681236])
+  .setPopup(new Popup().setHTML("<strong>東京駅</strong>"))
+  .addTo(map);
+```
+
+`@geolonia/maps-core` needs `maplibre-gl` 5.24.1 or later, so upgrade it in the same command. v6 requires WebGL 2; to support devices with WebGL 1 only, choose `maplibre-gl@5` (no `setWorkerUrl()`, but allow `worker-src blob:` in a Content-Security-Policy). v6 has no default export. Both CSS files are required. Call `setWorkerUrl()` before creating the first map, or the map stays loading with no error; the code above is for Vite (for webpack and others, see the Worker setup section of the `@geolonia/maps-core` README).
+
+### Code after migration (script tag)
+
+```html
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+<div id="map" style="height: 400px"></div>
+<script>
+  const map = new geolonia.Map({ container: "map", style: "geolonia/basic-v2", center: [139.767125, 35.681236], zoom: 15 });
+  new geolonia.Marker()
+    .setLngLat([139.767125, 35.681236])
+    .setPopup(new geolonia.Popup().setHTML("<strong>東京駅</strong>"))
+    .addTo(map);
+</script>
+```
+
+Remove the MapLibre GL JS `<script>` and `<link>`; the embed includes the CSS and the worker. If the MapLibre GL JS script is left in, `maplibregl` can point back to plain MapLibre GL JS depending on load order. Load the embed without `async`, `defer` or `type="module"`. Elements with `class="geolonia"` are turned into maps automatically.
+
+### What changes
+
+- A Geolonia API key is needed for Geolonia styles and tiles. Omitting `style` selects the default Geolonia style, so a missing key throws.
+- `style` accepts strings only; a style object throws. Replace an inline raster style (OpenStreetMap tiles) or another provider's style.json URL with a Geolonia style name. Move your own sources and layers that lived in that style into `addSource` / `addLayer` inside `map.on("load", ...)`.
+- Attribution for Geolonia styles is shown automatically. `attributionControl` options such as `customAttribution` are not used; put your data's attribution in its source's `attribution`. Do not hide the attribution.
+- Basemap source IDs differ per style (`geolonia` for `geolonia/basic-v2`, `openmaptiles` for OpenFreeMap). Geolonia tiles follow the OpenMapTiles schema; check filters, and match `beforeId` to the new style's layer IDs.
+- Navigation controls are on by default (`navigationControl: false`); on scrollable pages, gesture handling asks for two fingers or a modifier key (`gestureHandling: false`); a loading animation is shown (`loader: false`); the Geolonia logo is shown at the bottom left. Other `Map` options mostly pass through, except that `style` must be a string and `attributionControl` is not used. To use your own style object, create the map with a Geolonia style and an API key first, then call `map.setStyle()`.
+- `text-font` in your own layers must name exactly one font that the Geolonia style uses (check `map.getStyle().layers`); unknown names or several fonts listed together render no text. Check that sprite images referenced by `icon-image` exist in the new sprite, or add them with `map.addImage()`.
+- When upgrading from MapLibre GL JS older than v5: cluster methods on GeoJSON sources return Promises (since v4); `map.on()` returns a subscription, not the map, so split chains, and WebGL options go into `canvasContextAttributes` (both since v5). For what changes from v5 to v6, see the MapLibre v5 to v6 migration guide.
+
+### What stays the same
+
+`Marker`, `Popup` and the controls (imported from `maplibre-gl`), `addSource`, `addLayer`, `setPaintProperty`, `setFilter`, events, `flyTo`, `easeTo`, `fitBounds`, `queryRenderedFeatures`, expressions, and your own GeoJSON, vector and raster sources. `GeoloniaMap` registers the `pmtiles://` protocol when it creates the first map, replacing your own `addProtocol("pmtiles", ...)` registration if you made it before creating the first map; a registration made after that stays.
+
+The coding-agent version of this guide is the `geolonia-maplibre-migration` skill in Geolonia Agent Skills. Checked against `@geolonia/maps-core` 0.10.3 with `maplibre-gl` 6.23.1, and the CDN `embed/v6` (`@geolonia/embed` 6.4.0).
+
+---
+
 ## Manage API Keys in YAML
 
 URL: https://docs.geolonia.com/howto/cli-map-keys/
@@ -4119,6 +4382,12 @@ Setup is standardised on CDN embedding.
 
 A correspondence table between `google.maps.*` and `geolonia.maps.*`, the APIs that differ in detail, and the gaps not yet filled along with their workarounds, are split across reference files.
 
+The human-readable counterpart is How to Migrate from Google Maps: https://docs.geolonia.com/howto/migrate-from-google-maps/
+
+**geolonia-mapbox-migration** supports migration from Mapbox GL JS to Geolonia Maps, along two paths: from npm `mapbox-gl` to `@geolonia/maps-core`, and from Mapbox GL JS loaded with a script tag to the CDN embed. It carries the procedure from inventory through installation, worker setup, replacing styles, and building and verifying. The APIs whose usage differs between Mapbox and MapLibre GL JS, and what to use instead of Mapbox-only features, are split across reference files. The human-readable counterpart is How to Migrate from Mapbox: https://docs.geolonia.com/howto/migrate-from-mapbox/
+
+**geolonia-maplibre-migration** supports switching a map built with MapLibre GL JS to a Geolonia Maps map, along two paths: from npm `maplibre-gl` to `@geolonia/maps-core`, and from MapLibre GL JS loaded with a script tag to the CDN embed. It carries the procedure for replacing `maplibregl.Map` with `GeoloniaMap` and fixing styles, attribution and layers that referenced the basemap. The `GeoloniaMap` defaults, worker setup, and how to replace each kind of style are split across reference files. The human-readable counterpart is Use Geolonia Maps from MapLibre GL JS: https://docs.geolonia.com/howto/migrate-from-maplibre/
+
 ### Requirements and installation
 
 Claude Code **v1.0.33 or later** is required. Add the marketplace, then install.
@@ -4155,14 +4424,26 @@ skills/
 │   ├── geocoding.md           # 住所と座標の変換、住所正規化
 │   ├── styles.md              # スタイル一覧とカスタマイズ
 │   └── examples.md            # よくあるパターンのコード例
-└── geolonia-google-maps-migration/
+├── geolonia-google-maps-migration/
+│   ├── SKILL.md               # 入口。移行手順
+│   ├── AGENTS.md              # 凝縮版のクイックリファレンス
+│   └── references/
+│       ├── known-gaps.md      # まだ無い機能と回避策
+│       ├── api-differences.md # 細部が異なる API
+│       ├── marker-icons.md    # マーカーアイコン
+│       └── shapes.md          # 図形の移行
+├── geolonia-mapbox-migration/
+│   ├── SKILL.md               # 入口。移行手順
+│   ├── AGENTS.md              # 凝縮版のクイックリファレンス
+│   └── references/
+│       ├── known-gaps.md      # Mapbox だけにある機能と、その代わり
+│       └── api-differences.md # 書き方が違う API
+└── geolonia-maplibre-migration/
     ├── SKILL.md               # 入口。移行手順
     ├── AGENTS.md              # 凝縮版のクイックリファレンス
     └── references/
-        ├── known-gaps.md      # まだ無い機能と回避策
-        ├── api-differences.md # 細部が異なる API
-        ├── marker-icons.md    # マーカーアイコン
-        └── shapes.md          # 図形の移行
+        ├── api-differences.md     # GeoloniaMap の既定値、worker の設定
+        └── style-replacement.md   # スタイル、出典、ベースマップの ID の置き換え
 ```
 
 ### It tracks the library version
@@ -4264,7 +4545,7 @@ URL: https://docs.geolonia.com/explanation/usage-rules/
 
 ### Support scope
 
-Support covers using Geolonia Maps through the official libraries (embed, maps-suite and maps-react). Loading Geolonia styles or tiles directly from other libraries or tools, such as MapLibre GL JS, is outside support: it is not guaranteed to work and questions about it are not answered. To use the underlying library's features directly, take the map instance out of an official library (https://docs.geolonia.com/howto/maps-core-access/).
+Support covers using Geolonia Maps through the official libraries (embed, maps-suite, maps-react and maps-core). Loading Geolonia styles or tiles directly from other libraries or tools, such as MapLibre GL JS, is outside support: it is not guaranteed to work and questions about it are not answered. To use the MapLibre GL JS API, create the map with `GeoloniaMap` from `@geolonia/maps-core`, which extends the MapLibre GL JS `Map` (https://docs.geolonia.com/howto/migrate-from-maplibre/). Maps created with embed, maps-suite or maps-react also expose their `GeoloniaMap` (https://docs.geolonia.com/howto/maps-core-access/).
 
 ### Attribution
 
@@ -4293,7 +4574,7 @@ URL: https://docs.geolonia.com/explanation/faq/
 
 ### Is using Geolonia Maps from something other than the official libraries supported?
 
-No. Support covers the official libraries (embed, maps-suite and maps-react). Loading Geolonia styles or tiles directly from other libraries or tools, such as MapLibre GL JS, is outside support.
+No. Support covers the official libraries (embed, maps-suite, maps-react and maps-core). Loading Geolonia styles or tiles directly from other libraries or tools, such as MapLibre GL JS, is outside support. To use the MapLibre GL JS API, create the map with `GeoloniaMap` from `@geolonia/maps-core` (https://docs.geolonia.com/howto/migrate-from-maplibre/).
 
 ### What attribution should be shown?
 

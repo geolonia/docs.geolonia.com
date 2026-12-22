@@ -1,0 +1,194 @@
+---
+layout: ../../layouts/DocLayout.astro
+title: Google Maps から移行するには
+description: Google Maps JavaScript API で書いた地図を Geolonia Maps に移す手順です。移行先の選び方、移行前後のコード、変わることと変わらないこと、まだ無い機能をまとめます。
+page: howto
+kicker: 移行
+badge: howto
+---
+import Callout from '../../components/Callout.astro'
+
+Google Maps JavaScript API で作った地図を、Geolonia Maps に移す手順です。すでに地図を使っていて、乗り換えを検討している人に向けて書いています。
+
+Geolonia Maps には、Google Maps JavaScript API と同じ名前のクラスを持つライブラリ maps-suite があります。`google.maps.Map` や `google.maps.Marker` を `geolonia.maps.Map` や `geolonia.maps.Marker` に置き換えれば、多くのコードはそのまま動きます。ただし、すべての API があるわけではありません。移行を始める前に、使っている API を洗い出し、このページの「[まだ無い機能](#まだ無い機能)」と照らし合わせてください。
+
+## 移行先を選ぶ
+
+今の地図の読み込み方で、移行先が決まります。
+
+| 今の読み込み方 | 移行先 |
+| --- | --- |
+| npm の `@googlemaps/js-api-loader` などで読み込み、バンドラーでビルドしている | npm の `@geolonia/maps-suite` |
+| `<script src="https://maps.googleapis.com/maps/api/js?...">` で読み込んでいる | CDN の maps-suite（`https://cdn.geolonia.com/maps-suite/v2/maps-suite.js`） |
+| React で `@vis.gl/react-google-maps` などを使っている | `@geolonia/maps-react`。ただし API は互換ではないので、[maps-react のチュートリアル](/tutorials/maps-react/)を見ながら書き直します |
+
+npm 版と CDN 版は同じライブラリで、使えるクラスも同じです。違うのは読み込み方だけです。
+
+## 移行前後のコード
+
+東京駅にマーカーを置き、クリックで吹き出し（InfoWindow）を開く地図を例にします。
+
+### npm で読み込んでいる場合
+
+移行前（Google Maps）:
+
+```js
+import { setOptions, importLibrary } from "@googlemaps/js-api-loader";
+
+setOptions({ key: "YOUR-GOOGLE-API-KEY", v: "weekly" });
+const { Map, InfoWindow } = await importLibrary("maps");
+const { Marker } = await importLibrary("marker");
+
+const position = { lat: 35.681236, lng: 139.767125 };
+
+const map = new Map(document.getElementById("map"), {
+  center: position,
+  zoom: 15,
+});
+
+const marker = new Marker({ position, map, title: "東京駅" });
+const infoWindow = new InfoWindow({ content: "<strong>東京駅</strong>" });
+marker.addListener("click", () => infoWindow.open({ map, anchor: marker }));
+```
+
+移行後（Geolonia Maps）:
+
+```sh
+npm uninstall @googlemaps/js-api-loader
+npm install @geolonia/maps-suite
+```
+
+```js
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { geolonia } from "@geolonia/maps-suite";
+
+const position = { lat: 35.681236, lng: 139.767125 };
+
+const map = new geolonia.maps.Map(document.getElementById("map"), {
+  apiKey: "YOUR-API-KEY",
+  center: position,
+  zoom: 15,
+});
+
+const marker = new geolonia.maps.Marker({ position, map, title: "東京駅" });
+const infoWindow = new geolonia.maps.InfoWindow({ content: "<strong>東京駅</strong>" });
+marker.addListener("click", () => infoWindow.open({ map, anchor: marker }));
+```
+
+変えたのは、ローダーを `import { geolonia }` にしたこと、クラスを `geolonia.maps` から取るようにしたこと、`apiKey` を渡したこと、CSS を 2 つ読み込んだことです。マーカーと InfoWindow の書き方は変わりません。
+
+- `maplibre-gl` は maps-suite が使う地図の描画ライブラリです。maps-suite は動く `maplibre-gl` の版を決めていて、npm は maps-suite を入れるときに、その版を自動でインストールします。`maplibre-gl` を別の版で入れ直すと、版が合わずにインストールが失敗します。npm 以外（pnpm や Yarn など）では、アプリから `maplibre-gl` と `@geolonia/maps-core` の CSS を読み込めないことがあります。その場合は、`npm view @geolonia/maps-suite@<入れた版> peerDependencies dependencies` で版を確かめて、`maplibre-gl` と `@geolonia/maps-core` も同じ版で直接インストールします。
+- パッケージは ES モジュールだけを提供しています。`require()` では読み込めないので、`import` で書きます。
+- CSS は `maplibre-gl/dist/maplibre-gl.css` と `@geolonia/maps-core/css` の 2 つが要ります。欠けると、コントロールや吹き出しの表示が崩れます。
+
+### script タグで読み込んでいる場合
+
+移行前（Google Maps）:
+
+```html
+<div id="map" style="height: 400px"></div>
+<script>
+  function initMap() {
+    const position = { lat: 35.681236, lng: 139.767125 };
+    const map = new google.maps.Map(document.getElementById("map"), { center: position, zoom: 15 });
+    const marker = new google.maps.Marker({ position, map, title: "東京駅" });
+    const infoWindow = new google.maps.InfoWindow({ content: "<strong>東京駅</strong>" });
+    marker.addListener("click", () => infoWindow.open({ map, anchor: marker }));
+  }
+</script>
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR-GOOGLE-API-KEY&callback=initMap" async defer></script>
+```
+
+移行後（Geolonia Maps）:
+
+```html
+<div id="map" style="height: 400px"></div>
+<script src="https://cdn.geolonia.com/maps-suite/v2/maps-suite.js?key=YOUR-API-KEY"></script>
+<script>
+  const { geolonia } = GeoloniaMapsSuite;
+
+  const position = { lat: 35.681236, lng: 139.767125 };
+  const map = new geolonia.maps.Map(document.getElementById("map"), { center: position, zoom: 15 });
+  const marker = new geolonia.maps.Marker({ position, map, title: "東京駅" });
+  const infoWindow = new geolonia.maps.InfoWindow({ content: "<strong>東京駅</strong>" });
+  marker.addListener("click", () => infoWindow.open({ map, anchor: marker }));
+</script>
+```
+
+- API キーは、`<script>` の URL の `key` で渡します。Google Maps と同じ渡し方です。
+- CDN 版は、クラスをグローバル変数 `GeoloniaMapsSuite` の `geolonia` に入れています。最初の行で取り出しておけば、残りは npm 版と同じ書き方になります。
+- CSS は CDN 版に含まれているので、`<link>` は要りません。
+- `callback` で読み込みの完了を待つ代わりに、maps-suite の `<script>` を先に普通に読み込み、その後のスクリプトで地図を作ります。
+
+## 変わること
+
+### API キー
+
+Google Cloud の API キーの代わりに、Geolonia の API キーを使います。キーは [Geolonia のコンソール](https://app.geolonia.com/)で発行します。コード例の `YOUR-API-KEY` はデモキーです。`localhost` などの開発環境に限り、地図が表示されます（[デモキーで無料で試せる環境](/explanation/free-referers/)）。
+
+### 地図の見た目
+
+`mapTypeId`（道路地図や航空写真の切り替え）と、JSON で色を指定する `styles` は使えません。地図の見た目は `style` に Geolonia のスタイル名（`geolonia/basic-v2` など）か style.json の URL を指定して決めます。使えるスタイルは [Geolonia Maps のスタイル一覧](/explanation/styles/)にあります。
+
+### 地図のオプション
+
+`Map` のオプションで使えるのは、`center`、`zoom`、`tilt`、`heading`、`style`、`apiKey`、`threeDimensional`、`disableDefaultUI`、`gestureHandling`、`minZoom`、`maxZoom` です。このうち次の 2 つは、Google Maps と既定値が違います。
+
+- `center` と `zoom` を省いてもエラーにはならず、世界全体が表示されます。条件によって値を省くコードは、必ず値を補います。
+- 建物は既定で立体的に表示されます。平面で表示するなら `threeDimensional: false` を指定します。
+
+既定のコントロールは、`disableDefaultUI: true` でまとめて消せます。`zoomControl` のような、コントロールごとのオプションはありません。
+
+### 地図を作る要素
+
+`Map` の第一引数には、要素そのもの（`document.getElementById("map")` など）を渡します。要素の ID の文字列を渡すと例外になります。
+
+## 変わらないこと
+
+次のクラスとメソッドは、名前空間を `geolonia.maps` に変えるだけで同じように書けます。
+
+- `Map`、`Marker`、`InfoWindow`、`MarkerClusterer`、`AdvancedMarkerElement`
+- 図形の `Polyline`、`Polygon`、`Rectangle`、`Circle`（クリックのイベントと `zIndex` も使えます）
+- 座標と範囲の `LatLng`、`LatLngBounds`、`Point`、`Size`
+- マーカーの `label`、`zIndex`、画像やベクターの記号（`SymbolPath`）のアイコン
+- `addListener` によるイベントの登録、`panTo`、`setZoom`、`fitBounds` などのカメラの操作
+- GeoJSON のレイヤー（`map.data` の `addGeoJson`、`setStyle`）
+- 日本の住所から位置を求める `Geocoder`（`geocode({ address })`）
+
+## まだ無い機能
+
+次の機能は、今の maps-suite にありません。使っているなら、移行の前に代わりの方法を決めておきます。
+
+| Google Maps の機能 | 代わりの方法 |
+| --- | --- |
+| マーカーや図形の `draggable`、`editable`、`animation` | `map.getGeoloniaMap()` で取り出した地図に、MapLibre GL JS 向けの描画のプラグインを組み合わせる |
+| `map.data` のフィーチャーのクリック | `map.getGeoloniaMap()` でレイヤーを自分で足し、そのレイヤーのクリックを取る。数が少なければ、フィーチャーごとに図形のクラスで描く |
+| InfoWindow の `maxWidth`、`pixelOffset`、`position` | 吹き出しの中身の HTML と CSS で大きさを決める |
+| `mapTypeId`、`restriction`、コントロールの個別の指定 | 見た目は `style` で選ぶ。コントロールは `disableDefaultUI` で消してから、必要なものを `map.getGeoloniaMap()` に足す |
+| Places、Directions などのサービスの API | 別のサービスを組み合わせる。`importLibrary("places")` などは空のオブジェクトを返すので、移行前に洗い出しておく |
+| 座標から住所を求める逆ジオコーディング、日本以外の住所の検索 | 都道府県と市区町村までなら [Open Reverse Geocoder](https://github.com/geolonia/open-reverse-geocoder) を使う。それ以外は別のサービスを組み合わせる |
+
+`map.getGeoloniaMap()` は、maps-suite が内部で使っている MapLibre GL JS の地図を返します。使い方は[地図インスタンス（maps-core）に直接アクセスし、MapLibre GL JS の機能を利用するには](/howto/maps-core-access/)にあります。
+
+ここに挙げた機能は、新しい版で足されることがあります。代わりの方法を書く前に、インストールした `@geolonia/maps-suite` の型定義をその名前で検索してください。
+
+## コーディングエージェントで移行する
+
+この移行の手順は、Claude Code 用のプラグイン [Geolonia Agent Skills](/explanation/agent-skills/) にも `geolonia-google-maps-migration` スキルとして入っています。コーディングエージェントに移行を任せるときは、このプラグインを入れておくと、ここに書いた差分とまだ無い機能を踏まえてコードを書き換えます。
+
+## 確かめた版
+
+このページのコードは、`@geolonia/maps-suite` 2.2.3 と `maplibre-gl` 6.23.1 の組み合わせと、CDN の `maps-suite/v2` で動くことを確かめています。
+
+## 関連
+
+- [Google Maps の料金](/pricing/google-maps/) … 地図の表示の単価と、月の表示回数ごとの料金
+- [コスト削減診断](/pricing/cost-reduction/) … 今の請求額から、Geolonia Maps に切り替えた場合の月額を試算します
+- [Mapbox から移行するには](/howto/migrate-from-mapbox/) … Mapbox GL JS から移行する場合の手順
+- [MapLibre GL JS で Geolonia Maps の地図を使うには](/howto/migrate-from-maplibre/) … MapLibre GL JS で書いた地図を `GeoloniaMap` に置き換える手順
+- [maps-suite のチュートリアル](/tutorials/maps-suite/) … maps-suite で地図を作る手順を最初から
+
+<Callout kind="info" title="移行の相談">
+移行の手順や、自社の利用量での見積もりについては、[お問い合わせフォーム](https://www.geolonia.com/contact/)からご連絡ください。
+</Callout>
