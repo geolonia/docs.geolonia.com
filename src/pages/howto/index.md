@@ -50,6 +50,13 @@ quadrant: Diátaxis / 仕事 × 行動
 - [住所で検索してその場所の地図を表示するには](/howto/address-search/)
 - [JavaScript を使わずに HTML 属性のみで地図を設置するには（maps-suite）](/howto/web-component/)
 
+## 他の地図サービスからの移行
+
+すでに使っている地図を、Geolonia Maps に移す手順です。どちらも同じ構成で、移行先の選び方、移行前後のコード、まだ無い機能をまとめています。
+
+- [Google Maps から移行するには](/howto/migrate-from-google-maps/)
+- [Mapbox から移行するには](/howto/migrate-from-mapbox/)
+
 ## CLI（コマンドライン）
 
 地図を描くコードではなく、その手前の準備をコマンドラインから行うレシピです。詳しくは [Geolonia CLI とは](/explanation/cli/) を参照してください。

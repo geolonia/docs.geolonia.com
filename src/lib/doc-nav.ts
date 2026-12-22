@@ -128,6 +128,13 @@ const HOWTO_GROUPS: { label: string; slugs: [string, string][] }[] = [
     ],
   },
   {
+    label: '他の地図サービスからの移行',
+    slugs: [
+      ['migrate-from-google-maps', 'Google Maps から移行するには'],
+      ['migrate-from-mapbox', 'Mapbox から移行するには'],
+    ],
+  },
+  {
     label: 'CLI（コマンドライン）',
     slugs: [
       ['cli-map-keys', 'API キーを YAML でまとめて管理するには'],

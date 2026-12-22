@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { PROVIDERS, providerPages } from '../src/lib/cost-reduction/calc.mjs';
+import { PROVIDERS, providerPages, providerMigrationPages } from '../src/lib/cost-reduction/calc.mjs';
 import { buildDocNav } from '../src/lib/doc-nav.ts';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -76,3 +76,44 @@ for (const path of ['src/pages/pricing/index.mdx', 'src/pages/pricing/cost-reduc
     }
   });
 }
+
+// 移行の手順のページも、料金のページと同じく全社をそろえる（1 社だけを載せない）。
+test('どの社にも、移行の手順のページがある', async () => {
+  const pages = providerMigrationPages();
+  assert.deepEqual(pages.map((pg) => pg.id), Object.keys(PROVIDERS));
+  for (const pg of pages) {
+    const slug = pg.href.match(/^\/howto\/(migrate-from-[a-z0-9-]+)\/$/)?.[1];
+    assert.ok(slug, pg.href);
+    const source = await read(`src/pages/howto/${slug}.mdx`);
+    assert.match(source, new RegExp(`^title: ${pg.title}$`, 'm'), `${slug} の title`);
+  }
+});
+
+test('ProviderMigrationLinks は providerMigrationPages() の全件を絞り込まずに並べ、コスト削減診断から使う', async () => {
+  const source = await read('src/components/ProviderMigrationLinks.astro');
+  const body = source.split(/^---$/m).at(-1);
+  assert.match(body, /^\{providerMigrationPages\(\)\.map\(/m);
+  assert.doesNotMatch(body, /\.(filter|slice|splice|find)\(/);
+  const page = await read('src/pages/pricing/cost-reduction.astro');
+  assert.match(page, /<ProviderMigrationLinks \/>/);
+  for (const p of Object.values(PROVIDERS)) {
+    assert.ok(!page.includes(`/howto/migrate-from-${p.slug}/`), `${p.slug} の移行の URL を手で書いている`);
+  }
+});
+
+test('移行の手順のページは、どちらも同じ見出しの構成で、互いにリンクし合う', async () => {
+  const pages = providerMigrationPages();
+  const headings = [];
+  for (const pg of pages) {
+    const slug = pg.href.split('/').at(-2);
+    const source = await read(`src/pages/howto/${slug}.mdx`);
+    headings.push(source.split('\n').filter((l) => /^## /.test(l)));
+    assert.match(source, /\]\(\/explanation\/agent-skills\/\)/, `${slug} から Agent Skills へのリンク`);
+    assert.match(source, /\]\(\/pricing\/cost-reduction\/\)/, `${slug} からコスト削減診断へのリンク`);
+    assert.ok(source.includes(`](/pricing/${PROVIDERS[pg.id].slug}/)`), `${slug} から自社の料金のページへのリンク`);
+    for (const other of pages.filter((o) => o.id !== pg.id)) {
+      assert.ok(source.includes(`](${other.href})`), `${slug} から ${other.href} へのリンク`);
+    }
+  }
+  for (const h of headings.slice(1)) assert.deepEqual(h, headings[0]);
+});

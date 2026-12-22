@@ -60,6 +60,8 @@ For full documentation content, see: https://docs.geolonia.com/llms-full.txt
 - [Search by Address and Show That Place](https://docs.geolonia.com/howto/address-search/): A search box with the embed `data-address` plugin, the maps-suite `Geocoder` and the maps-react `<GeocoderControl>`, and reading `point.level`
 - [Show the Map as a Globe](https://docs.geolonia.com/howto/globe/): `data-projection="globe"` in embed, the `projection` prop and `<GlobeControl>` in maps-react, and `setProjection({ type: "globe" })` in maps-suite
 - [Place a Map with HTML Tags Only (maps-suite)](https://docs.geolonia.com/howto/web-component/): The `<geolonia-map>` custom element, its attributes and `innerMap`
+- [How to Migrate from Google Maps](https://docs.geolonia.com/howto/migrate-from-google-maps/): Google Maps JavaScript API to `@geolonia/maps-suite` (npm) or the CDN `maps-suite/v2` (script tag); code before and after, what changes, and features not available yet
+- [How to Migrate from Mapbox](https://docs.geolonia.com/howto/migrate-from-mapbox/): Mapbox GL JS to `@geolonia/maps-core` (npm) or the CDN `embed/v6` (script tag); code before and after, what changes, and features not available yet
 - [Manage API Keys in YAML](https://docs.geolonia.com/howto/cli-map-keys/): `geolonia map-keys pull`, `plan` and `apply`
 
 ## Explanation
