@@ -83,7 +83,7 @@ new Marker()
 
 変えたのは、`mapboxgl.Map` を `GeoloniaMap` にしたこと、`accessToken` の代わりに `apiKey` を渡したこと、`mapbox://` のスタイルを Geolonia のスタイルにしたこと、CSS を 2 つ読み込んだこと、worker の場所を教えたことです。マーカーと Popup の書き方は変わりません。
 
-- `maplibre-gl` は地図の描画ライブラリで、一緒にインストールします。`Marker` や `Popup` などのクラスは `maplibre-gl` から読み込みます。`maplibre-gl` には default export が無いので、名前を指定して読み込みます。
+- `maplibre-gl` は地図の描画ライブラリで、一緒にインストールします。`maplibre-gl` の v6 系は WebGL 2 を必要とします。WebGL 1 しか使えない端末も対象にするなら、`maplibre-gl@5`（5.24.1 以降）を選べます。v5 系では `setWorkerUrl()` は要りませんが、worker は Blob URL から動くので、Content-Security-Policy を設定しているページでは `worker-src blob:` を許可します。どちらにするかはインストールのときに決まります（CDN の embed は、WebGL 1 しか使えない端末では自動で切り替えます）。`Marker` や `Popup` などのクラスは `maplibre-gl` から読み込みます。`maplibre-gl` には default export が無いので、名前を指定して読み込みます。
 - パッケージは ES モジュールだけを提供しています。`require()` では読み込めないので、`import` で書きます。
 - CSS は `maplibre-gl/dist/maplibre-gl.css` と `@geolonia/maps-core/css` の 2 つが要ります。
 - `setWorkerUrl()` は、地図を描画する Web Worker の場所を教えるためのものです。最初の地図を作る前に呼びます。忘れると、エラーも出ずに地図が読み込み中のまま止まります。上のコードは Vite の書き方です。webpack などの場合は [`@geolonia/maps-core` の Worker setup](https://github.com/geolonia/maps-core#worker-setup) を参照してください。

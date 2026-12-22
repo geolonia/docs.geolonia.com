@@ -3869,7 +3869,7 @@ new Marker()
   .addTo(map);
 ```
 
-`@geolonia/maps-core` needs `maplibre-gl` 5.24.1 or later, so upgrade it in the same command. v6 has no default export. Both CSS files are required. Call `setWorkerUrl()` before creating the first map, or the map stays loading with no error; the code above is for Vite (for webpack and others, see the Worker setup section of the `@geolonia/maps-core` README).
+`@geolonia/maps-core` needs `maplibre-gl` 5.24.1 or later, so upgrade it in the same command. v6 requires WebGL 2; to support devices with WebGL 1 only, choose `maplibre-gl@5` (no `setWorkerUrl()`, but allow `worker-src blob:` in a Content-Security-Policy). v6 has no default export. Both CSS files are required. Call `setWorkerUrl()` before creating the first map, or the map stays loading with no error; the code above is for Vite (for webpack and others, see the Worker setup section of the `@geolonia/maps-core` README).
 
 ### Code after migration (script tag)
 
@@ -3895,11 +3895,11 @@ Remove the MapLibre GL JS `<script>` and `<link>`; the embed includes the CSS an
 - Basemap source IDs differ per style (`geolonia` for `geolonia/basic-v2`, `openmaptiles` for OpenFreeMap). Geolonia tiles follow the OpenMapTiles schema; check filters, and match `beforeId` to the new style's layer IDs.
 - Navigation controls are on by default (`navigationControl: false`); on scrollable pages, gesture handling asks for two fingers or a modifier key (`gestureHandling: false`); a loading animation is shown (`loader: false`); the Geolonia logo is shown at the bottom left. Other `Map` options mostly pass through, except that `style` must be a string and `attributionControl` is not used. To use your own style object, create the map with a Geolonia style and an API key first, then call `map.setStyle()`.
 - `text-font` in your own layers must name exactly one font that the Geolonia style uses (check `map.getStyle().layers`); unknown names or several fonts listed together render no text. Check that sprite images referenced by `icon-image` exist in the new sprite, or add them with `map.addImage()`.
-- When upgrading from older MapLibre GL JS to v6: `map.on()` returns a subscription, not the map, so split chains; cluster methods on GeoJSON sources return Promises; WebGL options go into `canvasContextAttributes`. See the MapLibre v5 to v6 migration guide for the rest.
+- When upgrading from MapLibre GL JS older than v5: cluster methods on GeoJSON sources return Promises (since v4); `map.on()` returns a subscription, not the map, so split chains, and WebGL options go into `canvasContextAttributes` (both since v5). For what changes from v5 to v6, see the MapLibre v5 to v6 migration guide.
 
 ### What stays the same
 
-`Marker`, `Popup` and the controls (imported from `maplibre-gl`), `addSource`, `addLayer`, `setPaintProperty`, `setFilter`, events, `flyTo`, `easeTo`, `fitBounds`, `queryRenderedFeatures`, expressions, and your own GeoJSON, vector and raster sources. `GeoloniaMap` registers the `pmtiles://` protocol when it creates the first map, replacing your own `addProtocol("pmtiles", ...)` registration.
+`Marker`, `Popup` and the controls (imported from `maplibre-gl`), `addSource`, `addLayer`, `setPaintProperty`, `setFilter`, events, `flyTo`, `easeTo`, `fitBounds`, `queryRenderedFeatures`, expressions, and your own GeoJSON, vector and raster sources. `GeoloniaMap` registers the `pmtiles://` protocol when it creates the first map, replacing your own `addProtocol("pmtiles", ...)` registration if you made it before creating the first map; a registration made after that stays.
 
 The coding-agent version of this guide is the `geolonia-maplibre-migration` skill in Geolonia Agent Skills. Checked against `@geolonia/maps-core` 0.10.3 with `maplibre-gl` 6.23.1, and the CDN `embed/v6` (`@geolonia/embed` 6.4.0).
 

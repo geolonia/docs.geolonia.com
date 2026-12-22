@@ -97,7 +97,7 @@ new Marker()
 
 変えたのは、`Map` を `GeoloniaMap` にしたこと、`apiKey` を渡したこと、スタイルのオブジェクトを Geolonia のスタイル名にしたこと、CSS を 2 つ読み込んだこと、worker の場所を教えたことです。マーカーと Popup の書き方は変わりません。OpenStreetMap のタイルのために書いていた出典は、Geolonia のスタイルの出典が自動で表示されるので、ソースと一緒に消します。
 
-- `maplibre-gl` は v6 系にそろえます。`@geolonia/maps-core` は `maplibre-gl` の 5.24.1 以降を必要とするので、それより古い版が入っていると、`@geolonia/maps-core` だけを入れようとしても失敗します。上のコマンドのように、同じコマンドで上げます。
+- `maplibre-gl` は v6 系にそろえます。`@geolonia/maps-core` は `maplibre-gl` の 5.24.1 以降を必要とするので、それより古い版が入っていると、`@geolonia/maps-core` だけを入れようとしても失敗します。上のコマンドのように、同じコマンドで上げます。`maplibre-gl` の v6 系は WebGL 2 を必要とします。WebGL 1 しか使えない端末も対象にするなら、`maplibre-gl@5`（5.24.1 以降）を選べます。v5 系では `setWorkerUrl()` は要りませんが、worker は Blob URL から動くので、Content-Security-Policy を設定しているページでは `worker-src blob:` を許可します。どちらにするかはインストールのときに決まります（CDN の embed は、WebGL 1 しか使えない端末では自動で切り替えます）。
 - 古い MapLibre GL JS から上げる場合、v6 には default export が無いので、`import maplibregl from "maplibre-gl"` は `import * as maplibregl from "maplibre-gl"` か、名前を指定した読み込みに書き換えます。
 - パッケージは ES モジュールだけを提供しています。`require()` では読み込めないので、`import` で書きます。
 - CSS は `maplibre-gl/dist/maplibre-gl.css` と `@geolonia/maps-core/css` の 2 つが要ります。
@@ -156,7 +156,7 @@ Geolonia のスタイルとタイルを使うには、API キーが要ります�
 | OpenFreeMap、MapTiler などの配信元の style.json の URL | URL を Geolonia のスタイル名に置き換える。配信元の編集画面などで style.json に自前のソースとレイヤーを足していたなら、それを取り出して、同じように `load` の後で足し直す |
 | MapLibre のデモ用のスタイル（`demotiles.maplibre.org`） | Geolonia のスタイル名に置き換える |
 
-`GeoloniaMap` の `style` は文字列だけを受け付けます。オブジェクトを渡すと例外になります。ベースマップが要らず、自前のスタイルのオブジェクトだけを使い続けたい場合は、style.json として配信して URL を渡すか、Geolonia のスタイルと API キーで地図を作った後に `map.setStyle()` で渡します。`style` を省略すると Geolonia の既定のスタイルが使われるので、API キーが無いと地図を作る時点で例外になります。
+`GeoloniaMap` の `style` は文字列だけを受け付けます。オブジェクトを渡すと例外になります。ベースマップが要らず、自前のスタイルのオブジェクトだけを使い続けたい場合の方法は 2 つです。1 つは、style.json として配信して URL を渡す方法です。Geolonia のスタイルとタイルを使わない style.json なら、API キーは要りません。もう 1 つは、Geolonia のスタイルと API キーで地図を作った後に `map.setStyle()` で渡す方法です。`style` を省略すると Geolonia の既定のスタイルが使われるので、API キーが無いと地図を作る時点で例外になります。
 
 配信元の API キーを使っていた場合は、ほかの用途（同じ配信元のタイルを重ねる、地図以外の機能など）で使っていないことを確かめてから、設定からも消します。
 
@@ -194,7 +194,7 @@ map.on("load", () => {
 
 ### 古い MapLibre GL JS から上げる場合
 
-`maplibre-gl` を v6 に上げると、次の書き方が変わります。どれも、書き換えないとエラーも出ずに動かなくなることがあります。そのほかは MapLibre の [v5 から v6 への移行ガイド](https://maplibre.org/maplibre-gl-js/docs/guides/v5-to-v6-migration-guide/)を参照してください。
+v4 より前の MapLibre GL JS から上げる場合は、途中の版で入った次の変更にも合わせます（クラスタのメソッドは v4、ほかの 2 つは v5 で変わりました）。どれも、書き換えないとエラーも出ずに動かなくなることがあります。v5 から v6 で変わる点は、上の default export と ES モジュールのほかに MapLibre の [v5 から v6 への移行ガイド](https://maplibre.org/maplibre-gl-js/docs/guides/v5-to-v6-migration-guide/)にあります。
 
 - `map.on()` は地図ではなく、登録を取り消すためのオブジェクトを返します。`map.on("load", a).on("click", b)` のようにつなげているなら、1 行ずつに分けます。
 - GeoJSON のソースの `getClusterExpansionZoom()`、`getClusterChildren()`、`getClusterLeaves()` は、コールバックを受け取らずに Promise を返します。`await` か `then()` で書き直します。
@@ -220,7 +220,7 @@ map.on("load", () => {
 - `queryRenderedFeatures` と、データで見た目を変える式（expressions）
 - 自前の GeoJSON、ベクトルタイル、ラスタータイルのソース
 
-`pmtiles://` の読み込みは、`GeoloniaMap` が最初の地図を作るときに自動で登録します。自分で `addProtocol("pmtiles", ...)` を呼んでいたなら、その登録は `GeoloniaMap` の登録で上書きされます。
+`pmtiles://` の読み込みは、`GeoloniaMap` が最初の地図を作るときに自動で登録します。最初の地図を作る前に自分で `addProtocol("pmtiles", ...)` を呼んでいたなら、その登録は `GeoloniaMap` の登録で上書きされます。地図を作った後に呼んだ登録は残ります。
 
 ## コーディングエージェントで移行する
 
