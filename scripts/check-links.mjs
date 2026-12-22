@@ -18,6 +18,9 @@
  * dist/ に `<path>/index.html` があるものだけで、ファイル（.xml や .png など）と、
  * _redirects でだけ解決するリンクは対象にしない。後者は意図して書いた転送である。
  *
+ * 3つ目に、og:image（自サイトの絶対 URL）が dist/ のファイルを指していないページでも
+ * 落とす。SNS のクローラーが転送を追う保証は無いので、転送は追わない。
+ *
  * 使い方:
  *   npm run build && npm run check:links
  */
