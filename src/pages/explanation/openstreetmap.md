@@ -43,6 +43,10 @@ Geolonia Maps は、OpenStreetMap のデータなどから作った地図を配�
 - 料金は地図の表示回数で決まります。詳しくは[料金](/pricing/)を参照してください。
 - 出典は、Geolonia の公式のライブラリが地図の右下に自動で表示します。標準のスタイルでは「© Geolonia」「© OpenStreetMap」などが表示され、それぞれ提供元の著作権のページにリンクします。自分で書き足す必要はありませんが、消したり隠したりしないでください。詳しくは[利用のルール](/explanation/usage-rules/#出典の表示)と[よくある質問](/explanation/faq/)にあります。
 
+### MapLibre GL JS を使っている場合
+
+MapLibre GL JS で OpenStreetMap のタイルを表示している場合は、地図を作るクラスを `@geolonia/maps-core` の `GeoloniaMap` に置き換えます。`GeoloniaMap` は MapLibre GL JS の `Map` を拡張したものなので、地図のメソッドとイベントはそのまま使えます。手順は [MapLibre GL JS で Geolonia Maps の地図を使うには](/howto/migrate-from-maplibre/)にあります。
+
 ### Leaflet を使っている場合
 
 Geolonia Maps のライブラリは MapLibre GL JS を使っていて、Leaflet には対応していません。Leaflet と MapLibre GL JS は API がまったく違うので、Leaflet から Geolonia Maps に移るには、地図を表示する部分のコードを書き直す必要があります。地図の作り方は[チュートリアル](/tutorials/)、マーカーやデータの重ね方は[ハウツー](/howto/)にあります。

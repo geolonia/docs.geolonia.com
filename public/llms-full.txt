@@ -4535,6 +4535,8 @@ Because availability is not guaranteed and access can be blocked without notice,
 
 Geolonia Maps serves the tiles of its styles, built from OpenStreetMap and other data, from its own servers; no requests go to the OpenStreetMap Foundation tile servers. Tiles you overlay yourself follow their own provider's terms. Pricing depends on the number of map loads (https://docs.geolonia.com/pricing/). The official libraries show attribution such as "© Geolonia" and "© OpenStreetMap" at the bottom right automatically; keep it visible (https://docs.geolonia.com/explanation/usage-rules/).
 
+If you show OpenStreetMap tiles with MapLibre GL JS, replace the map class with `GeoloniaMap` from `@geolonia/maps-core`. It extends the MapLibre GL JS `Map`, so map methods and events work as before (https://docs.geolonia.com/howto/migrate-from-maplibre/).
+
 Geolonia Maps is built on MapLibre GL JS and does not support Leaflet. Moving from Leaflet means rewriting the code that displays the map. Start a new map from the tutorials (https://docs.geolonia.com/tutorials/) and see the how-to guides (https://docs.geolonia.com/howto/) for markers and data.
 
 ---
