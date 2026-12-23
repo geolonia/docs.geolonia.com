@@ -16,6 +16,7 @@ quadrant: Diátaxis / 仕事 × 行動
 
 ## 基本
 
+- [ホームページに地図を埋め込むには](/howto/embed-on-website/)
 - [住所を指定して地図を表示するには](/howto/show-address/)
 - [マーカーを複数置くには](/howto/multiple-markers/)
 - [クリックでポップアップを出すには](/howto/popup-on-click/)

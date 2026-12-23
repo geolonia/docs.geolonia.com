@@ -38,6 +38,7 @@ For full documentation content, see: https://docs.geolonia.com/llms-full.txt
 ## How-to Guides
 
 - [How-to Guides](https://docs.geolonia.com/howto/): Index of task recipes, each with embed, maps-suite and maps-react tabs
+- [Embed a Map on Your Website](https://docs.geolonia.com/howto/embed-on-website/): A shop access map from pasted HTML with `data-address`, a popup for the name and hours, the API key and URL registration, fitting phone screens, image vs iframe vs script, and what to check when the map does not appear
 - [Show a Map at an Address](https://docs.geolonia.com/howto/show-address/): `data-address` with the embed address plugin and `<Map address>` in maps-react; maps-suite uses `Geocoder`
 - [Place Multiple Markers](https://docs.geolonia.com/howto/multiple-markers/): Loop over a list of points; in embed, `new geolonia.Map()` and `geolonia.Marker`, or GeoJSON without JavaScript
 - [Switch the Map Style](https://docs.geolonia.com/howto/change-style/): `data-style`, the `style` option, `setStyle`, and switching at runtime from React state
@@ -68,8 +69,10 @@ For full documentation content, see: https://docs.geolonia.com/llms-full.txt
 ## Explanation
 
 - [Explanation](https://docs.geolonia.com/explanation/): Why the API is MapLibre GL JS compatible, and what vector tiles are
+- [What a Map API Is](https://docs.geolonia.com/explanation/map-api/): What a map API provides (maps, markers and popups, your own data, address search), the library, tiles and style that make up a web map, API keys and registered URLs, how prices are usually decided by map loads, what to check when choosing one, and a minimal embed example
 - [What a Map Style Is](https://docs.geolonia.com/explanation/map-style/): Why data and appearance are separate, what sources, layers, glyphs and sprites are, and how to name or link a style
 - [Geolonia Maps Style List](https://docs.geolonia.com/explanation/styles/): The official styles with live previews, including the two deprecated ones
+- [What a Zoom Level Is](https://docs.geolonia.com/explanation/zoom-level/): Each step up doubles the scale; what fits on an 800 × 500 px map at zoom 5 to 18, why the ground distance per pixel depends on latitude and the display, why there are 4^z tiles at zoom z, why 256 px tile services count one higher than MapLibre GL JS (512 px), and how to set `zoom`, `minZoom` and `maxZoom`
 - [What Latitude and Longitude Are (Finding and Copying Them)](https://docs.geolonia.com/explanation/latlng/): A tool to pick a point by dragging the map, typing a Japanese address or using the current location, and copy its latitude and longitude for embed, maps-suite and GeoJSON; the value ranges, why the order differs between libraries, how many decimal places are enough, converting degrees-minutes-seconds, and the shift of old Tokyo Datum (日本測地系) data
 - [What GeoJSON Is](https://docs.geolonia.com/explanation/geojson/): The JSON format for geographic data (RFC 7946), its structure, why coordinates are written longitude first, and how to open a file
 - [What SimpleStyle Is](https://docs.geolonia.com/explanation/simplestyle/): Writing colours and sizes into GeoJSON `properties` so that each feature is drawn as specified
