@@ -52,7 +52,7 @@ embed の `data-zoom`、maps-suite と maps-react の `zoom`、拡大縮小の�
   };
 
   map.on("load", () => {
-    map.on("zoom", show);
+    map.on("move", show);
     show();
   });
   slider.addEventListener("input", () => map.setZoom(Number(slider.value)));
