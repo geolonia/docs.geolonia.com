@@ -19,7 +19,7 @@ import {
   normalizeLatLng,
   parseLatLng,
 } from './format.mjs';
-import { centerWasClamped, createGeneration, loadWithDeadline } from './state.mjs';
+import { centerMoved, centerWasClamped, createGeneration, isFromMarker, loadWithDeadline } from './state.mjs';
 
 const INITIAL = { lat: 35.681236, lng: 139.767125 }; // 東京駅
 const INITIAL_ZOOM = 15;
@@ -121,6 +121,14 @@ if (root) {
   // 地図が読み込めたら、マーカーと操作の受け口を付ける。期限を過ぎてから読み込めた場合も同じ。
   const setup = ({ maplibregl, gl }) => {
     const marker = new maplibregl.Marker({ draggable: true }).setLngLat(gl.getCenter()).addTo(gl);
+    // 読み込みのあいだに地図が動いていることがあるので、その時点の中心で値を描き直す
+    let last = gl.getCenter();
+    render({ lat: last.lat, lng: last.lng });
+
+    // ダブルクリック（ダブルタップ）での拡大は使わない。クリックで中心をその地点へ動かすので、
+    // 2 回目のクリックの位置を軸に拡大すると、中心がクリックした地点からずれる。
+    // 拡大と縮小は、ボタン、修飾キーを押しながらのスクロール、2 本指、キーボードで行える。
+    gl.doubleClickZoom.disable();
 
     // 拡大と縮小は地図の中心を軸にする。既定のようにカーソルや指の位置を軸にすると、
     // 拡大しただけで中心（選んだ地点）がずれてしまう。
@@ -135,20 +143,23 @@ if (root) {
       }
     }
 
-    gl.on('move', () => {
+    // 読者の操作（ドラッグ、矢印キー）で中心が実際に動いたら、新しい操作として世代を進め、
+    // 住所の検索結果などの案内を消す。動かした先は検索した住所ではないため。
+    // 拡大縮小と回転は中心を動かさないので数えない。jumpTo などプログラムからの移動には
+    // originalEvent が無いので、これも数えない。
+    gl.on('move', (e) => {
       const c = gl.getCenter();
+      if (e.originalEvent && centerMoved(last, c)) {
+        gen.next();
+        say('');
+      }
+      last = c;
       marker.setLngLat(c);
       render({ lat: c.lat, lng: c.lng });
     });
-    // 読者が地図を動かし始めたら（ドラッグ、矢印キー、拡大縮小）、新しい操作として世代を進め、
-    // 住所の検索結果などの案内を消す。動かした先は検索した住所ではないため。
-    // jumpTo などプログラムからの移動には originalEvent が無いので、ここでは数えない。
-    gl.on('movestart', (e) => {
-      if (!e.originalEvent) return;
-      gen.next();
-      say('');
-    });
     gl.on('click', (e) => {
+      // マーカーの上のクリックは地図にも届く。そのまま中心にすると、ピンの高さの分だけ地点がずれる
+      if (isFromMarker(e.originalEvent?.target)) return;
       gen.next();
       say('');
       gl.easeTo({ center: e.lngLat });

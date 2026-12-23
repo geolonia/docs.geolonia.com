@@ -54,6 +54,10 @@ test('度分秒から十進の度を求める', () => {
   assert.equal(dmsToDecimal(35, 30, 0), 35.5);
   assert.equal(dmsToDecimal(139, 45, 36), 139.76);
   assert.equal(dmsToDecimal(33, 30, 0, true), -33.5);
+  // 負の度を渡しても、分と秒は絶対値に足してから符号を付ける（-32.5 にしない）
+  assert.equal(dmsToDecimal(-33, 30, 0), -33.5);
+  assert.equal(dmsToDecimal(-0, 30, 0), -0.5);
+  assert.equal(dmsToDecimal(-33, 30, 0, true), -33.5);
   // 往復しても 6 桁の範囲で元に戻る
   const { deg, min, sec } = decimalToDms(TOKYO.lng, 4);
   assert.equal(roundCoord(dmsToDecimal(deg, min, sec)), '139.767125');

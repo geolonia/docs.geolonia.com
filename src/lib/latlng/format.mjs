@@ -86,9 +86,10 @@ export const decimalToDms = (value, secDigits = 2) => {
 };
 
 /**
- * 度、分、秒から十進の度を求める。度 + 分 / 60 + 秒 / 3600。
+ * 度、分、秒から十進の度を求める。符号を外した度に 分 / 60 と 秒 / 3600 を足し、最後に符号を付ける。
+ * 負の度にそのまま分と秒を足すと、-33°30′ が -32.5 になってしまうため。
  *
- * @param {number} deg
+ * @param {number} deg 度。負の値（-33 や -0）なら南緯または西経として扱う
  * @param {number} [min]
  * @param {number} [sec]
  * @param {boolean} [negative] 南緯または西経なら true
@@ -96,7 +97,7 @@ export const decimalToDms = (value, secDigits = 2) => {
  */
 export const dmsToDecimal = (deg, min = 0, sec = 0, negative = false) => {
   const v = Math.abs(deg) + min / 60 + sec / 3600;
-  return negative ? -v : v;
+  return negative || deg < 0 || Object.is(deg, -0) ? -v : v;
 };
 
 const dmsText = (value, [pos, neg]) => {

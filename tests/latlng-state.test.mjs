@@ -4,7 +4,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { centerWasClamped, createGeneration, loadWithDeadline } from '../src/lib/latlng/state.mjs';
+import { centerMoved, centerWasClamped, createGeneration, isFromMarker, loadWithDeadline } from '../src/lib/latlng/state.mjs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -90,4 +90,25 @@ test('読み込みに失敗したら、wait() は null を返し、loaded は re
   assert.equal(await load.wait(), null);
   assert.equal(load.state(), 'failed');
   await assert.rejects(load.loaded, /style failed/);
+});
+
+test('中心が動いたときだけ、読者の操作として数える', () => {
+  const tokyo = { lat: 35.681236, lng: 139.767125 };
+  // 中心を軸にした拡大縮小と回転では、中心は変わらない（計算の誤差だけ）
+  assert.equal(centerMoved(tokyo, { lat: 35.681236, lng: 139.767125 }), false);
+  assert.equal(centerMoved(tokyo, { lat: 35.681236 + 1e-12, lng: 139.767125 - 1e-12 }), false);
+  // ドラッグや矢印キーでは中心が動く
+  assert.equal(centerMoved(tokyo, { lat: 35.6813, lng: 139.767125 }), true);
+  assert.equal(centerMoved(tokyo, { lat: 35.681236, lng: 139.7672 }), true);
+});
+
+test('マーカーの要素の中で起きたクリックを見分ける', () => {
+  const inMarker = { closest: (sel) => (sel === '.maplibregl-marker' ? {} : null) };
+  const onCanvas = { closest: () => null };
+  assert.equal(isFromMarker(inMarker), true);
+  assert.equal(isFromMarker(onCanvas), false);
+  assert.equal(isFromMarker(null), false);
+  assert.equal(isFromMarker(undefined), false);
+  // closest を持たない target（テキストノードなど）
+  assert.equal(isFromMarker({}), false);
 });

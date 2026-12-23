@@ -15,6 +15,25 @@ export const createGeneration = () => {
 };
 
 /**
+ * 地図の中心が動いたか。中心を軸にした拡大縮小と回転でも move は起きるが、そのとき中心は
+ * 変わらない（計算の誤差は残ることがある）ので、tolerance（度）より小さい差は動いていないとみなす。
+ *
+ * @param {{ lat: number, lng: number }} prev
+ * @param {{ lat: number, lng: number }} next
+ * @param {number} [tolerance]
+ */
+export const centerMoved = (prev, next, tolerance = 1e-9) =>
+  Math.abs(prev.lat - next.lat) > tolerance || Math.abs(prev.lng - next.lng) > tolerance;
+
+/**
+ * クリックがマーカーの上で起きたか。マーカーの要素（MapLibre GL JS の .maplibregl-marker）の
+ * 中のクリックは地図の click にも届くので、地点を動かさないために見分ける。
+ *
+ * @param {{ closest?: (selector: string) => unknown } | null | undefined} target イベントの target
+ */
+export const isFromMarker = (target) => Boolean(target?.closest?.('.maplibregl-marker'));
+
+/**
  * 移動したあとの地図の中心の緯度が、入力した緯度と違うか。
  * 地図は、Web メルカトルで描けない緯度や、縮小した状態で地図の外が見えてしまう緯度を
  * 中心に置かず、置ける範囲の端で止める。そのときは中心の緯度が入力と違う値になる。
