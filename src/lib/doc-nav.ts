@@ -86,6 +86,7 @@ const HOWTO_GROUPS: { label: string; slugs: [string, string][] }[] = [
   {
     label: '基本',
     slugs: [
+      ['embed-on-website', 'ホームページに地図を埋め込むには'],
       ['show-address', '住所を指定して地図を表示するには'],
       ['multiple-markers', 'マーカーを複数置くには'],
       ['popup-on-click', 'クリックでポップアップを出すには'],

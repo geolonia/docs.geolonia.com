@@ -38,6 +38,7 @@ For full documentation content, see: https://docs.geolonia.com/llms-full.txt
 ## How-to Guides
 
 - [How-to Guides](https://docs.geolonia.com/howto/): Index of task recipes, each with embed, maps-suite and maps-react tabs
+- [Embed a Map on Your Website](https://docs.geolonia.com/howto/embed-on-website/): A shop access map from pasted HTML with `data-address`, a popup for the name and hours, the API key and URL registration, fitting phone screens, image vs iframe vs script, and what to check when the map does not appear
 - [Show a Map at an Address](https://docs.geolonia.com/howto/show-address/): `data-address` with the embed address plugin and `<Map address>` in maps-react; maps-suite uses `Geocoder`
 - [Place Multiple Markers](https://docs.geolonia.com/howto/multiple-markers/): Loop over a list of points; in embed, `new geolonia.Map()` and `geolonia.Marker`, or GeoJSON without JavaScript
 - [Switch the Map Style](https://docs.geolonia.com/howto/change-style/): `data-style`, the `style` option, `setStyle`, and switching at runtime from React state
