@@ -1,0 +1,223 @@
+---
+layout: ../../layouts/DocLayout.astro
+title: ベクトルタイルとは
+description: 地図のデータを正方形のタイルに分けて配信するベクトルタイルについて、ラスタタイルとの違い、できること、タイルの中身、MBTiles と PMTiles、GeoJSON との使い分けを説明します。
+page: explanation
+badge: explanation
+---
+import Callout from '../../components/Callout.astro'
+import LiveCode from '../../components/LiveCode.astro'
+
+**ベクトルタイル**は、地図のデータを正方形の区画に分け、道路や建物の形とその情報を、画像ではなくデータのまま配信する仕組みです。ブラウザは受け取ったデータを、スタイルに書かれた色や太さに従って、その場で描きます。Geolonia Maps が提供しているスタイルは、どれもベクトルタイルを使っています。
+
+このページの前半では仕組みとラスタタイルとの違いを、動く地図で説明します。後半は自分でタイルを作ったり配信したりする開発者に向けて、タイルの中身とファイル形式を説明します。Geolonia Maps の地図を使うだけなら、前半だけで足ります。
+
+## タイルとは
+
+Web の地図は世界全体の地図を正方形の区画に分けて配信しています。区画の 1 つ 1 つを**タイル**と呼びます。
+
+ブラウザは画面に見えている範囲のタイルだけを取得し、並べて 1 枚の地図に見せます。地図を動かすと、新しく見えた範囲のタイルを取得します。拡大したときは、より狭い範囲を細かく描いたタイルに切り替えます。世界全体のデータを最初に読み込む必要はなく、開いた場所の範囲のデータだけで地図を表示できます。
+
+## ベクトルタイルとラスタタイル
+
+タイルには中身の違う 2 つの種類があります。
+
+- ラスタタイル：描き終えた画像（PNG や JPEG など）です。道路の色も地名の文字も、配信する前に画像の中へ描き込まれています。ブラウザは画像を並べるだけです。
+- ベクトルタイル：点、線、面の形と、「道路」「建物」「名前は東京駅」といった情報を持つデータです。どの色で、どの太さで描くかはタイルに入っていません。ブラウザがスタイルに従って描きます。
+
+次の地図は、左がベクトルタイル（Geolonia の標準のスタイル `geolonia/basic-v2`）、右がラスタタイル（国土地理院の地理院タイルの標準地図）です。どちらも東京駅のあたりを同じ縮尺で表示しています。
+
+<LiveCode title="ベクトルタイルとラスタタイルを並べて比べる" height={400}>
+
+```html
+<style>
+  .maps { display: flex; gap: 4px; height: 100vh; }
+  .geolonia { flex: 1; height: 100%; }
+</style>
+
+<div class="maps">
+  <div class="geolonia"
+       data-lat="35.6812" data-lng="139.7671" data-zoom="16"
+       data-marker="off"></div>
+  <div class="geolonia"
+       data-lat="35.6812" data-lng="139.7671" data-zoom="16"
+       data-marker="off"
+       data-style="/data/gsi-std-raster-style.json"></div>
+</div>
+
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+</LiveCode>
+
+2 つの地図を操作して、次の点を比べてください。
+
+- 拡大する：左の地図はどこまで拡大しても文字と線の輪郭がぼやけません。右の地図は、配信されている最も細かいタイルより先に拡大すると、画像が引き伸ばされ、文字と線がぼやけます。
+- 回転する：マウスの右ボタンを押したままドラッグして（スマートフォンでは 2 本の指をひねって）地図を回します。左の地図では、地名などの文字が読める向きを保ちます。右の地図では、文字が画像ごと回って斜めや逆さになります。
+
+右の地図に使っているスタイルの中身は次のとおりです。地理院タイルの標準地図を、ラスタタイルとして 1 枚だけ並べています。
+
+```json
+{
+  "version": 8,
+  "sources": {
+    "gsi-std": {
+      "type": "raster",
+      "tiles": ["https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png"],
+      "tileSize": 256,
+      "minzoom": 0,
+      "maxzoom": 18,
+      "attribution": "<a href=\"https://maps.gsi.go.jp/development/ichiran.html\" target=\"_blank\">地理院タイル</a>"
+    }
+  },
+  "layers": [
+    { "id": "gsi-std", "type": "raster", "source": "gsi-std" }
+  ]
+}
+```
+
+## ベクトルタイルでできること
+
+ベクトルタイルが配信するのは、描き方を決める前のデータです。そのため、地図を表示しているブラウザの側で、次のことができます。
+
+- どの縮尺でも文字がくっきり表示される：文字や線は、ブラウザが画面の解像度に合わせて描きます。上の地図で確かめたとおり、拡大や回転をしたあとも、文字はぼやけません。
+- 色や言語を変えられる：色、太さ、表示する文字は、タイルではなくスタイルが決めます。スタイルを替えると、同じタイルから明るい地図と暗い地図の両方を描けます（[地図の見た目（スタイル）を切り替えるには](/howto/change-style/)）。地名や路線名のように、タイルが日本語の名前と英語の名前の両方を持っている部分は、表示する言語も切り替えられます（[地図の表示言語を切り替えるには](/howto/switch-language/)）。
+- 建物を立体で表示できる：Geolonia の標準のタイルは建物ごとに高さの値を持っています。スタイルがその値を使って建物を立ち上げます（[建物や地形を3Dで表示するには](/howto/3d/)）。
+- 地物をクリックして、そのデータを読める：タイルの中の道路や建物は、1 つずつ情報を持っています。クリックした場所の建物の高さや、店舗の名前を読み出せます。後半の[タイルの中身](#タイルの中身レイヤー地物属性)に、実際に試せる地図があります。
+
+## ラスタタイルが向いているもの
+
+もともと画像であるデータはラスタタイルで配信します。航空写真や衛星画像は、点、線、面に置き換えられないので、ラスタタイルが向いています。ハザードマップのように、配信元が画像のタイルとして公開している地図も、ラスタタイルのまま重ねます。
+
+ベクトルタイルの地図の上に、ラスタタイルを重ねることもできます。手順は[独自のデータソース（ベクトルタイル等）を追加するには](/howto/custom-source/)と[ハザードマップを地図に重ねるには](/howto/overlay-hazardmap/)にあります。
+
+Geolonia Maps の地図を使うだけなら、ベクトルタイルを自分で用意する必要はありません。標準のスタイルが Geolonia の配信するベクトルタイルを読み込みます。ここから先は、タイルを自分で作ったり、タイルの中のデータを直接扱ったりするときに読んでください。
+
+## タイルの中身（レイヤー、地物、属性）
+
+ベクトルタイルの形式として広く使われているのは、**Mapbox Vector Tile**（略して MVT）という名前の仕様です。仕様は [Mapbox Vector Tile Specification](https://github.com/mapbox/vector-tile-spec/tree/master/2.1) で公開されています。1 つのタイルは Protocol Buffers という形式で書いたバイナリのデータで、拡張子は `.mvt` が推奨されています。Geolonia の標準のタイルもこの形式で配信しています。
+
+1 つのタイルの中は次の 3 段の構造になっています。
+
+- レイヤー：名前の付いたデータのまとまりです。1 つのタイルに、`building`（建物）や `water`（水域）のような名前のレイヤーがいくつも入っています。1 つのタイルの中で、同じ名前のレイヤーは 2 つ持てません。
+- 地物（フィーチャー）：レイヤーの中の 1 つ 1 つの対象です。地物の形は、点、線、面のどれかです。座標は緯度と経度ではなく、タイルの左上を原点とする整数の座標で書きます。
+- 属性：地物が持つ情報です。名前と値の組で、値には文字列、数値、真偽値を使えます。
+
+たとえば、Geolonia の標準のスタイル `geolonia/basic-v2` が読むタイルのうち、東京駅のあたりの 1 枚には次のようなレイヤーと属性が入っています。
+
+| レイヤー名 | 中身 | 属性の例 |
+|---|---|---|
+| `building` | 建物の形（面） | `render_height`（建物の高さ）、`render_min_height` |
+| `transportation` | 道路や鉄道（線） | `class`（`motorway`、`rail` など） |
+| `transportation_name` | 道路や路線の名前（線） | `name`、`name:en`、`ref` |
+| `water_name` | 川などの名前 | `name`、`name:ja`、`name:en` |
+| `poi` | 店舗や施設（点） | `name`、`class` |
+| `place` | 地名（点） | `name`、`class` |
+
+次の地図で、建物や道路をクリックしてください。クリックした場所にある地物の、レイヤー名と属性を表示します。
+
+<LiveCode title="クリックした場所の地物のレイヤー名と属性を表示する" height={400}>
+
+```html
+<style>
+  #map { width: 100%; height: 100vh; }
+  #info {
+    position: absolute; top: 8px; left: 8px; right: 56px; max-height: 40%;
+    overflow: auto; margin: 0; padding: 8px;
+    background: rgba(255, 255, 255, 0.9); font-size: 12px; white-space: pre-wrap;
+  }
+</style>
+
+<div id="map" data-lat="35.6812" data-lng="139.7671" data-zoom="16" data-marker="off"></div>
+<pre id="info">地図をクリックしてください</pre>
+
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+<script>
+  const map = new geolonia.Map("#map");
+  map.on("click", (e) => {
+    const lines = map.queryRenderedFeatures(e.point)
+      .filter((f) => f.sourceLayer)
+      .map((f) => `${f.sourceLayer}: ${JSON.stringify(f.properties)}`);
+    document.getElementById("info").textContent =
+      [...new Set(lines)].join("\n") || "この場所に地物はありません";
+  });
+</script>
+```
+
+</LiveCode>
+
+`queryRenderedFeatures` は、指定した位置に描かれている地物を返す MapLibre GL JS のメソッドです。返った地物の `sourceLayer` がタイルの中のレイヤー名で、`properties` が属性です。
+
+### スタイルの source-layer
+
+スタイルの `layers` に並ぶ 1 つ 1 つの描き方の規則（スタイルのレイヤー）は、`source` でタイルの配信元を、`source-layer` でタイルの中のレイヤーを指定します。次は `geolonia/basic-v2` の、建物を立体で描く規則の抜粋です。
+
+```json
+{
+  "id": "building-3d",
+  "type": "fill-extrusion",
+  "source": "geolonia",
+  "source-layer": "building",
+  "minzoom": 15,
+  "paint": {
+    "fill-extrusion-color": "#D7D4D1",
+    "fill-extrusion-height": ["get", "render_height"],
+    "fill-extrusion-base": ["get", "render_min_height"]
+  }
+}
+```
+
+`source-layer` の `building` はタイルの中の `building` レイヤーです。`["get", "render_height"]` は地物の属性 `render_height` を読み、その値を建物の高さに使います。
+
+スタイルのレイヤーとタイルのレイヤーは別のものです。`geolonia/basic-v2` のスタイルには 139 個のレイヤーがあり、そのうち `building` と `building-3d` の 2 つは、どちらもタイルの同じ `building` レイヤーを読んでいます。1 つのタイルのレイヤーを、平面と立体のように別の描き方で何度も使えます。
+
+## タイル、スタイル、ライブラリの関係
+
+地図が表示されるまでには、次の 3 つが関わっています。
+
+1. ライブラリ（embed、maps-suite、maps-react）が、スタイルの JSON を読み込みます。
+2. スタイルの `sources` には、タイルの配信元が書いてあります。`geolonia/basic-v2` では、`https://osm.v2.tiles.geolonia.com/tiles.json` という TileJSON の URL です。[TileJSON](https://github.com/mapbox/tilejson-spec) は、タイルの URL のひな形（`{z}/{x}/{y}` を含む URL）や、配信しているズームの範囲、タイルの中のレイヤー名の一覧を書いた JSON です。
+3. ライブラリは画面に見えている範囲のタイルをひな形の URL から取得し、スタイルの `layers` の規則に従って描きます。
+
+スタイルの役割と中身は[地図のスタイルとは](/explanation/map-style/)で説明しています。
+
+## MBTiles と PMTiles
+
+タイルは場所と縮尺ごとに 1 つずつのデータです。広い範囲を細かく作ると数が膨大になるので、たくさんのタイルを 1 つのファイルにまとめる形式が使われます。代表的なものが MBTiles と PMTiles です。
+
+MBTiles はタイルを SQLite のデータベースに入れる形式です（[MBTiles の仕様](https://github.com/mapbox/mbtiles-spec/blob/master/1.3/spec.md)）。`tiles` テーブルの 1 行が 1 つのタイルで、データの説明は `metadata` テーブルに入れます。仕様に書かれた目的は、タイルをすぐ使える形で保存することと、受け渡すことです。Web の地図に表示するときは、ファイルからタイルを取り出して `{z}/{x}/{y}` の URL で返すタイルサーバーを用意します。なお、MBTiles はタイルの行の番号を TMS 方式で数えるため、一般的な `{z}/{x}/{y}` の URL の `y` とは上下が逆になります。自分でファイルを読むときは注意してください。
+
+PMTiles はタイルとその索引を 1 つのファイルに収める形式です（[PMTiles の仕様](https://github.com/protomaps/PMTiles/blob/main/spec/v3/spec.md)）。ファイルの先頭にヘッダーがあり、続く索引から、目的のタイルがファイルのどこにあるかを引けます。PMTiles を読むプログラムは、HTTP の Range リクエストでファイルの必要な部分だけを取得します（[PMTiles の解説](https://docs.protomaps.com/pmtiles/)）。そのため、タイルサーバーを動かさずに、ファイルを静的なファイルの置き場所（オブジェクトストレージなど）に置くだけで配信できます。置き場所は Range リクエストに応える必要があり、地図と別のオリジンに置くときは CORS も許可します。
+
+| | MBTiles | PMTiles |
+|---|---|---|
+| ファイルの中身 | SQLite のデータベース | ヘッダー、索引、タイルを並べた 1 つのファイル |
+| Web の地図に出すには | タイルを取り出して返すタイルサーバーを用意する | Range リクエストに応える置き場所にファイルを置く |
+| 向いている場面 | タイルサーバーから配信する、ツールの間で受け渡す | サーバーを運用せずに配信する |
+
+Geolonia Maps のライブラリは PMTiles を読む仕組みを組み込んでいます。ソースの URL を `pmtiles://` に続けてファイルの URL で書くと、そのまま読み込めます。たとえば `geoloniamaps/smartcity-base` のスタイルは、国土地理院が PMTiles 形式で公開している最適化ベクトルタイルを、`pmtiles://https://cyberjapandata.gsi.go.jp/xyz/optimal_bvmap-v1/optimal_bvmap-v1.pmtiles/{z}/{x}/{y}` という URL で読んでいます。
+
+## GeoJSON とベクトルタイルの使い分け
+
+自分のデータを地図に重ねるときは、[GeoJSON](/explanation/geojson/) のまま読み込むか、ベクトルタイルに変換するかを選びます。分かれ目はデータの量です。
+
+GeoJSON は、ブラウザがファイルを丸ごと取得してから地図に描きます。ファイルを用意するだけで使え、データをコードから差し替えるのも簡単です。一方で、ファイルが大きいと、取得し終えるまでデータが表示されません。
+
+ベクトルタイルは画面に見えている範囲のタイルだけを取得します。データ全体が大きくても、最初にすべてを取得する必要はありません。その代わり、データを変えるたびにタイルを作り直す手間がかかります。
+
+データが小さいうちは GeoJSON を使い、ファイルの読み込みに時間がかかるようになったら、ベクトルタイルへの変換を検討してください。
+
+## ベクトルタイルを作るツール
+
+ベクトルタイルを作るツールには、次のようなものがあります。使い方はそれぞれの公式の文書を確かめてください。
+
+- [Tippecanoe](https://github.com/felt/tippecanoe)：GeoJSON、FlatGeobuf、CSV のデータからベクトルタイルを作るコマンドラインのツールです。結果を MBTiles や PMTiles のファイル、または `{z}/{x}/{y}` のディレクトリに書き出せます。
+- [pmtiles](https://github.com/protomaps/go-pmtiles)：PMTiles のファイルを扱うコマンドラインのツールです。MBTiles のファイルを PMTiles に変換できます。
+
+## 自分のタイルを表示する
+
+作ったタイルを Geolonia Maps の地図に重ねる手順は、[独自のデータソース（ベクトルタイル等）を追加するには](/howto/custom-source/)で説明しています。ベクトルタイルを重ねるときは、スタイルのレイヤーの `source-layer` の値は、タイルの中のレイヤー名と同じ綴りで書いてください。名前が合っていないと、エラーは出ず、地図には何も表示されません。
+
+<Callout kind="info" title="タイルの中のレイヤー名を調べるには">
+MBTiles と PMTiles のファイルは、メタデータの `vector_layers` にレイヤー名の一覧を持っています。どちらの仕様でも、ベクトルタイルを収めたファイルには必須の項目です。TileJSON で配信されているタイルは、TileJSON の `vector_layers` で確かめられます。
+</Callout>
