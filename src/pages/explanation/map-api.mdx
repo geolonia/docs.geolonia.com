@@ -37,7 +37,7 @@ Web のページに表示される地図は、次の 3 つの部品からでき�
 
 API キーはページのソースから誰でも読めるので、キーだけでは他人のサイトでの使い回しを防げません。そこで、キーを使ってよい URL をあらかじめ登録しておき、登録していない URL からの利用を断る仕組みがよく使われます。Geolonia Maps でも、ダッシュボードで API キーを発行し、地図を表示するサイトの URL を登録します。手順は [embed の Step 5: API キーの設定と本番公開](/tutorials/embed/publish/) にあります。
 
-Geolonia Maps は API キーを発行する前に試せるデモキー `YOUR-API-KEY` を用意しています。`localhost` や GitHub Pages、CodePen などの環境では、デモキーのまま地図が表示されます。対象の環境は [デモキーが使える環境の一覧](/explanation/free-referers/) にあります。
+Geolonia Maps は API キーを発行する前に試せるデモキー `YOUR-API-KEY` を用意しています。`http://localhost:8000` のようにポート番号を付けて開いた localhost や GitHub Pages、CodePen などの環境では、デモキーのまま地図が表示されます。対象の環境は [デモキーが使える環境の一覧](/explanation/free-referers/) にあります。
 
 ## 料金の決まり方
 
@@ -81,7 +81,7 @@ embed で地図を表示し、中心にポップアップ付きのマーカー�
 - `<script>` の URL にある `YOUR-API-KEY` はデモキーです。自分のドメインで公開するときは、発行した API キーに置き換えます。
 
 <Callout kind="warning" title="HTML ファイルを直接開いても地図は表示されません">
-保存した HTML をダブルクリックなどで開いた状態（`file://`）では、デモキーで地図が描画されません。簡易サーバーを起動し、`localhost` として開いてください。手順は [embed の Step 0](/tutorials/embed/first-map/#ブラウザで開く) にあります。
+保存した HTML をダブルクリックなどで開いた状態（`file://`）では、デモキーで地図が描画されません。簡易サーバーを起動し、`http://localhost:8000` のようにポート番号を付けて開いてください。手順は [embed の Step 0](/tutorials/embed/first-map/#ブラウザで開く) にあります。
 </Callout>
 
 ## 次に読むページ
