@@ -148,6 +148,7 @@ const HOWTO_GROUPS: { label: string; slugs: [string, string][] }[] = [
 /** 解説。ページ数が少ないのでグループを作らずフラットに並べる。 */
 const EXPLANATION_PAGES: [string, string][] = [
   ['map-api', '地図 API とは'],
+  ['vector-tiles', 'ベクトルタイルとは'],
   ['map-style', '地図のスタイルとは'],
   ['styles', 'Geolonia Maps のスタイル一覧'],
   ['zoom-level', '地図のズームレベルとは'],

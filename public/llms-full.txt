@@ -4158,7 +4158,7 @@ Rather than learning a closed proprietary API, **knowledge of a standard map API
 
 ### What vector tiles are
 
-A mechanism that divides map data into square tiles and serves only the range needed. Vector tiles in particular carry the data itself, "this is a road", rather than a picture, so they do not blur when zoomed and their appearance (the style) can be changed afterwards.
+A mechanism that divides map data into square tiles and serves the shapes of roads and buildings, with their information, as data rather than as pictures. Every style Geolonia Maps provides uses vector tiles. See "What Vector Tiles Are" for the difference from raster tiles, what they make possible, and the file formats.
 
 ### What a map style is
 
@@ -4247,6 +4247,68 @@ embed shows a map with a marker and popup at the centre. All it needs is the `di
 - For a new map, the tutorials (https://docs.geolonia.com/tutorials/).
 - For an existing map, the migration guides from Google Maps (https://docs.geolonia.com/howto/migrate-from-google-maps/), Mapbox (https://docs.geolonia.com/howto/migrate-from-mapbox/) and MapLibre GL JS (https://docs.geolonia.com/howto/migrate-from-maplibre/).
 - For finding a place by address, https://docs.geolonia.com/howto/address-search/.
+
+---
+
+## What Vector Tiles Are
+
+URL: https://docs.geolonia.com/explanation/vector-tiles/
+
+**Vector tiles** divide map data into square tiles and serve the shapes of roads and buildings, with their information, as data rather than as pictures. The browser draws them on the spot with the colours and widths the style specifies. Every style Geolonia Maps provides uses vector tiles. The first half of the page is for every reader; the second half is for developers who make or serve their own tiles.
+
+### Tiles
+
+A web map cuts the map of the whole world into square pieces called tiles. The browser fetches only the tiles in view and lays them side by side; panning fetches newly visible tiles, and zooming in switches to tiles that cover a smaller area in more detail.
+
+### Vector tiles and raster tiles
+
+- **Raster tiles** are finished images (PNG, JPEG and so on). Colours and label text are drawn into the image before it is served.
+- **Vector tiles** are data: points, lines and polygons with information such as "road", "building" or "named Tokyo Station". The browser draws them following the style.
+
+The page shows `geolonia/basic-v2` (vector) and the GSI standard map tiles (raster) side by side around Tokyo Station. Zooming beyond the finest raster tiles stretches the image and blurs text; on the vector map text stays sharp. Rotating the map turns raster text along with the image, while the vector map keeps place names readable.
+
+### What vector tiles make possible
+
+- Sharp text and lines at any zoom, because the browser draws them at screen resolution.
+- Changing colours and, where the tiles carry both Japanese and English names, the label language, by switching the style (see Switch the Map Style and Switch the Map Language).
+- 3D buildings: Geolonia's standard tiles carry a height value for each building, which the style extrudes (see Show Buildings and Terrain in 3D).
+- Clicking a feature to read its data.
+
+### When raster tiles fit
+
+Data that is an image to begin with, such as aerial and satellite imagery, and maps that publishers serve as image tiles, such as hazard maps, are served as raster tiles. They can be laid over a vector tile map (see Add a Custom Data Source). Using Geolonia Maps does not require preparing vector tiles yourself.
+
+### Inside a tile: layers, features and attributes
+
+The common format is the **Mapbox Vector Tile** (MVT) specification (https://github.com/mapbox/vector-tile-spec/tree/master/2.1): a tile is binary data encoded with Protocol Buffers, with the recommended extension `.mvt`. Geolonia's standard tiles use it. A tile holds named **layers** (no two with the same name), each layer holds **features** (a point, line or polygon in integer coordinates with the origin at the top left of the tile), and each feature holds **attributes** as name and value pairs.
+
+A tile around Tokyo Station read by `geolonia/basic-v2` contains, among others, `building` (`render_height`, `render_min_height`), `transportation` (`class` such as `motorway` or `rail`), `transportation_name` (`name`, `name:en`, `ref`), `water_name` (`name`, `name:ja`, `name:en`), `poi` (`name`, `class`) and `place` (`name`, `class`). A live demo uses `queryRenderedFeatures` to show the `sourceLayer` and `properties` of the features under a click.
+
+In a style, each entry of `layers` names the tile source with `source` and the layer inside the tile with `source-layer`. In `geolonia/basic-v2`, both `building` and `building-3d` read the tile layer `building`; `building-3d` uses `["get", "render_height"]` for the extrusion height. Style layers (139 in `basic-v2`) and tile layers are different things.
+
+### Tiles, style and library
+
+The library (embed, maps-suite or maps-react) loads the style JSON. Its `sources` point at the tiles; in `geolonia/basic-v2` that is the TileJSON of the Geolonia tiles. TileJSON (https://github.com/mapbox/tilejson-spec) lists the tile URL template, the zoom range and the layer names. The library fetches the tiles in view and draws them following the style `layers`. See What a Map Style Is.
+
+### MBTiles and PMTiles
+
+- **MBTiles** (https://github.com/mapbox/mbtiles-spec/blob/master/1.3/spec.md) stores tiles in an SQLite database, one row of the `tiles` table per tile, with a `metadata` table. The specification is for storage and transfer; to show the tiles on a web map, run a tile server that returns them at `{z}/{x}/{y}` URLs. Rows are numbered with the TMS scheme, upside down from the usual `{z}/{x}/{y}` URLs.
+- **PMTiles** (https://github.com/protomaps/PMTiles/blob/main/spec/v3/spec.md) is a single-file archive with a header, directories and tiles. Readers fetch only the needed bytes with HTTP Range requests (https://docs.protomaps.com/pmtiles/), so the file can be served from static storage without a tile server. The storage must answer Range requests, and CORS must allow the map's origin if it differs.
+
+Geolonia Maps libraries register the PMTiles protocol, so a source URL of the form `pmtiles://` followed by the file URL works as is. `geoloniamaps/smartcity-base` reads the GSI optimised vector tiles this way.
+
+### GeoJSON or vector tiles
+
+GeoJSON is fetched whole before it is drawn: easy to prepare and to replace from code, but a large file shows nothing until it has arrived. Vector tiles fetch only the tiles in view, at the cost of rebuilding the tiles when the data changes. Start with GeoJSON and convert to vector tiles once loading the file takes too long.
+
+### Tools
+
+- Tippecanoe (https://github.com/felt/tippecanoe): builds vector tiles from GeoJSON, FlatGeobuf or CSV, writing MBTiles, PMTiles or a `{z}/{x}/{y}` directory.
+- pmtiles (https://github.com/protomaps/go-pmtiles): a command-line tool for PMTiles files, including conversion from MBTiles.
+
+### Showing your own tiles
+
+See Add a Custom Data Source (Vector Tiles and More). Write the tile layer name exactly in `source-layer`; a wrong name shows nothing for that layer. MBTiles lists the layer names in `vector_layers` inside the `json` row of its `metadata` table, and PMTiles in `vector_layers` in its JSON metadata. Both specifications require it for vector tiles. Tiles served with TileJSON list them in its `vector_layers`.
 
 ---
 
