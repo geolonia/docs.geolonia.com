@@ -154,7 +154,7 @@ export default function App() {
 }
 ```
 
-ポップアップは開いているかどうかを `useState` で持ち、マーカーのクリックで開きます。`stopPropagation()` は、クリックが地図に伝わってポップアップがすぐ閉じるのを防ぎます（[公式の例](https://github.com/visgl/react-map-gl/tree/master/examples/maplibre/controls)）。`mapStyle` の URL は MapLibre のデモ用のスタイルで、国の境界くらいの粗いデータしかありません。実際のサイトでは使う配信元のスタイルの URL を指定します。このコードは Vite でビルドし、ブラウザで地図とポップアップが表示されることを確かめました。
+ポップアップは開いているかどうかを `useState` で持ち、マーカーのクリックで開きます。`stopPropagation()` は、クリックが地図に伝わってポップアップがすぐ閉じるのを防ぎます（[公式の例](https://github.com/visgl/react-map-gl/tree/master/examples/maplibre/controls)）。`mapStyle` の URL は MapLibre のデモ用のスタイルで、国の境界くらいの粗いデータしかありません。実際のサイトでは使う配信元のスタイルの URL を指定します。`setWorkerUrl` の 2 行は、maps-react の例と同じく MapLibre GL JS 6 をバンドラーと使うときの設定です。このコードは Vite でビルドし、ブラウザで地図とポップアップが表示されることを確かめました。
 
 ### 向いている場合
 
