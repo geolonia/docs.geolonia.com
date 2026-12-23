@@ -308,3 +308,34 @@
   /* 金額は 1 行のまま、行見出しだけ折り返す */
   .cr-fx-table tbody th { white-space: normal; }
 }
+
+/* ── 緯度経度を調べてコピーする（/explanation/latlng/） ───────────
+   動きは src/lib/latlng/tool.mjs。枠は .cr-tool、地図の枠は .map-box を使う。 */
+.ll-tool [hidden] { display: none; }
+.ll-controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; }
+.ll-form { flex: 1 1 260px; margin: 0; }
+.ll-form:last-child { flex: 0 0 auto; }
+.ll-form label, .ll-form-label { display: block; margin-bottom: 4px; font-weight: 700; }
+.ll-row { display: flex; gap: 8px; }
+.ll-row input {
+  box-sizing: border-box; flex: 1; min-width: 0; height: 40px; padding: 0 10px; font: inherit; font-size: 16px;
+  background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 7px;
+}
+.ll-button {
+  flex: none; min-height: 40px; padding: 0 14px; font: inherit; font-weight: 700; cursor: pointer;
+  background: var(--bg); color: var(--color-accent-text); border: 1px solid var(--brand); border-radius: var(--radius-button);
+}
+.ll-button:hover { background: var(--accent-soft); }
+.ll-map { margin-top: 16px; background: var(--bg); }
+.ll-status { min-height: 1.6em; margin: 12px 0 0; font-weight: 700; }
+.ll-values { margin: 12px 0 0; padding: 0; }
+.ll-value { padding: 10px 12px; background: var(--bg); border-radius: 7px; }
+.ll-value + .ll-value { margin-top: 8px; }
+.ll-value dt { font-size: 13px; color: var(--text-soft); }
+.ll-value dd { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 4px 0 0; }
+.ll-value code { font-size: 15px; overflow-wrap: anywhere; }
+.ll-copy { min-height: 36px; }
+@media (max-width: 700px) {
+  /* 狭い画面では地図を低くして、地図の外を指でなぞってページをスクロールできる幅を残す */
+  .ll-map.map-box.tall { height: 320px; }
+}

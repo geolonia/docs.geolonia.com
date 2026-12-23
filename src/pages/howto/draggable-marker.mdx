@@ -140,7 +140,7 @@ createRoot(document.getElementById("root")).render(<App />);
 
 ## 結果
 
-上のコードは、それぞれのタブの下でそのまま動いています。マーカーをドラッグして離すと、その位置の緯度と経度が取得できます（embed と suite の例はコンソールに出力、react の例は地図の上に表示します）。取得した座標は、フォームの入力欄に書き戻したり、サーバーへ送信したりして使います。
+上のコードは、それぞれのタブの下でそのまま動いています。マーカーをドラッグして離すと、その位置の緯度と経度が取得できます（embed と suite の例はコンソールに出力、react の例は地図の上に表示します）。取得した座標は、フォームの入力欄に書き戻したり、サーバーへ送信したりして使います。コードを書かずに地点の緯度経度を調べるだけなら、[緯度経度とは（調べ方とコピー）](/explanation/latlng/)のツールが使えます。
 
 <Callout kind="warning" title="うまくいかないとき">
 - ドラッグできない → `draggable`（embed は `new geolonia.Marker({ draggable: true })`、suite は `new maplibregl.Marker({ draggable: true })`）を付け忘れていないか確認します。

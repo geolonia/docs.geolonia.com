@@ -1,0 +1,64 @@
+---
+// 緯度経度を調べてコピーするツール（/explanation/latlng/ で使う）。
+// 動きは src/lib/latlng/tool.mjs、整形と変換は src/lib/latlng/format.mjs、見た目は components.css の .ll-*。
+// 地図は maps-suite をこのページの中で動かす（LiveCode の iframe ではない）。embed の CDN は読まないので、
+// ページの frontmatter に embed: true は要らない。
+const FORMATS = [
+  { key: 'latlng', label: '緯度, 経度' },
+  { key: 'lnglat', label: '[経度, 緯度]（GeoJSON、MapLibre GL JS、maps-react）' },
+  { key: 'embed', label: 'embed の属性' },
+  { key: 'suite', label: 'maps-suite のオブジェクト' },
+  { key: 'dms', label: '度分秒' },
+];
+---
+<section class="cr-tool ll-tool" aria-labelledby="ll-tool-title" data-ll="tool">
+  <h2 id="ll-tool-title">緯度経度を調べてコピーする</h2>
+  <noscript><p>このツールには JavaScript が必要です。</p></noscript>
+
+  {/* JavaScript が動くときだけ出す（tool.mjs が hidden を外す） */}
+  <div data-ll="body" hidden>
+    <div class="ll-controls">
+      <form class="ll-form" data-ll="address-form">
+        <label for="ll-address">住所で探す</label>
+        <div class="ll-row">
+          <input id="ll-address" name="address" type="search" autocomplete="off" placeholder="例: 東京都千代田区丸の内1-9-1" aria-describedby="ll-address-hint" />
+          <button type="submit" class="ll-button">検索</button>
+        </div>
+      </form>
+      <form class="ll-form" data-ll="coord-form">
+        <label for="ll-coord">緯度経度で探す</label>
+        <div class="ll-row">
+          <input id="ll-coord" name="coord" type="text" autocomplete="off" placeholder="例: 35.681236, 139.767125" />
+          <button type="submit" class="ll-button">移動</button>
+        </div>
+      </form>
+      <div class="ll-form">
+        <span class="ll-form-label" aria-hidden="true">現在地</span>
+        <button type="button" class="ll-button" data-ll="locate">現在地を使う</button>
+      </div>
+    </div>
+    <p id="ll-address-hint" class="cr-hint">住所で探した結果は、建物の位置ではなく町丁・字や市区町村の代表点のことがあります。地図の上で位置を確かめてください。</p>
+
+    <div class="map-box tall ll-map" data-ll="map"></div>
+    <p class="cr-hint">地図の中心のマーカーの位置を表示します。地図をドラッグする（スマートフォンでは 2 本指で動かす）か、地図をクリックすると、中心が動きます。キーボードでは、地図にフォーカスを移して矢印キーで動かせます。拡大と縮小は、ボタンのほか、Ctrl キー（macOS では ⌘ キー）を押しながらのスクロールか、2 本指の操作でできます。</p>
+
+    <p class="ll-status" role="status" data-ll="status"></p>
+
+    <dl class="ll-values">
+      {FORMATS.map((f) => (
+        <div class="ll-value">
+          <dt id={`ll-label-${f.key}`}>{f.label}</dt>
+          <dd>
+            <code data-ll-format={f.key}></code>
+            <button type="button" class="ll-button ll-copy" data-ll-copy={f.key} aria-describedby={`ll-label-${f.key}`}>コピー</button>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="cr-hint">選んだ地点、入力した住所、現在地は、このサイトのアクセス解析には送りません。</p>
+  </div>
+</section>
+
+<script>
+  import '../lib/latlng/tool.mjs';
+</script>
