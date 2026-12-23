@@ -147,6 +147,7 @@ const HOWTO_GROUPS: { label: string; slugs: [string, string][] }[] = [
 const EXPLANATION_PAGES: [string, string][] = [
   ['map-style', '地図のスタイルとは'],
   ['styles', 'Geolonia Maps のスタイル一覧'],
+  ['latlng', '緯度経度とは（調べ方とコピー）'],
   ['geojson', 'GeoJSON とは'],
   ['simplestyle', 'SimpleStyle とは'],
   ['marker-symbol', 'marker-symbol で使えるアイコン'],
