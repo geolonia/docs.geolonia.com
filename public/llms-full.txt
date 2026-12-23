@@ -239,7 +239,7 @@ Put the GeoJSON file on a web server and add a `data-geojson` attribute to the `
 
 ### Making it readable with clustering
 
-Once you have tens or hundreds of points they overlap and become unreadable. Adding `data-cluster="on"` groups nearby points automatically.
+Once you have tens or hundreds of points they overlap and become unreadable. embed groups nearby points automatically by default. The `data-cluster="on"` in the code below is the default value, so leaving it out gives the same result. To show the points without grouping them, set `data-cluster="off"`.
 
 ```html
 <style>
@@ -2468,7 +2468,7 @@ Hundreds or thousands of points on a map overlap and become hard to read. Cluste
 
 ### embed
 
-Add `data-cluster="on"`.
+embed clusters the points loaded with `data-geojson` by default. The `data-cluster="on"` below is the default value, so leaving it out gives the same result. To show the points without grouping them, set `data-cluster="off"`.
 
 ```html
 <div class="geolonia"
@@ -2478,7 +2478,7 @@ Add `data-cluster="on"`.
      data-cluster="on"></div>
 ```
 
-- **`data-cluster="on"`**: clusters the GeoJSON points automatically.
+- **`data-cluster`**: defaults to `"on"`, which clusters the GeoJSON points. `"off"` shows the points without grouping them.
 - **`data-cluster-color`**: changes the cluster colour, for example `data-cluster-color="#e74c3c"`.
 
 ### maps-suite
@@ -2556,7 +2556,7 @@ Adding `cluster` to `Source` makes maplibre build the clusters. You decide the d
 
 **When it does not work**
 
-- Nothing clusters: check that `data-cluster="on"` is written. The value is `"on"`, not `"true"`.
+- Nothing clusters in embed: check that `data-cluster` is not set to a value other than `"on"`, such as `"off"` or `"true"`.
 - Nothing appears: check the `data-geojson` path. The file must exist on the server and be reachable.
 
 ---

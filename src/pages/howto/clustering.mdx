@@ -10,12 +10,12 @@ import Callout from '../../components/Callout.astro'
 import Lens from '../../components/Lens.astro'
 import LiveCode from '../../components/LiveCode.astro'
 
-数百〜数千の点を地図に載せると、点が重なって見づらくなります。クラスタリングを有効にすると、近い点を自動でまとめて件数ラベルを表示し、拡大すると個別の点に分かれます。
+数百〜数千の点を地図に載せると、点が重なって見づらくなります。クラスタリングでは、近い点を自動でまとめて件数ラベルを表示し、拡大すると個別の点に分かれます。
 
 ## コード
 
 <Lens name="embed">
-`data-cluster="on"` を足すだけです。
+embed は、`data-geojson` で読み込んだ点を最初からクラスタリングします。下のコードの `data-cluster="on"` は既定値と同じなので、書かなくても結果は変わりません。点をまとめずに表示したいときは、`data-cluster="off"` を指定します。
 
 <LiveCode title="embed で点をクラスタリングする">
 
@@ -35,7 +35,7 @@ import LiveCode from '../../components/LiveCode.astro'
 
 </LiveCode>
 
-- **`data-cluster="on"`**：GeoJSON の点を自動でクラスタリングします。
+- **`data-cluster`**：既定値は `"on"` で、GeoJSON の点をクラスタリングします。`"off"` にすると、点をまとめずに表示します。
 - **`data-cluster-color`**：クラスターの色を変えたいときに指定します（例: `data-cluster-color="#e74c3c"`）。
 
 </Lens>
@@ -157,6 +157,6 @@ createRoot(document.getElementById("root")).render(
 上のコードは、それぞれのタブの下でそのまま動いています。300点のデータがクラスタリングされて表示され、拡大するとクラスターが分かれて個別の点になります。
 
 <Callout kind="warning" title="うまくいかないとき">
-- クラスターにならず全部バラバラ → `data-cluster="on"` が書かれているか確認。値は `"on"` です（`"true"` ではありません）。
+- embed でクラスターにならず全部バラバラ → `data-cluster` の値が `"on"` 以外（`"off"` や `"true"` など）になっていないか確認。
 - 何も出ない → `data-geojson` のパスが正しいか確認。GeoJSON ファイルがサーバー上に存在し、アクセスできる必要があります。
 </Callout>
