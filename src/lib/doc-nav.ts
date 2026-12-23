@@ -148,6 +148,7 @@ const EXPLANATION_PAGES: [string, string][] = [
   ['map-api', '地図 API とは'],
   ['map-style', '地図のスタイルとは'],
   ['styles', 'Geolonia Maps のスタイル一覧'],
+  ['zoom-level', '地図のズームレベルとは'],
   ['geojson', 'GeoJSON とは'],
   ['simplestyle', 'SimpleStyle とは'],
   ['marker-symbol', 'marker-symbol で使えるアイコン'],

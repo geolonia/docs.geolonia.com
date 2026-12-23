@@ -4013,6 +4013,10 @@ A mechanism that divides map data into square tiles and serves only the range ne
 
 What decides the appearance of a map is the style. Because data and appearance are separate, the same data yields both a light map and a dark one.
 
+### What a zoom level is
+
+The number written in embed's `data-zoom` and in the `zoom` of maps-suite and maps-react. One step up enlarges the map twice in each direction.
+
 ### Icons available for marker-symbol
 
 The names writable in the GeoJSON `marker-symbol` are decided by the icons contained in the map style, not by type definitions. Usable names therefore change with the style.
@@ -4181,6 +4185,47 @@ The following two are older styles superseded by `geolonia/basic-v2`. They are s
 ### Language
 
 Each style has a Japanese and an English version, changing the language of labels such as place names. Switch with the `data-lang` attribute or the `lang` option.
+
+---
+
+## What a Zoom Level Is
+
+URL: https://docs.geolonia.com/explanation/zoom-level/
+
+A **zoom level** is the number that says how far the map is enlarged. One step up doubles the map in each direction, so the width and height of the area on the screen are halved. `data-zoom` in embed, `zoom` in maps-suite and maps-react, and `minZoom` / `maxZoom` all take this number.
+
+### What fits on the screen
+
+Measured on an 800 × 500 px map centred on Tokyo Station, without pitch or bearing:
+
+| Zoom | Area (width × height) | What is visible | Typical use |
+|---|---|---|---|
+| 5 | about 1,590 km × 990 km | Shikoku to Miyagi | Distribution across regions |
+| 8 | about 200 km × 124 km | The southern half of the Kanto region | A prefecture or the Tokyo metropolitan area |
+| 11 | about 24.8 km × 15.5 km | Central Tokyo (Shinjuku to Edogawa wards) | A whole city |
+| 14 | about 3.1 km × 1.9 km | The area around Tokyo Station; street and station names | Routes from a station, several nearby stores |
+| 16 | about 780 m × 490 m | The station building and nearby buildings; shop names | A store access map |
+| 18 | about 190 m × 120 m | Part of the platforms | Building entrances and on-site guidance |
+
+A narrower map shows less: on a 400 px wide map the width is half of the table. To fit Japan from Hokkaido to Kyushu, centre on 38°N 137.5°E at zoom 4.
+
+### Zoom level versus map scale
+
+The ground distance per pixel is `40,075,016.686 × cos(latitude) ÷ (512 × 2^zoom)` metres, so at zoom 14 it is about 4.29 m in Naha, 3.88 m in Tokyo and 3.49 m in Sapporo. The physical size of a CSS pixel also depends on the display, so a zoom level does not give a fixed scale such as 1:25,000. Show a scale control when the reader needs distances.
+
+### Tiles
+
+At zoom z the world is covered by 4^z tiles: 1 at zoom 0, 1,024 at 5, about 1.05 million at 10, about 268 million at 14. The map loads only the tiles on the screen.
+
+### Why the same number can show a different area
+
+MapLibre GL JS, which draws Geolonia Maps, counts zoom 0 as a 512 px world. Many raster tile services, including the OpenStreetMap standard tiles and GSI tiles, use 256 px tiles and count zoom 0 as a 256 px world, so their number is one higher for the same area. With GSI tiles added as `tileSize: 256`, a map at zoom 10 loads zoom 11 tiles. Subtract one when reusing such numbers, and set `tileSize` to match raster tiles (MapLibre GL JS assumes 512 when it is omitted).
+
+### Setting the zoom level
+
+- embed: `data-zoom`, `data-min-zoom`, `data-max-zoom`
+- maps-suite: the `Map` options `zoom`, `minZoom`, `maxZoom`
+- maps-react: the `Map` props `zoom`, `minZoom`, `maxZoom`
 
 ---
 
