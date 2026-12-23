@@ -10,7 +10,7 @@ import Callout from '../../components/Callout.astro'
 import Lens from '../../components/Lens.astro'
 import LiveCode from '../../components/LiveCode.astro'
 
-GeoJSON では収まらない大きなデータや、他所が配信しているタイルを地図に重ねるには、**タイルソース**を追加します。`{z}/{x}/{y}` のテンプレート URL で配信されるラスタタイルやベクトルタイルが対象です。
+GeoJSON では収まらない大きなデータや、他所が配信しているタイルを地図に重ねるには、**タイルソース**を追加します。`{z}/{x}/{y}` のテンプレート URL で配信されるラスタタイルやベクトルタイルが対象です。地理院タイルの種類、ズームの範囲、出典の書き方は[地理院タイルを地図に重ねるには](/howto/gsi-tiles/)にまとめてあります。
 
 ## コード
 
@@ -28,7 +28,7 @@ GeoJSON では収まらない大きなデータや、他所が配信している
      data-lat="35.6812" data-lng="139.7671" data-zoom="12"
      data-marker="off"
      data-raster-tiles="https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"
-     data-raster-tiles-attribution="地理院タイル"></div>
+     data-raster-tiles-attribution='<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'></div>
 
 <script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
 ```
@@ -83,7 +83,8 @@ impl.addSource("gsi", {
   type: "raster",
   tiles: ["https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"],
   tileSize: 256,
-  attribution: "地理院タイル",
+  attribution:
+    '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>',
 });
 impl.addLayer({ id: "gsi", type: "raster", source: "gsi" });
 ```
@@ -128,7 +129,7 @@ createRoot(document.getElementById("root")).render(
       type="raster"
       tiles={["https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"]}
       tileSize={256}
-      attribution="地理院タイル"
+      attribution='<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'
     >
       <Layer id="gsi-raster" type="raster" />
     </Source>

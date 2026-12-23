@@ -1259,6 +1259,7 @@ A collection of recipes that answer "how do I ..." as directly as possible, orga
 - Access the Map Instance Directly (maps-core): https://docs.geolonia.com/howto/maps-core-access/
 - Pick a Region, Then a Prefecture: https://docs.geolonia.com/howto/region-select/
 - Add a Custom Data Source (Vector Tiles and More): https://docs.geolonia.com/howto/custom-source/
+- Overlay GSI Tiles (地理院タイル) on a Map: https://docs.geolonia.com/howto/gsi-tiles/
 - Search by Address and Show That Place: https://docs.geolonia.com/howto/address-search/
 - Place a Map with HTML Tags Only (maps-suite): https://docs.geolonia.com/howto/web-component/
 
@@ -3125,7 +3126,7 @@ Passing `threeDimensional: false` keeps buildings flat even when tilted.
 
 URL: https://docs.geolonia.com/howto/custom-source/
 
-For data too large for GeoJSON, or tiles someone else publishes, add a **tile source**. This covers raster and vector tiles served from a `{z}/{x}/{y}` template URL.
+For data too large for GeoJSON, or tiles someone else publishes, add a **tile source**. This covers raster and vector tiles served from a `{z}/{x}/{y}` template URL. For the GSI tiles (地理院タイル) themselves, their zoom levels and the attribution they need, see https://docs.geolonia.com/howto/gsi-tiles/.
 
 ### embed
 
@@ -3140,7 +3141,7 @@ Raster tiles can be laid with `data-raster-tiles` and a template URL (embed 6.1.
      data-lat="35.6812" data-lng="139.7671" data-zoom="12"
      data-marker="off"
      data-raster-tiles="https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"
-     data-raster-tiles-attribution="地理院タイル"></div>
+     data-raster-tiles-attribution='<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'></div>
 
 <script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
 ```
@@ -3160,7 +3161,8 @@ impl.addSource("gsi", {
   type: "raster",
   tiles: ["https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"],
   tileSize: 256,
-  attribution: "地理院タイル",
+  attribution:
+    '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>',
 });
 impl.addLayer({ id: "gsi", type: "raster", source: "gsi" });
 ```
@@ -3182,7 +3184,7 @@ impl.addLayer({ id: "mytiles-line", type: "line", source: "mytiles", "source-lay
   type="raster"
   tiles={["https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"]}
   tileSize={256}
-  attribution="地理院タイル"
+  attribution='<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'
 >
   <Layer id="gsi-raster" type="raster" />
 </Source>
@@ -3203,6 +3205,109 @@ The vector tile example uses a fictional `example.com` URL and will not work as 
 - Nothing appears with raster: check the template URL directly in a browser. Substituting real numbers such as `12/3637/1612` and seeing whether an image comes back is the fastest check.
 - Nothing appears with vector: **a mismatched `source-layer` name** is the most common cause. Confirm the exact name from the tile specification or the publisher style definition.
 - Tiles are offset or coarse: check the tile size, which is 256 or 512 depending on the publisher (`data-raster-tiles-size` with `data-raster-tiles`, `tileSize` with `addSource`, `Source` and `rasterTiles`).
+
+---
+
+## Overlay GSI Tiles (地理院タイル) on a Map
+
+URL: https://docs.geolonia.com/howto/gsi-tiles/
+
+地理院タイル are the map and photo tiles that the Geospatial Information Authority of Japan (GSI, 国土地理院) publishes as `{z}/{x}/{y}` images. Pass a template URL as a tile source to lay them on a Geolonia Maps map. Every example puts the attribution link to the official list, https://maps.gsi.go.jp/development/ichiran.html, in the attribution.
+
+### Common tiles
+
+Taken from the official list (地理院タイル一覧). All tiles are 256 pixels square.
+
+| Tile | Template URL | Format | Zoom |
+|---|---|---|---|
+| 標準地図 (standard) | `https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png` | PNG | 2-18 |
+| 淡色地図 (pale) | `https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png` | PNG | 2-18 |
+| 写真 (seamless photo) | `https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg` | JPEG | 2-18 |
+| 陰影起伏図 (hillshade) | `https://cyberjapandata.gsi.go.jp/xyz/hillshademap/{z}/{x}/{y}.png` | PNG | 2-16 |
+
+The source data and the covered area change with the zoom level. The official list is updated; it is the authority on the tiles, their coverage and the conditions of use.
+
+### embed
+
+```html
+<div class="geolonia"
+     data-lat="35.6812" data-lng="139.7671" data-zoom="14"
+     data-marker="off"
+     data-raster-tiles="https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg"
+     data-raster-tiles-attribution='<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'
+     data-raster-tiles-min-zoom="2"
+     data-raster-tiles-max-zoom="18"></div>
+
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+`data-raster-tiles` works in embed 6.1.0 or later and lays one layer under the map labels.
+
+### maps-suite
+
+maps-suite has no option for this, so take the underlying map with `getGeoloniaMap()` and call `addSource` and `addLayer`. Passing the ID of the first symbol layer as the second argument of `addLayer` puts the tiles under the labels.
+
+```js
+await map.whenReady();
+const impl = map.getGeoloniaMap();
+
+impl.addSource("gsi-photo", {
+  type: "raster",
+  tiles: ["https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg"],
+  tileSize: 256,
+  minzoom: 2,
+  maxzoom: 18,
+  attribution:
+    '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>',
+});
+
+const firstSymbol = impl.getStyle().layers.find((layer) => layer.type === "symbol");
+impl.addLayer({ id: "gsi-photo", type: "raster", source: "gsi-photo" }, firstSymbol?.id);
+```
+
+### maps-react
+
+`rasterTiles` on `Map` (maps-react 0.7.0 or later) is read once when the map is created. To switch tiles later or lay more than one, use `Source` and `Layer`.
+
+```jsx
+<Map
+  apiKey="YOUR-API-KEY"
+  center={[139.7671, 35.6812]}
+  zoom={14}
+  rasterTiles={{
+    url: "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+    attribution:
+      '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>',
+    minZoom: 2,
+    maxZoom: 18,
+  }}
+/>
+```
+
+### Opacity and zoom range
+
+Opacity is a number from 0 to 1 (default 1). Below the minimum zoom no tiles are loaded; above the maximum the last tiles are stretched.
+
+| Library | Opacity | Zoom range |
+|---|---|---|
+| embed | `data-raster-tiles-opacity` | `data-raster-tiles-min-zoom`, `data-raster-tiles-max-zoom` |
+| maps-suite | `raster-opacity` in the layer `paint` | `minzoom`, `maxzoom` on the source |
+| maps-react | `opacity` in `rasterTiles` | `minZoom`, `maxZoom` in `rasterTiles` |
+
+### Conditions of use and attribution
+
+This is not an interpretation of the terms. The official list and the GSI content terms of use (https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html) are the authority; check them before use. The official list says:
+
+- When a website, software or app loads the tiles in real time, they can be used without an application, with attribution only.
+- The attribution should say 「国土地理院」 or 「地理院タイル」 and link to the list page, https://maps.gsi.go.jp/development/ichiran.html.
+- Some tiles need an additional, tile-specific attribution, given in the notes (備考) of each tile.
+- Tiles made by other organisations may fall under those organisations' terms.
+
+Downloading or redistributing tiles is not covered; see the official list and https://www.gsi.go.jp/LAW/2930-index.html.
+
+### Using the geolonia/gsi style instead
+
+For a base map that looks like 地理院地図, set the style `geolonia/gsi` (`data-style` in embed, `style` in maps-suite and maps-react) instead of overlaying tiles. It draws the map from GSI vector tiles and OpenStreetMap data served from Geolonia's tile server, uses its own labels and shows its own attribution. It does not include the aerial photo.
 
 ---
 
