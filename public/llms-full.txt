@@ -4139,7 +4139,7 @@ Measured on an 800 × 500 px map centred on Tokyo Station, without pitch or bear
 | 16 | about 780 m × 490 m | The station building and nearby buildings; shop names | A store access map |
 | 18 | about 190 m × 120 m | Part of the platforms | Building entrances and on-site guidance |
 
-A narrower map shows less: on a 400 px wide map the width is half of the table. To fit Japan from Hokkaido to Kyushu, centre on 37°N 137.5°E at zoom 4.
+A narrower map shows less: on a 400 px wide map the width is half of the table. To fit Japan from Hokkaido to Kyushu, centre on 38°N 137.5°E at zoom 4.
 
 ### Zoom level versus map scale
 

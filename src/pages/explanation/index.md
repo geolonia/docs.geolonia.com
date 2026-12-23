@@ -31,7 +31,7 @@ quadrant: Diátaxis / 学習 × 認知
 
 ## 地図のズームレベルとは
 
-embed の `data-zoom` や maps-suite と maps-react の `zoom` に書く数値です。1 大きくすると地図が縦横 2 倍に拡大されます。ズームレベルごとに画面に入る範囲、縮尺との違い、用途に合った値の選び方は [地図のズームレベルとは](/explanation/zoom-level/) を参照してください。
+embed の `data-zoom` や maps-suite と maps-react の `zoom` に書く数値です。1 大きくすると地図が縦横 2 倍に拡大されます。画面に入る範囲とズームレベルの関係、縮尺との違い、用途ごとの値の選び方は [地図のズームレベルとは](/explanation/zoom-level/) を参照してください。
 
 ## GeoJSON とは
 
