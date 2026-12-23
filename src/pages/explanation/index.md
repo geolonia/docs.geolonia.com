@@ -61,6 +61,10 @@ Geolonia Maps を使った開発を AI コーディングエージェントに�
 
 OpenStreetMap の「データ」と、OpenStreetMap 財団が運営する「タイルサーバー」は別のもので、それぞれに別の決まりがあります。2 つの違いと、利用者の多いサイトで地図の配信元が必要になる理由は [OpenStreetMap の地図を商用のサイトで使うには](/explanation/openstreetmap/) を参照してください。条件そのものは OpenStreetMap の公式の文書で確かめてください。
 
+## React の地図ライブラリの選び方
+
+React で地図を表示するライブラリを、同じ項目と同じ例で比べています。`@geolonia/maps-react` のほかに、`@vis.gl/react-maplibre`、`@vis.gl/react-google-maps`、`@vis.gl/react-mapbox`、`react-leaflet` を並べています。目的ごとの選び方は [React の地図ライブラリの選び方](/explanation/react-map-libraries/) を参照してください。
+
 ## 利用のルール
 
 サポートの範囲、地図に表示する出典、地図の画面写真を記事などに載せるときの決まりは [利用のルール](/explanation/usage-rules/) を参照してください。
