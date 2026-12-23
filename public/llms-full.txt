@@ -3997,6 +3997,10 @@ URL: https://docs.geolonia.com/explanation/
 
 The Explanation section collects the concepts worth knowing when using Geolonia Maps, and the background to why certain parts are the way they are.
 
+### What a map API is
+
+What a map provider offers developers for putting maps into websites and apps: what it can do, the parts of a web map, what you need to start, how the price is decided, and what to check when choosing one.
+
 ### Why MapLibre GL JS compatible?
 
 Rather than learning a closed proprietary API, **knowledge of a standard map API used worldwide applies directly**. The official documentation is readable, the knowledge does not go to waste, and migration is easier. When stuck, search for "how would MapLibre write this". That is the learning strategy compatibility buys.
@@ -4024,6 +4028,70 @@ What support covers, which attribution to show, and when screenshots of the map 
 ### FAQ
 
 Short answers to frequently asked questions.
+
+---
+
+## What a Map API Is
+
+URL: https://docs.geolonia.com/explanation/map-api/
+
+A **map API** is what a map provider offers developers for putting maps into websites and apps. It pairs a library that draws the map with servers that deliver the map data, and developers show and control the map from code. You do not have to collect and serve map data yourself; a few lines of code put a map that can be zoomed and moved onto a page. Geolonia Maps is one map API.
+
+### What a map API can do
+
+- Show a map: place a map in a page. Viewers move it by dragging and zoom with buttons or the wheel. The place and scale are given as latitude, longitude and zoom.
+- Add markers and popups: put a marker at a shop or facility and open a description (a popup) on click.
+- Draw your own data: draw lists of shops, delivery routes or area boundaries as points, lines and polygons. The data is often passed as GeoJSON (https://docs.geolonia.com/explanation/geojson/).
+- Search by address: convert an entered address into latitude and longitude and move the map there. Converting between addresses and coordinates is called geocoding.
+
+### The parts of a web map
+
+- Library: the JavaScript program that draws the map in the browser and handles dragging and zooming. Adding markers and data is also done through its functions or attributes. Geolonia Maps offers embed, maps-suite and maps-react.
+- Tiles: the map data divided into square areas. The library loads only the tiles for the area and scale on screen, so the data for the whole map does not have to be fetched at once.
+- Style: the settings that decide in which colours and widths the tile data is drawn. The same tiles can make both a light map and a dark one (https://docs.geolonia.com/explanation/map-style/).
+
+With many map APIs, the provider serves the tiles and the style and also provides the library. Developers load the library and specify which style to show, where, and at what scale.
+
+### What you need to start
+
+Most map APIs ask you to issue an **API key**, a string the provider uses to tell whose map it is. It is written in the code and sent to the provider. Because anyone can read the key in the page source, the key alone cannot stop others from reusing it, so a common mechanism is to register the URLs where the key may be used and refuse other URLs. In Geolonia Maps, you issue a key in the dashboard and register the URLs of the sites that show the map (https://docs.geolonia.com/tutorials/embed/publish/). Before issuing a key, the demo key `YOUR-API-KEY` renders maps on environments such as `localhost`, GitHub Pages and CodePen (https://docs.geolonia.com/explanation/free-referers/).
+
+### How the price is decided
+
+The price of a map API is usually decided by the number of times the map is displayed. Many providers make a certain number per month free and charge for the rest. How displays are counted and the unit prices differ by provider, so an estimate starts from how often the pages with a map are viewed. Geolonia Maps prices and how displays are counted are on https://docs.geolonia.com/pricing/, and a monthly estimate from page views is on https://docs.geolonia.com/pricing/estimate-budget/.
+
+### What to check when choosing one
+
+- Price: the monthly cost at the expected number of displays, the free range, and the unit price beyond it, checked on each provider's pricing page.
+- Attribution: the rules for the attribution shown on the map and for publishing screenshots (https://docs.geolonia.com/explanation/usage-rules/ for Geolonia Maps).
+- Supported technology: whether there is a library for what you use (plain HTML, a JavaScript build setup, React and so on).
+- Area and language of the map data: whether the region you want is covered, and in which languages place names can be shown.
+
+When switching from another map API, also compare the effort of switching. For Google Maps and Mapbox, the pricing page shows how to compare costs.
+
+### A minimal example
+
+embed shows a map with a marker and popup at the centre. All it needs is the `div` that becomes the map and the `<script>` that loads embed.
+
+```html
+<style>
+  .geolonia { width: 100%; height: 100vh; }
+</style>
+
+<div class="geolonia" data-lat="35.681236" data-lng="139.767125" data-zoom="15">
+  <strong>東京駅</strong>
+</div>
+
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+`data-lat` and `data-lng` are the latitude and longitude of the centre and `data-zoom` is the zoom. The HTML inside the `div` becomes the popup of the centre marker. `YOUR-API-KEY` is the demo key; replace it with an issued key when publishing on your own domain. Opening the saved HTML file directly (`file://`) does not render the map; serve it on `localhost`.
+
+### Where to go next
+
+- For a new map, the tutorials (https://docs.geolonia.com/tutorials/).
+- For an existing map, the migration guides from Google Maps (https://docs.geolonia.com/howto/migrate-from-google-maps/), Mapbox (https://docs.geolonia.com/howto/migrate-from-mapbox/) and MapLibre GL JS (https://docs.geolonia.com/howto/migrate-from-maplibre/).
+- For finding a place by address, https://docs.geolonia.com/howto/address-search/.
 
 ---
 
