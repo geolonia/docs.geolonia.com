@@ -4776,9 +4776,9 @@ This page was written by Geolonia, which develops `@geolonia/maps-react`, one of
 ### Facts compared
 
 - Map engine: MapLibre GL JS (through `@geolonia/maps-core`), MapLibre GL JS, Google Maps JavaScript API, Mapbox GL JS, Leaflet.
-- API key: a Geolonia Maps API key; none for the library (depends on the provider); a Google Maps Platform API key; a Mapbox access token; none for the library (depends on the provider).
+- API key: a Geolonia Maps API key when using Geolonia Maps maps; none for the library (depends on the provider); a Google Maps Platform API key; a Mapbox access token; none for the library (depends on the provider).
 - License as written in the npm registry: MIT, MIT, MIT, MIT, Hippocratic-2.1.
-- React in `peerDependencies`: `>=18`; `>=16.3.0`; `>=16.8.0 || ^19.0 || ^19.0.0-rc`; `>=16.3.0`; `^19.0.0`.
+- React in `peerDependencies` (as declared in npm; check each library's documents for the versions that actually work): `>=18`; `>=16.3.0`; `>=16.8.0 || ^19.0 || ^19.0.0-rc`; `>=16.3.0`; `^19.0.0`.
 - TypeScript types are included in every package; for `react-leaflet`, Leaflet's types come from `@types/leaflet`.
 - `react-map-gl/maplibre` and `react-map-gl/mapbox` re-export `@vis.gl/react-maplibre` and `@vis.gl/react-mapbox`.
 - Prices are not copied. See https://docs.geolonia.com/pricing/, https://docs.geolonia.com/pricing/google-maps/ and https://docs.geolonia.com/pricing/mapbox/, and the official pages https://developers.google.com/maps/billing-and-pricing/pricing and https://www.mapbox.com/pricing.

@@ -33,13 +33,13 @@ React で地図を表示するライブラリを選ぶ人に向けて、5 つの
 
 ## 同じ項目で比べる
 
-表の中の事実はリンク先の npm レジストリと公式の文書から取りました。公式の文書で確かめられなかった項目は空欄にしています。
+表の中の事実はリンク先の npm レジストリと公式の文書から取りました。公式の文書で確かめられなかった項目は空欄にしています。「対応する React」の行は npm の宣言のままの値です。実際に動く React のバージョンは、各ライブラリの文書で確かめてください。
 
 | 項目 | `@geolonia/maps-react` | `@vis.gl/react-maplibre` | `@vis.gl/react-google-maps` | `@vis.gl/react-mapbox` | `react-leaflet` |
 | --- | --- | --- | --- | --- | --- |
 | 地図エンジン | MapLibre GL JS（`@geolonia/maps-core` を通して使う） | [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) | [Google Maps JavaScript API](https://developers.google.com/maps/documentation/javascript/overview) | [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js/guides/) | [Leaflet](https://leafletjs.com/) |
-| 地図のデータと提供元 | 既定は Geolonia が配信する Geolonia Maps の地図。`style` にスタイルの URL を渡せば、ほかの配信元の地図も使える | 地図のスタイルで指定した配信元 | Google の地図 | Mapbox の地図（`mapbox://` で始まるスタイル） | タイルの URL で指定した配信元 |
-| API キー | Geolonia Maps の API キーが要る | ライブラリには要らない。配信元の決まりによる | Google Maps Platform の API キーが要る（[公式の説明](https://visgl.github.io/react-google-maps/docs/get-started)） | Mapbox のアクセストークンが要る（[公式の説明](https://visgl.github.io/react-map-gl/docs/get-started/mapbox-tokens)） | ライブラリには要らない。配信元の決まりによる |
+| 地図のデータと提供元 | 既定は Geolonia が配信する Geolonia Maps の地図。`style` にスタイルの URL を渡せば、ほかの配信元の地図も使える | 地図のスタイルで指定した配信元 | Google の地図 | Mapbox の地図（`mapbox://` で始まるスタイル）や、スタイルで指定したほかの配信元 | タイルの URL で指定した配信元 |
+| API キー | Geolonia Maps の地図を使うときは、Geolonia Maps の API キーが要る | ライブラリには要らない。配信元の決まりによる | Google Maps Platform の API キーが要る（[公式の説明](https://visgl.github.io/react-google-maps/docs/get-started)） | Mapbox のアクセストークンが要る（[公式の説明](https://visgl.github.io/react-map-gl/docs/get-started/mapbox-tokens)） | ライブラリには要らない。配信元の決まりによる |
 | ライセンス（npm の記載） | [MIT](https://www.npmjs.com/package/@geolonia/maps-react) | [MIT](https://www.npmjs.com/package/@vis.gl/react-maplibre) | [MIT](https://www.npmjs.com/package/@vis.gl/react-google-maps) | [MIT](https://www.npmjs.com/package/@vis.gl/react-mapbox) | [Hippocratic-2.1](https://www.npmjs.com/package/react-leaflet) |
 | 対応する React（npm の `peerDependencies`） | `>=18` | `>=16.3.0` | `>=16.8.0`、`^19.0`、`^19.0.0-rc` のいずれか | `>=16.3.0` | `^19.0.0` |
 | TypeScript の型 | パッケージに含まれる | パッケージに含まれる | パッケージに含まれる | パッケージに含まれる | パッケージに含まれる。Leaflet の型は `@types/leaflet` を別に入れる（[公式の説明](https://react-leaflet.js.org/docs/start-installation/)） |
@@ -292,7 +292,7 @@ export default function App() {
 
 ### ほかのライブラリが向いている場合
 
-- Mapbox 以外の配信元の地図を使いたい場合。
+- Mapbox 以外の配信元の地図だけを使い、Mapbox の地図やサービスを使わない場合。
 - Google Maps JavaScript API や Leaflet の API で地図を扱いたい場合。
 - Mapbox のアクセストークンを発行せずに地図を出したい場合。
 
