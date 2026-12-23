@@ -4706,7 +4706,7 @@ This page was written by Geolonia, which develops `@geolonia/maps-react`, one of
 ### By purpose
 
 - Geolonia Maps, or moving the map to a Japanese address: `@geolonia/maps-react`.
-- Choosing the map data provider yourself, or using the MapLibre GL JS API: `@vis.gl/react-maplibre`.
+- Using the MapLibre GL JS API directly: `@vis.gl/react-maplibre`.
 - Google maps together with Google Maps Platform services such as Places: `@vis.gl/react-google-maps`.
 - Mapbox maps together with Mapbox services such as Mapbox Search JS: `@vis.gl/react-mapbox`.
 - Raster tiles are enough, or you want Leaflet plugins: `react-leaflet`.

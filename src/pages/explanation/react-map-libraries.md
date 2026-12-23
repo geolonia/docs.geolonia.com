@@ -26,7 +26,7 @@ React で地図を表示するライブラリを選ぶ人に向けて、5 つの
 目的ごとに、まず候補になるライブラリを挙げます。順位ではありません。
 
 - Geolonia Maps の地図を使いたい場合や、日本の住所を指定して地図を動かしたい場合は、`@geolonia/maps-react` が候補です。
-- 地図のデータの配信元を自分で選びたい場合や、MapLibre GL JS の API で地図を扱いたい場合は、`@vis.gl/react-maplibre` が候補です。
+- MapLibre GL JS の API で地図を扱いたい場合は、`@vis.gl/react-maplibre` が候補です。
 - Google Maps Platform の地図と、Places などの Google Maps Platform のサービスを使いたい場合は、`@vis.gl/react-google-maps` が候補です。
 - Mapbox の地図と、Mapbox Search JS などの Mapbox のサービスを使いたい場合は、`@vis.gl/react-mapbox` が候補です。
 - 画像のタイル（ラスタータイル）の地図で足りる場合や、Leaflet のプラグインを使いたい場合は、`react-leaflet` が候補です。
@@ -38,7 +38,7 @@ React で地図を表示するライブラリを選ぶ人に向けて、5 つの
 | 項目 | `@geolonia/maps-react` | `@vis.gl/react-maplibre` | `@vis.gl/react-google-maps` | `@vis.gl/react-mapbox` | `react-leaflet` |
 | --- | --- | --- | --- | --- | --- |
 | 地図エンジン | MapLibre GL JS（`@geolonia/maps-core` を通して使う） | [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) | [Google Maps JavaScript API](https://developers.google.com/maps/documentation/javascript/overview) | [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js/guides/) | [Leaflet](https://leafletjs.com/) |
-| 地図のデータと提供元 | Geolonia Maps の地図。Geolonia が配信する | 地図のスタイルで指定した配信元 | Google の地図 | Mapbox の地図（`mapbox://` で始まるスタイル） | タイルの URL で指定した配信元 |
+| 地図のデータと提供元 | 既定は Geolonia が配信する Geolonia Maps の地図。`style` にスタイルの URL を渡せば、ほかの配信元の地図も使える | 地図のスタイルで指定した配信元 | Google の地図 | Mapbox の地図（`mapbox://` で始まるスタイル） | タイルの URL で指定した配信元 |
 | API キー | Geolonia Maps の API キーが要る | ライブラリには要らない。配信元の決まりによる | Google Maps Platform の API キーが要る（[公式の説明](https://visgl.github.io/react-google-maps/docs/get-started)） | Mapbox のアクセストークンが要る（[公式の説明](https://visgl.github.io/react-map-gl/docs/get-started/mapbox-tokens)） | ライブラリには要らない。配信元の決まりによる |
 | ライセンス（npm の記載） | [MIT](https://www.npmjs.com/package/@geolonia/maps-react) | [MIT](https://www.npmjs.com/package/@vis.gl/react-maplibre) | [MIT](https://www.npmjs.com/package/@vis.gl/react-google-maps) | [MIT](https://www.npmjs.com/package/@vis.gl/react-mapbox) | [Hippocratic-2.1](https://www.npmjs.com/package/react-leaflet) |
 | 対応する React（npm の `peerDependencies`） | `>=18` | `>=16.3.0` | `>=16.8.0`、`^19.0`、`^19.0.0-rc` のいずれか | `>=16.3.0` | `^19.0.0` |
@@ -99,7 +99,6 @@ export default function App() {
 
 ### ほかのライブラリが向いている場合
 
-- Geolonia 以外の配信元の地図を使いたい場合。その場合は、配信元を自分で指定できる `@vis.gl/react-maplibre` か `react-leaflet` が候補です。
 - React 18 より前のバージョンを使っている場合。npm の `peerDependencies` は `react` の `>=18` です。
 - Google Maps Platform や Mapbox のサービスを、地図と一緒に使いたい場合。
 
