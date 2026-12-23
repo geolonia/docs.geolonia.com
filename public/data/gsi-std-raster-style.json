@@ -1,0 +1,16 @@
+{
+  "version": 8,
+  "sources": {
+    "gsi-std": {
+      "type": "raster",
+      "tiles": ["https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png"],
+      "tileSize": 256,
+      "minzoom": 0,
+      "maxzoom": 18,
+      "attribution": "<a href=\"https://maps.gsi.go.jp/development/ichiran.html\" target=\"_blank\">地理院タイル</a>"
+    }
+  },
+  "layers": [
+    { "id": "gsi-std", "type": "raster", "source": "gsi-std" }
+  ]
+}
