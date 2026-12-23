@@ -19,12 +19,13 @@ import {
   normalizeLatLng,
   parseLatLng,
 } from './format.mjs';
-import { createGeneration, exceedsMapLatitude, withTimeout } from './state.mjs';
+import { centerWasClamped, createGeneration, loadWithDeadline } from './state.mjs';
 
 const INITIAL = { lat: 35.681236, lng: 139.767125 }; // 東京駅
 const INITIAL_ZOOM = 15;
 const LOCATE_ZOOM = 17;
-// 地図の読み込みを待つ上限。maps-suite の whenReady() は失敗しても reject しないので、期限で打ち切る。
+// 地図の読み込みを待って「読み込めませんでした」と伝えるまでの時間。maps-suite の whenReady() は
+// 失敗しても reject しないため。読み込みそのものは打ち切らず、あとで読み込めたら通常の動作に戻す。
 const MAP_TIMEOUT_MS = 15000;
 const MAP_FAILED = '地図を読み込めませんでした。ページを読み込み直してください。';
 
@@ -113,13 +114,12 @@ if (root) {
     return { geolonia, maplibregl, gl };
   };
 
-  const ready = withTimeout(loadMap(), MAP_TIMEOUT_MS, 'map load timeout');
-
   // 地点を選ぶ操作の世代。どの操作も始めるときに進め、待ちから戻ったら照合して、古ければ捨てる。
   // これで、遅れて届いた住所の検索結果や現在地が、後から行った操作を上書きしない。
   const gen = createGeneration();
 
-  ready.then(({ maplibregl, gl }) => {
+  // 地図が読み込めたら、マーカーと操作の受け口を付ける。期限を過ぎてから読み込めた場合も同じ。
+  const setup = ({ maplibregl, gl }) => {
     const marker = new maplibregl.Marker({ draggable: true }).setLngLat(gl.getCenter()).addTo(gl);
 
     // 拡大と縮小は地図の中心を軸にする。既定のようにカーソルや指の位置を軸にすると、
@@ -160,19 +160,33 @@ if (root) {
     marker.on('dragend', () => {
       gl.easeTo({ center: marker.getLngLat() });
     });
-  }).catch((error) => {
-    console.error(error);
-    say(MAP_FAILED);
-  });
+  };
 
-  // 地図を待つ。読み込めなかったときは失敗の案内に戻して null を返す。
-  const waitMap = async () => {
-    try {
-      return await ready;
-    } catch {
+  // setup を済ませてから値を渡すので、地図を受け取った操作は、マーカーと値が連動した状態で動かせる。
+  const load = loadWithDeadline(
+    loadMap().then((loaded) => {
+      setup(loaded);
+      return loaded;
+    }),
+    MAP_TIMEOUT_MS,
+  );
+  load.timedOut.then(() => say(MAP_FAILED));
+  load.loaded.then(
+    () => {
+      // 期限を過ぎてから読み込めたときは、「読み込めませんでした」の案内を消す
+      if (status.textContent === MAP_FAILED) say('');
+    },
+    (error) => {
+      console.error(error);
       say(MAP_FAILED);
-      return null;
-    }
+    },
+  );
+
+  // 地図を待つ。読み込めていないとき（失敗、または期限を過ぎてまだ読み込み中）は、案内を出して null を返す。
+  const waitMap = async () => {
+    const loaded = await load.wait();
+    if (!loaded) say(MAP_FAILED);
+    return loaded;
   };
 
   // 住所で探す。/howto/address-search/ の suite タブと同じ maps-suite の Geocoder を使う。
@@ -211,20 +225,21 @@ if (root) {
   // 緯度経度を入力する。「緯度, 経度」の順だけを読む。
   coordForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const token = gen.next();
     const p = parseLatLng(coordForm.elements.namedItem('coord').value);
     if (!p) {
       say('「35.681236, 139.767125」のように、緯度、経度の順に数を 2 つ入力してください。緯度は -90〜90、経度は -180〜180 です。');
       return;
     }
+    const token = gen.next();
     const loaded = await waitMap();
     if (!loaded || !gen.isCurrent(token)) return;
-    loaded.gl.jumpTo({ center: [p.lng, p.lat] });
-    // 地図（Web メルカトル）は、緯度がおよそ ±85.05 度より極に近い地点を中心に置けない。
-    // 地図は端で止まるので、表示される値が入力と違うことを伝える。
+    const { gl } = loaded;
+    gl.jumpTo({ center: [p.lng, p.lat] });
+    // 地図は、極に近い緯度や、縮小した状態で地図の外が見えてしまう緯度を中心に置かず、
+    // 置ける範囲の端で止める。そのときは、表示される値が入力と違うことを伝える。
     say(
-      exceedsMapLatitude(p.lat)
-        ? '地図の中心に置ける緯度はおよそ -85.05〜85.05 度なので、その範囲の端に移動しました。表示している値は、入力した緯度とは違います。'
+      centerWasClamped(p.lat, gl.getCenter().lat)
+        ? '入力した緯度は地図の中心に置けないので、置ける範囲の端に移動しました。表示している値は、入力した緯度とは違います。'
         : '入力した緯度経度に移動しました。',
     );
   });
