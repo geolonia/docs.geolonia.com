@@ -3286,7 +3286,7 @@ The source data and the covered area change with the zoom level. The official li
 <script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
 ```
 
-`data-raster-tiles` works in embed 6.1.0 or later and lays one layer under the map labels. The examples show the photo only at zoom 14 to 18, where the source is the seamless photo. Depending on the zoom level and the place, the official list gives additional attribution; check the notes for the zoom levels and places you show and add what they require.
+`data-raster-tiles` works in embed 6.1.0 or later and lays one layer under the map labels. The examples use the tiles at zoom 14 to 18, where the source is the seamless photo. Depending on the zoom level and the place, the official list gives additional attribution; check the notes for the zoom levels and places you show and add what they require.
 
 ### maps-suite
 
@@ -3332,7 +3332,7 @@ impl.addLayer({ id: "gsi-photo", type: "raster", source: "gsi-photo" }, firstSym
 
 ### Opacity and zoom range
 
-Opacity is a number from 0 to 1 (default 1). Below the minimum zoom no tiles are loaded; above the maximum the last tiles are stretched.
+Opacity is a number from 0 to 1 (default 1). Tiles outside the zoom range are not requested; above the maximum the last tiles are stretched.
 
 | Library | Opacity | Zoom range |
 |---|---|---|
@@ -3344,7 +3344,7 @@ Opacity is a number from 0 to 1 (default 1). Below the minimum zoom no tiles are
 
 This is not an interpretation of the terms. The official list and the GSI content terms of use (https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html) are the authority; check them before use. The official list says:
 
-- When a website, software or app loads the tiles in real time, they can be used without an application, with attribution only.
+- For basic survey results and the tiles usable with attribution only, the list says that a website, software or app loading them in real time can use them without an application, with attribution only. For the other tiles, check each tile's notes and the terms.
 - The attribution should say 「国土地理院」 or 「地理院タイル」 and link to the list page, https://maps.gsi.go.jp/development/ichiran.html.
 - Some tiles need an additional, tile-specific attribution, given in the notes (備考) of each tile.
 - Tiles made by other organisations may fall under those organisations' terms.
