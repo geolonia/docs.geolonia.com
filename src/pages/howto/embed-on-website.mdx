@@ -70,7 +70,7 @@ import LiveCode from '../../components/LiveCode.astro'
 自分のドメイン（`https://example.com` など）で公開するページでは、デモキーのままでは地図が表示されません。次の手順で API キー（地図を使うサイトを Geolonia が見分けるための文字列）を発行し、コードに書きます。
 
 1. [Geolonia のダッシュボード](https://app.geolonia.com/)にログインし、新しい API キーを作ります。
-2. API キーに、地図を表示するページの URL を登録します（例: `https://example.com`）。`http://` と `https://` は別の値として扱われ、`www.example.com` と `example.com` も別の値になります。
+2. API キーに、地図を表示するサイトの URL を登録します（例: `https://example.com`）。ページのパス（`/access/` など）は含めません。`http://` と `https://` は別の値として扱われ、`www.example.com` と `example.com` も別の値になります。
 3. コードの `YOUR-API-KEY` を、発行した API キーに置き換えます。ほかの部分は変えません。
 
 手順の詳細は [embed の Step 5: API キーの設定と本番公開](/tutorials/embed/publish/)にあります。発行した API キーは登録した URL のほかに、デモキーが使える環境でも地図を表示します。
@@ -113,7 +113,7 @@ iframe の枠の中に読み込むページを Geolonia Maps で作る場合も�
 
 <Callout kind="warning" title="地図が表示されないとき">
 - 地図が何も表示されない → 地図の高さが 0 になっていないか確認してください。embed は地図の高さを自動では決めません。CSS で `.geolonia` に `height` を書いていないと、地図は表示されません。
-- 自分のドメインで公開したら地図が表示されない → コードの `YOUR-API-KEY` を、発行した API キーに置き換えたか確認してください。API キーに登録した URL と、公開したページの URL の一致も確認してください。`http://` と `https://` の違いや、`www.` の有無の違いだけでも、別の URL として扱われます。
+- 自分のドメインで公開したら地図が表示されない → コードの `YOUR-API-KEY` を、発行した API キーに置き換えたか確認してください。API キーに登録した URL と、公開したサイトの URL の一致も確認してください。`http://` と `https://` の違いや、`www.` の有無の違いだけでも、別の URL として扱われます。
 - サイトの作成サービスで地図が表示されない → ホームページを作るサービスによっては、ページに `<script>` タグを書けなかったり、書いても取り除かれたりします。その場合、このページのコードでは地図を表示できません。`<script>` タグや `<iframe>` タグを書けるかどうかは、使っているサービスの説明を確認してください。
 - 地図は出るが、店の場所に移動しない → 2 つ目の `<script>`（`plugins/address.js`）が embed の `<script>` より後にあるか、住所の書き方が正しいかを確認してください。
 - 保存した HTML ファイルを開いても地図が出ない → HTML ファイルをダブルクリックで開いた状態は、デモキーが使える環境に含まれません。手元で確かめる方法は [embed の Step 0](/tutorials/embed/first-map/#ブラウザで開く) にあります。
