@@ -2514,7 +2514,7 @@ Adding `cluster` to `Source` makes maplibre build the clusters. You decide the d
 
 **When it does not work**
 
-- Nothing clusters in embed: check that `data-cluster` is not set to a value other than `"on"`, such as `"off"` or `"true"`. Points are clustered when the attribute is left out or set to `"on"`.
+- Nothing clusters in embed: check that `data-cluster` is not set to a value other than `"on"`, such as `"off"` or `"true"`.
 - Nothing appears: check the `data-geojson` path. The file must exist on the server and be reachable.
 
 ---
