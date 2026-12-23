@@ -4054,7 +4054,7 @@ With many map APIs, the provider serves the tiles and the style and also provide
 
 ### What you need to start
 
-Most map APIs ask you to issue an **API key**, a string the provider uses to tell whose map it is. It is written in the code and sent to the provider. Because anyone can read the key in the page source, the key alone cannot stop others from reusing it, so a common mechanism is to register the URLs where the key may be used and refuse other URLs. In Geolonia Maps, you issue a key in the dashboard and register the URLs of the sites that show the map (https://docs.geolonia.com/tutorials/embed/publish/). Before issuing a key, the demo key `YOUR-API-KEY` renders maps on environments such as `localhost` opened over `http://` with a port number (for example `http://localhost:8000`), GitHub Pages and CodePen (https://docs.geolonia.com/explanation/free-referers/).
+Most map APIs ask you to issue an **API key**, a string the provider uses to tell whose map it is. It is written in the code and sent to the provider. Because anyone can read the key in the page source, the key alone cannot stop others from reusing it, so a common mechanism is to register the URLs where the key may be used and refuse other URLs. In Geolonia Maps, you issue a key in the dashboard and register the URLs of the sites that show the map (https://docs.geolonia.com/tutorials/embed/publish/). Before issuing a key, the demo key `YOUR-API-KEY` renders maps only on allowed environments, such as a local test server, GitHub Pages and CodePen; see https://docs.geolonia.com/explanation/free-referers/ for the exact environments and conditions.
 
 ### How the price is decided
 
