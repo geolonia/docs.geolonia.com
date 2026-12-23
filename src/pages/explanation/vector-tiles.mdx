@@ -176,7 +176,7 @@ Geolonia Maps の地図を使うだけなら、ベクトルタイルを自分で
 地図が表示されるまでには、次の 3 つが関わっています。
 
 1. ライブラリ（embed、maps-suite、maps-react）が、スタイルの JSON を読み込みます。
-2. スタイルの `sources` には、タイルの配信元が書いてあります。`geolonia/basic-v2` では、`https://osm.v2.tiles.geolonia.com/tiles.json` という TileJSON の URL です。[TileJSON](https://github.com/mapbox/tilejson-spec) は、タイルの URL のひな形（`{z}/{x}/{y}` を含む URL）や、配信しているズームの範囲、タイルの中のレイヤー名の一覧を書いた JSON です。
+2. スタイルの `sources` には、タイルの配信元が書いてあります。`geolonia/basic-v2` では、Geolonia のタイルの TileJSON の URL が書いてあります。[TileJSON](https://github.com/mapbox/tilejson-spec) は、タイルの URL のひな形（`{z}/{x}/{y}` を含む URL）や、配信しているズームの範囲、タイルの中のレイヤー名の一覧を書いた JSON です。
 3. ライブラリは画面に見えている範囲のタイルをひな形の URL から取得し、スタイルの `layers` の規則に従って描きます。
 
 スタイルの役割と中身は[地図のスタイルとは](/explanation/map-style/)で説明しています。
@@ -216,8 +216,8 @@ GeoJSON は、ブラウザがファイルを丸ごと取得してから地図に
 
 ## 自分のタイルを表示する
 
-作ったタイルを Geolonia Maps の地図に重ねる手順は、[独自のデータソース（ベクトルタイル等）を追加するには](/howto/custom-source/)で説明しています。ベクトルタイルを重ねるときは、スタイルのレイヤーの `source-layer` の値は、タイルの中のレイヤー名と同じ綴りで書いてください。名前が合っていないと、エラーは出ず、地図には何も表示されません。
+作ったタイルを Geolonia Maps の地図に重ねる手順は、[独自のデータソース（ベクトルタイル等）を追加するには](/howto/custom-source/)で説明しています。ベクトルタイルを重ねるときは、スタイルのレイヤーの `source-layer` の値は、タイルの中のレイヤー名と同じ綴りで書いてください。名前が合っていないと、そのレイヤーは地図に表示されません。
 
 <Callout kind="info" title="タイルの中のレイヤー名を調べるには">
-MBTiles と PMTiles のファイルは、メタデータの `vector_layers` にレイヤー名の一覧を持っています。どちらの仕様でも、ベクトルタイルを収めたファイルには必須の項目です。TileJSON で配信されているタイルは、TileJSON の `vector_layers` で確かめられます。
+MBTiles は `metadata` テーブルの `json` 行に、PMTiles は JSON のメタデータに、`vector_layers` としてレイヤー名の一覧を持っています。どちらの仕様でも、ベクトルタイルを収めたファイルには必須の項目です。TileJSON で配信されているタイルは、TileJSON の `vector_layers` で確かめられます。
 </Callout>

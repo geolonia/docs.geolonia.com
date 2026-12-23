@@ -4042,7 +4042,7 @@ A web map cuts the map of the whole world into square pieces called tiles. The b
 - **Raster tiles** are finished images (PNG, JPEG and so on). Colours and label text are drawn into the image before it is served.
 - **Vector tiles** are data: points, lines and polygons with information such as "road", "building" or "named Tokyo Station". The browser draws them following the style.
 
-The page shows `geolonia/basic-v2` (vector) and the GSI standard map tiles (raster) side by side around Tokyo Station. Zooming beyond the finest raster tiles stretches the image and blurs text; on the vector map text stays sharp. Rotating the map turns raster text along with the image, while vector labels stay upright.
+The page shows `geolonia/basic-v2` (vector) and the GSI standard map tiles (raster) side by side around Tokyo Station. Zooming beyond the finest raster tiles stretches the image and blurs text; on the vector map text stays sharp. Rotating the map turns raster text along with the image, while the vector map keeps place names readable.
 
 ### What vector tiles make possible
 
@@ -4053,7 +4053,7 @@ The page shows `geolonia/basic-v2` (vector) and the GSI standard map tiles (rast
 
 ### When raster tiles fit
 
-Data that is an image to begin with, such as aerial and satellite imagery, and maps that publishers serve as image tiles, such as hazard maps, are served as raster tiles. They can be laid over a vector tile map (see Add a Custom Data Source and Overlay a Hazard Map). Using Geolonia Maps does not require preparing vector tiles yourself.
+Data that is an image to begin with, such as aerial and satellite imagery, and maps that publishers serve as image tiles, such as hazard maps, are served as raster tiles. They can be laid over a vector tile map (see Add a Custom Data Source). Using Geolonia Maps does not require preparing vector tiles yourself.
 
 ### Inside a tile: layers, features and attributes
 
@@ -4065,7 +4065,7 @@ In a style, each entry of `layers` names the tile source with `source` and the l
 
 ### Tiles, style and library
 
-The library (embed, maps-suite or maps-react) loads the style JSON. Its `sources` point at the tiles; in `geolonia/basic-v2` that is the TileJSON at `https://osm.v2.tiles.geolonia.com/tiles.json`. TileJSON (https://github.com/mapbox/tilejson-spec) lists the tile URL template, the zoom range and the layer names. The library fetches the tiles in view and draws them following the style `layers`. See What a Map Style Is.
+The library (embed, maps-suite or maps-react) loads the style JSON. Its `sources` point at the tiles; in `geolonia/basic-v2` that is the TileJSON of the Geolonia tiles. TileJSON (https://github.com/mapbox/tilejson-spec) lists the tile URL template, the zoom range and the layer names. The library fetches the tiles in view and draws them following the style `layers`. See What a Map Style Is.
 
 ### MBTiles and PMTiles
 
@@ -4085,7 +4085,7 @@ GeoJSON is fetched whole before it is drawn: easy to prepare and to replace from
 
 ### Showing your own tiles
 
-See Add a Custom Data Source (Vector Tiles and More). Write the tile layer name exactly in `source-layer`; a wrong name shows nothing and raises no error. MBTiles and PMTiles files list the layer names in `vector_layers` in their metadata, required by both specifications for vector tiles; tiles served with TileJSON list them in its `vector_layers`.
+See Add a Custom Data Source (Vector Tiles and More). Write the tile layer name exactly in `source-layer`; a wrong name shows nothing for that layer. MBTiles lists the layer names in `vector_layers` inside the `json` row of its `metadata` table, and PMTiles in `vector_layers` in its JSON metadata. Both specifications require it for vector tiles. Tiles served with TileJSON list them in its `vector_layers`.
 
 ---
 
