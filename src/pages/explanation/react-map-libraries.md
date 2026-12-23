@@ -88,7 +88,7 @@ export default function App() {
 }
 ```
 
-`Marker` の子要素が、マーカーをクリックしたときに開くポップアップの中身になります。`setWorkerUrl` の 2 行は MapLibre GL JS 6 をバンドラーと使うときに要る設定で、上のコードは Vite の書き方です（[Step 0: 地図を表示する](/tutorials/maps-react/first-map/)）。このコードは Vite でビルドし、ブラウザで地図とポップアップが表示されることを確かめました。`YOUR-API-KEY` はデモ用のキーで、使える環境は `localhost` などに限られます（[デモキーで無料で試せる環境](/explanation/free-referers/)）。
+`Marker` の子要素が、マーカーをクリックしたときに開くポップアップの中身になります。`setWorkerUrl` の 2 行は MapLibre GL JS 6 をバンドラーと使うときに要る設定で、上のコードは Vite の書き方です（[Step 0: 地図を表示する](/tutorials/maps-react/first-map/)）。このコードは Vite でビルドし、ブラウザで地図とポップアップが表示されることを確かめました。`YOUR-API-KEY` はデモ用のキーです。地図が表示されるのは、`http://localhost:5173` のように `http://` で始まり、80 番以外のポート番号が付いた URL など、許可された環境に限られます（[デモキーで無料で試せる環境](/explanation/free-referers/)）。
 
 ### 向いている場合
 
