@@ -3230,18 +3230,22 @@ The source data and the covered area change with the zoom level. The official li
 ### embed
 
 ```html
+<style>
+  .geolonia { width: 100%; height: 100vh; }
+</style>
+
 <div class="geolonia"
      data-lat="35.6812" data-lng="139.7671" data-zoom="14"
      data-marker="off"
      data-raster-tiles="https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg"
      data-raster-tiles-attribution='<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'
-     data-raster-tiles-min-zoom="2"
+     data-raster-tiles-min-zoom="14"
      data-raster-tiles-max-zoom="18"></div>
 
 <script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
 ```
 
-`data-raster-tiles` works in embed 6.1.0 or later and lays one layer under the map labels.
+`data-raster-tiles` works in embed 6.1.0 or later and lays one layer under the map labels. The examples show the photo only at zoom 14 to 18, where the source is the seamless photo; other zoom levels use other source data, and the official list gives additional attribution for them.
 
 ### maps-suite
 
@@ -3255,7 +3259,7 @@ impl.addSource("gsi-photo", {
   type: "raster",
   tiles: ["https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg"],
   tileSize: 256,
-  minzoom: 2,
+  minzoom: 14,
   maxzoom: 18,
   attribution:
     '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>',
@@ -3278,7 +3282,7 @@ impl.addLayer({ id: "gsi-photo", type: "raster", source: "gsi-photo" }, firstSym
     url: "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
     attribution:
       '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>',
-    minZoom: 2,
+    minZoom: 14,
     maxZoom: 18,
   }}
 />

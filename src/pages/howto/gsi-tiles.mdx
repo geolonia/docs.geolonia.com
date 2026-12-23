@@ -48,7 +48,7 @@ import LiveCode from '../../components/LiveCode.astro'
      data-marker="off"
      data-raster-tiles="https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg"
      data-raster-tiles-attribution='<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'
-     data-raster-tiles-min-zoom="2"
+     data-raster-tiles-min-zoom="14"
      data-raster-tiles-max-zoom="18"></div>
 
 <script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
@@ -59,6 +59,8 @@ import LiveCode from '../../components/LiveCode.astro'
 - `data-raster-tiles`：タイルのテンプレート URL。重ねられるのは 1 枚です。
 - `data-raster-tiles-attribution`：出典。リンク（`<a>`）を書けます。値に `"` を含むので、属性値は `'` で囲みます。
 - `data-raster-tiles-min-zoom` / `data-raster-tiles-max-zoom`：配信されているズームの範囲（[不透明度とズームの範囲](#不透明度とズームの範囲)）。
+
+この例では、全国最新写真（シームレス）が配信されているズーム 14〜18 だけで写真を表示します。ほかのズームの写真は元のデータが違い、一覧の備考に追加の出典が書かれています。使う場合は、一覧の備考を確かめて出典に足してください。
 
 </Lens>
 
@@ -85,7 +87,7 @@ impl.addSource("gsi-photo", {
   type: "raster",
   tiles: ["https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg"],
   tileSize: 256,
-  minzoom: 2,
+  minzoom: 14,
   maxzoom: 18,
   attribution:
     '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>',
@@ -128,7 +130,7 @@ createRoot(document.getElementById("root")).render(
       url: "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
       attribution:
         '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>',
-      minZoom: 2,
+      minZoom: 14,
       maxZoom: 18,
     }}
   />,
@@ -214,7 +216,7 @@ maps-suite と maps-react では、`style` に `"geolonia/gsi"` を渡します�
 <Callout kind="warning" title="うまくいかないとき">
 - 何も出ない → テンプレート URL をブラウザで直接開いて確かめてください。`{z}/{x}/{y}` に実際の数（例: `16/58211/25806`）を入れて、画像が返るかを見ます。地理院タイルは、タイルが無いところでは 404 を返します。
 - ズームすると写真が粗くなる → 最大ズームを超えたぶんは、最後のタイルを引き伸ばして表示しています。写真の最大ズームは 18 です。
-- ズーム 15 以上で、写真の上に白い建物が描かれる → 標準のスタイル（`geolonia/basic-v2`）では、建物のレイヤが最初の symbol レイヤより上にあります。タイルは最初の symbol レイヤの下に入るので、建物はタイルの上に描かれます。
+- ズーム 15 以上で、写真の上に薄い灰色の建物が描かれる → 標準のスタイル（`geolonia/basic-v2`）では、建物のレイヤが最初の symbol レイヤより上にあります。タイルは最初の symbol レイヤの下に入るので、建物はタイルの上に描かれます。
 - ラベルが見えない → maps-suite でラベルの下に入れていません。`addLayer` の第 2 引数に、最初の symbol レイヤの ID を渡してください。
 - 出典が出ない → maps-suite では、`attribution` はソースに書きます。レイヤに書いても出ません。
 </Callout>
