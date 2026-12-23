@@ -162,6 +162,7 @@ const EXPLANATION_PAGES: [string, string][] = [
   ['embed-migration/v1-to-v5', 'Embed v1 から v5 に移る'],
   ['embed-migration/v1-to-v6', 'Embed v1 から v6 に移る'],
   ['openstreetmap', 'OpenStreetMap の地図を商用のサイトで使うには'],
+  ['react-map-libraries', 'React の地図ライブラリの選び方'],
   ['usage-rules', '利用のルール'],
   ['faq', 'よくある質問'],
 ];
