@@ -97,6 +97,8 @@ if (root) {
     });
   }
 
+  // 読み込めた地図。慣性で動いている途中の移動を、新しい操作の前に止めるために持つ
+  let liveMap = null;
   const loadMap = async () => {
     const [{ geolonia }, maplibregl] = await Promise.all([
       import('@geolonia/maps-suite'),
@@ -111,6 +113,7 @@ if (root) {
     });
     await map.whenReady();
     const gl = map.getGeoloniaMap();
+    liveMap = gl;
     return { geolonia, maplibregl, gl };
   };
 
@@ -205,6 +208,8 @@ if (root) {
   // 住所で探す。/howto/address-search/ の suite タブと同じ maps-suite の Geocoder を使う。
   addressForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    // 慣性で動いている途中だと、その move が新しい操作を古い世代にしてしまう
+    liveMap?.stop();
     const token = gen.next();
     const address = addressForm.elements.namedItem('address').value.trim();
     say('検索しています…');
@@ -243,6 +248,7 @@ if (root) {
       say('「35.681236, 139.767125」のように、緯度、経度の順に数を 2 つ入力してください。緯度は -90〜90、経度は -180〜180 です。');
       return;
     }
+    liveMap?.stop();
     const token = gen.next();
     const loaded = await waitMap();
     if (!loaded || !gen.isCurrent(token)) return;
@@ -259,6 +265,8 @@ if (root) {
 
   // 現在地を使う。位置情報はボタンを押したときだけ求める。
   locateButton.addEventListener('click', () => {
+    // 慣性で動いている途中だと、その move が新しい操作を古い世代にしてしまう
+    liveMap?.stop();
     const token = gen.next();
     if (!('geolocation' in navigator)) {
       say('このブラウザでは現在地を取得できません。');
