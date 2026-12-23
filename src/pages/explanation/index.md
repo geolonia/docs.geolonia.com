@@ -29,6 +29,10 @@ quadrant: Diátaxis / 学習 × 認知
 
 地図の見た目を決めているのがスタイルです。データと見た目が分かれているので、同じデータから明るい地図も暗い地図も作れます。仕組みは [地図のスタイルとは](/explanation/map-style/)、Geolonia が提供しているスタイルは [Geolonia Maps のスタイル一覧](/explanation/styles/) を参照してください。
 
+## 地図のズームレベルとは
+
+embed の `data-zoom` や maps-suite と maps-react の `zoom` に書く数値です。1 大きくすると地図が縦横 2 倍に拡大されます。ズームレベルごとに画面に入る範囲、縮尺との違い、用途に合った値の選び方は [地図のズームレベルとは](/explanation/zoom-level/) を参照してください。
+
 ## GeoJSON とは
 
 地理データ（地図上の場所や形と、その場所に関する情報）を JSON で書くためのファイル形式です。embed、maps-suite、maps-react のどれでも、地図にデータを重ねるときに使います。構造と座標を書く順序、ファイルの開き方は [GeoJSON とは](/explanation/geojson/) を参照してください。

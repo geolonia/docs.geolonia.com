@@ -147,6 +147,7 @@ const HOWTO_GROUPS: { label: string; slugs: [string, string][] }[] = [
 const EXPLANATION_PAGES: [string, string][] = [
   ['map-style', '地図のスタイルとは'],
   ['styles', 'Geolonia Maps のスタイル一覧'],
+  ['zoom-level', '地図のズームレベルとは'],
   ['geojson', 'GeoJSON とは'],
   ['simplestyle', 'SimpleStyle とは'],
   ['marker-symbol', 'marker-symbol で使えるアイコン'],
