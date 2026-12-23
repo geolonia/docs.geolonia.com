@@ -32,3 +32,14 @@
 # 「出すな」ではないため、他所からリンクされた場合に備えて noindex も要る。
 /demos/*
   X-Robots-Tag: noindex
+
+# /_astro/ には、Astro と Vite がビルドで出す JavaScript、CSS、画像などが入る。
+# ファイル名に中身のハッシュが入っていて、中身が変われば名前も変わるので、
+# 同じ URL の中身は変わらない。そのため 1 年キャッシュし、確かめ直しもさせない。
+# これを書かないと、Workers の静的アセットの既定は max-age=0, must-revalidate で、
+# ページを開くたびにすべてのファイルをサーバーへ確かめ直す。
+#
+# ハッシュの入らないファイル（public/ に置いたもの）を /_astro/ に置かないこと。
+# 中身を変えても、訪れたことのある人には 1 年間古いものが出る。
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
