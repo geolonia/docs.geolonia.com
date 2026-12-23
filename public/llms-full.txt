@@ -153,7 +153,7 @@ Every embed setting is written as a **`data-*` attribute** on the `div`. Place i
      data-lat="35.658581" data-lng="139.745438" data-zoom="16"></div>
 ```
 
-- **`data-lat` / `data-lng`**: latitude and longitude of the map centre. The values above are Tokyo Tower. You can get coordinates for your own place by right-clicking in Google Maps.
+- **`data-lat` / `data-lng`**: latitude and longitude of the map centre. The values above are Tokyo Tower. The tool at https://docs.geolonia.com/explanation/latlng/ finds the latitude and longitude of any place and copies them as `data-lat` and `data-lng`.
 - **`data-zoom`**: zoom level. Larger numbers mean closer. As a rule of thumb, **11** shows a whole city, **14** a district, and **16** individual buildings.
 
 ### Specifying the place by address
@@ -532,7 +532,7 @@ const map = new geolonia.maps.Map(document.getElementById("map"), {
 });
 ```
 
-- **`center`**: the map centre, passed as a `{ lat, lng }` object. The values above are Tokyo Tower.
+- **`center`**: the map centre, passed as a `{ lat, lng }` object. The values above are Tokyo Tower. The tool at https://docs.geolonia.com/explanation/latlng/ copies the coordinates of any place in this form.
 - **`zoom`**: zoom level. As a rule of thumb, **11** shows a whole city, **14** a district, and **16** individual buildings.
 
 You can also move the map after creating it: `map.setCenter({ lat, lng })` to move, `map.panTo({ lat, lng })` for an animated move, and `map.setZoom(14)` to change the zoom.
@@ -919,7 +919,7 @@ Every maps-react setting is written as a **prop** on the `Map` component. Place 
 />
 ```
 
-- **`center`**: the coordinates of the map centre, in **`[longitude, latitude]` order**. The values above are Tokyo Tower. Google Maps shows coordinates as "latitude, longitude", so swap them before use.
+- **`center`**: the coordinates of the map centre, in **`[longitude, latitude]` order**. The values above are Tokyo Tower. The tool at https://docs.geolonia.com/explanation/latlng/ copies the coordinates of any place in `[longitude, latitude]` order. Swap values written as "latitude, longitude" before use.
 - **`zoom`**: zoom level. **11** shows a whole city, **14** a district, **16** individual buildings.
 
 ### Specifying the place by address
@@ -4131,7 +4131,7 @@ The page has a tool: pick a point by dragging the map (or the marker), clicking 
 - Decimal places near latitude 35: 1 place is about 11 km (latitude) / 9.1 km (longitude), 3 places about 110 m / 91 m, 5 places about 1.1 m / 0.91 m, 6 places about 11 cm / 9.1 cm. 6 places are enough for the position of a building.
 - Degrees-minutes-seconds: decimal = degrees + minutes / 60 + seconds / 3600. `35°40′52.45″` is `35.681236`.
 - Datum: Japan's survey standard moved from the Tokyo Datum (日本測地系) to the world geodetic system in April 2002. The same point expressed in the world system changes by about -12″ in longitude and +12″ in latitude near Tokyo, about 450 m to the north-west, and the amount differs by region (Geospatial Information Authority of Japan, https://www.gsi.go.jp/LAW/G2000-g2000-h3.htm). Old Tokyo Datum values plotted as-is appear several hundred metres off. Convert them with GSI's TKY2JGD (https://www.gsi.go.jp/sokuchikijun/tky2jgd.html).
-- A value found from an address can be the representative point of a town block area, municipality or prefecture rather than the building. Finding an address from a latitude and longitude is not supported, so the tool shows no address for a dragged point.
+- A value found from an address can be the representative point of a town block area, municipality or prefecture rather than the building. This address search (the maps-suite `Geocoder`) cannot find an address from a latitude and longitude, so the tool shows no address for a dragged point.
 
 ---
 

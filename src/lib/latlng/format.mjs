@@ -104,7 +104,7 @@ const dmsText = (value, [pos, neg]) => {
   return `${negative ? neg : pos} ${deg}°${min}′${sec}″`;
 };
 
-/** `北緯 35°40′52.45″ 東経 139°46′2.65″`（度分秒） */
+/** `北緯 35°40′52.45″ 東経 139°46′1.65″`（度分秒） */
 export const formatDms = (p) => {
   const { lat, lng } = normalizeLatLng(p);
   return `${dmsText(lat, ['北緯', '南緯'])} ${dmsText(lng, ['東経', '西経'])}`;
