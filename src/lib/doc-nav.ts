@@ -123,6 +123,7 @@ const HOWTO_GROUPS: { label: string; slugs: [string, string][] }[] = [
       ['maps-core-access', '地図インスタンス（maps-core）に直接アクセスし、MapLibre GL JS の機能を利用するには'],
       ['region-select', '地方から都道府県を選ぶ地図を作るには'],
       ['custom-source', '独自のデータソース（ベクトルタイル等）を追加するには'],
+      ['gsi-tiles', '地理院タイルを地図に重ねるには'],
       ['overlay-hazardmap', 'ハザードマップを地図に重ねるには'],
       ['address-search', '住所で検索してその場所の地図を表示するには'],
       ['web-component', 'JavaScript を使わずに HTML 属性のみで地図を設置するには（maps-suite）'],
@@ -162,6 +163,7 @@ const EXPLANATION_PAGES: [string, string][] = [
   ['embed-migration/v1-to-v5', 'Embed v1 から v5 に移る'],
   ['embed-migration/v1-to-v6', 'Embed v1 から v6 に移る'],
   ['openstreetmap', 'OpenStreetMap の地図を商用のサイトで使うには'],
+  ['react-map-libraries', 'React の地図ライブラリの選び方'],
   ['usage-rules', '利用のルール'],
   ['faq', 'よくある質問'],
 ];

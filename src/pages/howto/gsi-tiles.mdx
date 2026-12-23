@@ -1,0 +1,224 @@
+---
+layout: ../../layouts/DocLayout.astro
+title: 地理院タイルを地図に重ねるには
+description: 国土地理院が配信する地理院タイル（標準地図、淡色地図、写真、陰影起伏図）を、出典の表示つきで地図に重ねます。
+page: howto
+kicker: 高度な応用
+badge: howto
+---
+import Callout from '../../components/Callout.astro'
+import Lens from '../../components/Lens.astro'
+import LiveCode from '../../components/LiveCode.astro'
+
+地理院タイルは、国土地理院が地理院地図で使っている地図や写真を、`{z}/{x}/{y}` のタイル画像として配信しているものです。テンプレート URL をタイルソースとして渡せば、Geolonia Maps の地図に重ねられます。
+
+<Callout kind="warning" title="出典の表示が必要です">
+地理院タイルを使うときは出典を表示します。このページのコードは、どれも出典に[地理院タイル一覧](https://maps.gsi.go.jp/development/ichiran.html)へのリンクを入れています。決まりの要点は[利用の条件と出典の書き方](#利用の条件と出典の書き方)にまとめました。
+</Callout>
+
+## おもなタイル
+
+国土地理院の[地理院タイル一覧](https://maps.gsi.go.jp/development/ichiran.html)から、よく使われる 4 種類を抜き出しました。どれもタイル 1 枚は 256 ピクセル四方です。
+
+| タイル | テンプレート URL | 形式 | ズーム |
+|---|---|---|---|
+| 標準地図 | `https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png` | PNG | 2〜18 |
+| 淡色地図 | `https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png` | PNG | 2〜18 |
+| 写真（全国最新写真（シームレス）） | `https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg` | JPEG | 2〜18 |
+| 陰影起伏図 | `https://cyberjapandata.gsi.go.jp/xyz/hillshademap/{z}/{x}/{y}.png` | PNG | 2〜16 |
+
+同じタイルでも、ズームによって元のデータと提供範囲が変わります。たとえば写真は、ズーム 14〜18 が全国最新写真（シームレス）、9〜13 が全国ランドサットモザイク画像、2〜8 が世界衛星モザイク画像です。標準地図と淡色地図も、場所（日本とその周辺か、それ以外か）とズームによって元のデータが違います。一覧は更新されるので、タイルの種類、提供範囲、利用の条件は使う前に一覧で確かめてください。一覧に書かれている内容が正です。
+
+## コード
+
+例は写真（全国最新写真（シームレス））を東京駅のあたりに重ねる場合です。どの例も、タイルは地図のラベル（地名など）の下に重なります。
+
+<Lens name="embed">
+`data-raster-tiles` にテンプレート URL を書きます（embed 6.1.0 以降）。
+
+<LiveCode title="embed で地理院タイルの写真を重ねる">
+
+```html
+<style>
+  .geolonia { width: 100%; height: 100vh; }
+</style>
+
+<div class="geolonia"
+     data-lat="35.6812" data-lng="139.7671" data-zoom="14"
+     data-marker="off"
+     data-raster-tiles="https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg"
+     data-raster-tiles-attribution='<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'
+     data-raster-tiles-min-zoom="14"
+     data-raster-tiles-max-zoom="18"></div>
+
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+</LiveCode>
+
+- `data-raster-tiles`：タイルのテンプレート URL。重ねられるのは 1 枚です。
+- `data-raster-tiles-attribution`：出典。リンク（`<a>`）を書けます。値に `"` を含むので、属性値は `'` で囲みます。
+- `data-raster-tiles-min-zoom` / `data-raster-tiles-max-zoom`：配信されているズームの範囲（[不透明度とズームの範囲](#不透明度とズームの範囲)）。
+
+この例では、全国最新写真（シームレス）が配信されているズーム 14〜18 のタイルを使います。ズームや場所によっては、一覧の備考に追加の出典が書かれています。表示するズームと場所の備考を一覧で確かめ、書かれている出典を足してください。
+
+</Lens>
+
+<Lens name="suite">
+maps-suite にはタイルを重ねるオプションが無いので、`getGeoloniaMap()` で基盤の地図を取り出し、`addSource` と `addLayer` を呼びます。`addLayer` の第 2 引数に最初の symbol レイヤの ID を渡すと、タイルはそのレイヤ（ラベル）の下に入ります。
+
+<LiveCode title="maps-suite で地理院タイルの写真を重ねる">
+
+```js
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { geolonia } from "@geolonia/maps-suite";
+
+const map = new geolonia.maps.Map(document.getElementById("map"), {
+  apiKey: "YOUR-API-KEY",
+  center: { lat: 35.6812, lng: 139.7671 },
+  zoom: 14,
+});
+
+await map.whenReady();
+const impl = map.getGeoloniaMap();
+
+impl.addSource("gsi-photo", {
+  type: "raster",
+  tiles: ["https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg"],
+  tileSize: 256,
+  minzoom: 14,
+  maxzoom: 18,
+  attribution:
+    '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>',
+});
+
+const firstSymbol = impl.getStyle().layers.find((layer) => layer.type === "symbol");
+impl.addLayer({ id: "gsi-photo", type: "raster", source: "gsi-photo" }, firstSymbol?.id);
+```
+
+</LiveCode>
+
+- `attribution`：出典。ソースに書きます（レイヤではありません）。
+- `minzoom` / `maxzoom`：配信されているズームの範囲（[不透明度とズームの範囲](#不透明度とズームの範囲)）。
+- `addLayer` の第 2 引数：タイルのレイヤをどのレイヤの下に入れるか、その ID。省略すると一番上に重なり、ラベルが隠れます。
+
+</Lens>
+
+<Lens name="react">
+`Map` の `rasterTiles` に、URL と出典を渡します（maps-react 0.7.0 以降）。`rasterTiles` は地図を作るときに 1 回だけ読まれます。
+
+<LiveCode title="maps-react で地理院タイルの写真を重ねる">
+
+```jsx
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { createRoot } from "react-dom/client";
+import { Map } from "@geolonia/maps-react";
+import { setWorkerUrl } from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+
+setWorkerUrl(workerUrl);
+
+createRoot(document.getElementById("root")).render(
+  <Map
+    apiKey="YOUR-API-KEY"
+    center={[139.7671, 35.6812]}
+    zoom={14}
+    containerStyle={{ width: "100%", height: "100vh" }}
+    rasterTiles={{
+      url: "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+      attribution:
+        '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>',
+      minZoom: 14,
+      maxZoom: 18,
+    }}
+  />,
+);
+```
+
+</LiveCode>
+
+- `url`：タイルのテンプレート URL。重ねられるのは 1 枚です。
+- `attribution`：出典。リンク（`<a>`）を書けます。
+- `minZoom` / `maxZoom`：配信されているズームの範囲（[不透明度とズームの範囲](#不透明度とズームの範囲)）。
+
+途中でタイルを切り替えたいときや、2 枚以上重ねたいときは、`Source` と `Layer` を使います（[独自のデータソース（ベクトルタイル等）を追加するには](/howto/custom-source/)）。
+
+</Lens>
+
+## 結果
+
+上のコードは、それぞれのタブの下でそのまま動いています。東京駅のあたりが空中写真で表示され、その上に地名や駅名のラベルが重なります。地図の右下の出典表示には「地理院タイル」のリンクが加わります。
+
+ほかのタイルを使うときは、URL を[おもなタイル](#おもなタイル)の表のものに替え、ズームの範囲もそのタイルに合わせます。
+
+## 不透明度とズームの範囲
+
+不透明度は 0 から 1 の数で指定し、既定は 1 です。1 のままだと、タイルの下にあるベース地図の道路などは見えません。ベース地図を透かして見せたいときは 0.6〜0.8 くらいにします。陰影起伏図のように、ベース地図に陰影を足す使い方のタイルは、低めの値が向いています。
+
+ズームの範囲は、タイルが配信されている範囲に合わせます。範囲の外のズームのタイルは要求せず、最大より大きいズームでは、最大のズームのタイルを引き伸ばして表示します。範囲を書いておくと、配信されていないズームのタイルへのリクエストが出なくなります。
+
+| ライブラリ | 不透明度 | ズームの範囲 |
+|---|---|---|
+| embed | `data-raster-tiles-opacity` | `data-raster-tiles-min-zoom`、`data-raster-tiles-max-zoom` |
+| maps-suite | レイヤの `paint` の `raster-opacity` | ソースの `minzoom`、`maxzoom` |
+| maps-react | `rasterTiles` の `opacity` | `rasterTiles` の `minZoom`、`maxZoom` |
+
+たとえば embed で陰影起伏図を重ねるなら、次のように書きます。
+
+```html
+<div class="geolonia"
+     data-lat="35.36" data-lng="138.73" data-zoom="11"
+     data-marker="off"
+     data-raster-tiles="https://cyberjapandata.gsi.go.jp/xyz/hillshademap/{z}/{x}/{y}.png"
+     data-raster-tiles-attribution='<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'
+     data-raster-tiles-opacity="0.4"
+     data-raster-tiles-min-zoom="2"
+     data-raster-tiles-max-zoom="16"></div>
+```
+
+## 利用の条件と出典の書き方
+
+地理院タイルは、[国土地理院コンテンツ利用規約](https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html)に従って使えます。ここでは[地理院タイル一覧](https://maps.gsi.go.jp/development/ichiran.html)の「地理院タイルのご利用について」に書かれていることの要点だけを挙げます。このページは規約の解釈を示すものではありません。条件は一覧と規約に書かれている内容が正なので、使う前に必ず確かめてください。
+
+- 地理院タイルは「基本測量成果」、「基本測量成果以外で出典の記載のみで利用可能なもの」、「上記以外のもの」に分かれていて、それぞれに「ご利用について」が書かれています。
+- 「基本測量成果」と「基本測量成果以外で出典の記載のみで利用可能なもの」について、一覧には、ウェブサイトやソフトウェア、アプリケーションでリアルタイムに読み込んで使う場合は出典の明示のみで申請不要で使える、と書かれています。「上記以外のもの」は、一覧の各タイルの備考と規約を確かめてください。
+- 出典は「国土地理院」または「地理院タイル」などと書き、地理院タイル一覧のページ（`https://maps.gsi.go.jp/development/ichiran.html`）へのリンクを付けるよう求めています。
+- タイルによっては、「国土地理院」または「地理院タイル」などに加えて、個別の出典の明示を求められる場合があります。何を書くかは一覧の各タイルの「備考」にあります。
+- 「上記以外のもの」のうち、ほかの機関の作ったタイルには、その機関の規約が適用されることもあります。
+
+このページのコードは出典を `<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>` と書いています。使うタイルの備考に個別の出典が書かれていれば、それも出典に足してください。
+
+タイルをダウンロードして保存する、別の場所から配信し直す、といった使い方は、このページでは扱いません。[地理院タイル一覧](https://maps.gsi.go.jp/development/ichiran.html)と[国土地理院の地図の利用手続](https://www.gsi.go.jp/LAW/2930-index.html)を確かめてください。
+
+## 地理院地図のような見た目のベース地図にするには
+
+ベース地図そのものの見た目を地理院地図に近づけたいときは、Geolonia のスタイル `geolonia/gsi` を指定します。
+
+```html
+<div class="geolonia" data-lat="35.6812" data-lng="139.7671" data-zoom="14"
+     data-style="geolonia/gsi"></div>
+```
+
+maps-suite と maps-react では、`style` に `"geolonia/gsi"` を渡します。それぞれの見え方は[Geolonia Maps のスタイル一覧](/explanation/styles/)に、切り替え方は[地図の見た目（スタイル）を切り替えるには](/howto/change-style/)にあります。
+
+タイルを重ねる方法とは、次の点が違います。
+
+| | 地理院タイルを重ねる | `geolonia/gsi` スタイル |
+|---|---|---|
+| 描き方 | 地理院タイルの画像を、ベース地図の上に 1 枚の画像として重ねる | 国土地理院のベクトルタイルと OpenStreetMap のデータから、地図を描く |
+| 読み込むタイル | 国土地理院のサーバーから直接読み込む | Geolonia のタイルサーバーから読み込む |
+| ラベル | ベース地図のスタイルのラベルが、画像の上に出る | スタイルが持つラベルを使う |
+| 写真 | 重ねられる | 含まれない（必要なら、スタイルの上にタイルを重ねる） |
+| 出典 | 自分で書く | スタイルが持つ出典が、地図の右下に出る |
+
+<Callout kind="warning" title="うまくいかないとき">
+- 何も出ない → テンプレート URL をブラウザで直接開いて確かめてください。`{z}/{x}/{y}` に実際の数（例: `16/58211/25806`）を入れて、画像が返るかを見ます。地理院タイルは、タイルが無いところでは 404 を返します。
+- ズームすると写真が粗くなる → 最大ズームを超えたぶんは、最後のタイルを引き伸ばして表示しています。写真の最大ズームは 18 です。
+- ズーム 15 以上で、写真の上に薄い灰色の建物が描かれる → 標準のスタイル（`geolonia/basic-v2`）では、建物のレイヤが最初の symbol レイヤより上にあります。タイルは最初の symbol レイヤの下に入るので、建物はタイルの上に描かれます。
+- ラベルが見えない → maps-suite でラベルの下に入れていません。`addLayer` の第 2 引数に、最初の symbol レイヤの ID を渡してください。
+- 出典が出ない → maps-suite では、`attribution` はソースに書きます。レイヤに書いても出ません。
+</Callout>
+
+関連：[独自のデータソース（ベクトルタイル等）を追加するには](/howto/custom-source/)、[ハザードマップを地図に重ねるには](/howto/overlay-hazardmap/)
