@@ -86,6 +86,7 @@ const HOWTO_GROUPS: { label: string; slugs: [string, string][] }[] = [
   {
     label: '基本',
     slugs: [
+      ['embed-on-website', 'ホームページに地図を埋め込むには'],
       ['show-address', '住所を指定して地図を表示するには'],
       ['multiple-markers', 'マーカーを複数置くには'],
       ['popup-on-click', 'クリックでポップアップを出すには'],
@@ -146,8 +147,10 @@ const HOWTO_GROUPS: { label: string; slugs: [string, string][] }[] = [
 
 /** 解説。ページ数が少ないのでグループを作らずフラットに並べる。 */
 const EXPLANATION_PAGES: [string, string][] = [
+  ['map-api', '地図 API とは'],
   ['map-style', '地図のスタイルとは'],
   ['styles', 'Geolonia Maps のスタイル一覧'],
+  ['zoom-level', '地図のズームレベルとは'],
   ['geojson', 'GeoJSON とは'],
   ['simplestyle', 'SimpleStyle とは'],
   ['marker-symbol', 'marker-symbol で使えるアイコン'],

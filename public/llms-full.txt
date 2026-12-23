@@ -1230,6 +1230,7 @@ A collection of recipes that answer "how do I ..." as directly as possible, orga
 
 ### Basics
 
+- Embed a Map on Your Website: https://docs.geolonia.com/howto/embed-on-website/
 - Show a Map at an Address: https://docs.geolonia.com/howto/show-address/
 - Place Multiple Markers: https://docs.geolonia.com/howto/multiple-markers/
 - Show a Popup on Click: https://docs.geolonia.com/howto/popup-on-click/
@@ -1276,6 +1277,46 @@ Moving a map you already run to Geolonia Maps. The Google Maps and Mapbox pages 
 Recipes for the preparation that happens before the map-drawing code, run from the command line.
 
 - Manage API Keys in YAML: https://docs.geolonia.com/howto/cli-map-keys/
+
+---
+
+## Embed a Map on Your Website
+
+URL: https://docs.geolonia.com/howto/embed-on-website/
+
+For a shop or company site that only needs an access map on one page. No JavaScript is written: paste the HTML and change the address and the name. The page uses embed, a library that shows a map from one `<script>` tag; the map goes in a `<div class="geolonia">` and is configured with `data-` attributes.
+
+```html
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      body { margin: 0; }
+      .geolonia { width: 100%; height: 400px; }
+    </style>
+  </head>
+  <body>
+    <div class="geolonia"
+         data-address="東京都千代田区丸の内1-9-1"
+         data-zoom="16">
+      <strong>サンプル珈琲店</strong><br>
+      営業時間 10:00〜19:00（水曜定休）
+    </div>
+
+    <script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+    <script src="https://cdn.geolonia.com/embed/v6/plugins/address.js"></script>
+  </body>
+</html>
+```
+
+- What to change: the address in `data-address` (down to the house number, the town (町丁・字) area is filled and a marker is placed); the name and hours inside the `<div>` (shown as the marker's popup); the zoom in `data-zoom` (remove it to fit the address automatically); the height in the CSS `height` of `.geolonia`. `data-open-popup="on"` opens the popup on load and `data-marker-color` changes the marker colour. `plugins/address.js` reads the address and must come after the embed `<script>`.
+- `YOUR-API-KEY` is the demo key and works only in allowed environments such as `http://localhost:8000`, GitHub Pages and CodePen (see "Environments Where the Demo Key Works", https://docs.geolonia.com/explanation/free-referers/). On your own domain, create an API key in the dashboard (https://app.geolonia.com/), register the site URL without a path, such as `https://example.com` (`http://` and `https://`, and `www.` or not, are different values) and replace `YOUR-API-KEY`. Details: https://docs.geolonia.com/tutorials/embed/publish/
+- Cost depends on the number of map loads; a Free plan covers loads up to a monthly limit, beyond which the paid Pro plan is used. See https://docs.geolonia.com/pricing/ for the numbers.
+- Phones: keep the viewport meta tag, use `width: 100%`, and lower the height with a media query on narrow screens. On a scrolling page, one finger scrolls the page and two fingers move the map; on a computer, the wheel scrolls the page and Ctrl (⌘ on macOS) plus the wheel zooms the map.
+- Ways to put a map on a site: an image (`<img>`, static), an iframe (loads a separate map page; for sites that allow `<iframe>` but not `<script>`), or a script (this page).
+- When the map does not appear: the height of `.geolonia` is 0; the code still has `YOUR-API-KEY` or the registered URL does not match; the site builder removes `<script>` tags; `plugins/address.js` is missing or before embed; the HTML file was opened directly (`file://`).
 
 ---
 
@@ -4107,6 +4148,10 @@ URL: https://docs.geolonia.com/explanation/
 
 The Explanation section collects the concepts worth knowing when using Geolonia Maps, and the background to why certain parts are the way they are.
 
+### What a map API is
+
+What a map provider offers developers for putting maps into websites and apps: what it can do, the parts of a web map, what you need to start, how the price is decided, and what to check when choosing one.
+
 ### Why MapLibre GL JS compatible?
 
 Rather than learning a closed proprietary API, **knowledge of a standard map API used worldwide applies directly**. The official documentation is readable, the knowledge does not go to waste, and migration is easier. When stuck, search for "how would MapLibre write this". That is the learning strategy compatibility buys.
@@ -4118,6 +4163,10 @@ A mechanism that divides map data into square tiles and serves only the range ne
 ### What a map style is
 
 What decides the appearance of a map is the style. Because data and appearance are separate, the same data yields both a light map and a dark one.
+
+### What a zoom level is
+
+The number written in embed's `data-zoom` and in the `zoom` of maps-suite and maps-react. One step up enlarges the map twice in each direction.
 
 ### Icons available for marker-symbol
 
@@ -4134,6 +4183,70 @@ What support covers, which attribution to show, and when screenshots of the map 
 ### FAQ
 
 Short answers to frequently asked questions.
+
+---
+
+## What a Map API Is
+
+URL: https://docs.geolonia.com/explanation/map-api/
+
+A **map API** is what a map provider offers developers for putting maps into websites and apps. It pairs a library that draws the map with servers that deliver the map data, and developers show and control the map from code. You do not have to collect and serve map data yourself; a few lines of code put a map that can be zoomed and moved onto a page. Geolonia Maps is one map API.
+
+### What a map API can do
+
+- Show a map: place a map in a page. Viewers move it by dragging and zoom with buttons or the wheel. The place and scale are given as latitude, longitude and zoom.
+- Add markers and popups: put a marker at a shop or facility and open a description (a popup) on click.
+- Draw your own data: draw lists of shops, delivery routes or area boundaries as points, lines and polygons. The data is often passed as GeoJSON (https://docs.geolonia.com/explanation/geojson/).
+- Search by address: convert an entered address into latitude and longitude and move the map there. Converting between addresses and coordinates is called geocoding.
+
+### The parts of a web map
+
+- Library: the JavaScript program that draws the map in the browser and handles dragging and zooming. Adding markers and data is also done through its functions or attributes. Geolonia Maps offers embed, maps-suite and maps-react.
+- Tiles: the map data divided into square areas. The library loads only the tiles for the area and scale on screen, so the data for the whole map does not have to be fetched at once.
+- Style: the settings that decide in which colours and widths the tile data is drawn. The same tiles can make both a light map and a dark one (https://docs.geolonia.com/explanation/map-style/).
+
+With many map APIs, the provider serves the tiles and the style and also provides the library. Developers load the library and specify which style to show, where, and at what scale.
+
+### What you need to start
+
+Most map APIs ask you to issue an **API key**, a string the provider uses to tell whose map it is. It is written in the code and sent to the provider. Because anyone can read the key in the page source, the key alone cannot stop others from reusing it, so a common mechanism is to register the URLs where the key may be used and refuse other URLs. In Geolonia Maps, you issue a key in the dashboard and register the URLs of the sites that show the map (https://docs.geolonia.com/tutorials/embed/publish/). Before issuing a key, the demo key `YOUR-API-KEY` renders maps only on allowed environments, such as a local test server, GitHub Pages and CodePen; see https://docs.geolonia.com/explanation/free-referers/ for the exact environments and conditions.
+
+### How the price is decided
+
+The price of a map API is usually decided by the number of times the map is displayed. Many providers make a certain number per month free and charge for the rest. How displays are counted and the unit prices differ by provider, so an estimate starts from how often the pages with a map are viewed. Geolonia Maps prices and how displays are counted are on https://docs.geolonia.com/pricing/, and a monthly estimate from page views is on https://docs.geolonia.com/pricing/estimate-budget/.
+
+### What to check when choosing one
+
+- Price: the monthly cost at the expected number of displays, the free range, and the unit price beyond it, checked on each provider's pricing page.
+- Attribution: the rules for the attribution shown on the map and for publishing screenshots (https://docs.geolonia.com/explanation/usage-rules/ for Geolonia Maps).
+- Supported technology: whether there is a library for what you use (plain HTML, a JavaScript build setup, React and so on).
+- Area and language of the map data: whether the region you want is covered, and in which languages place names can be shown.
+
+When switching from another map API, also compare the effort of switching. For Google Maps and Mapbox, the pricing page shows how to compare costs.
+
+### A minimal example
+
+embed shows a map with a marker and popup at the centre. All it needs is the `div` that becomes the map and the `<script>` that loads embed.
+
+```html
+<style>
+  .geolonia { width: 100%; height: 100vh; }
+</style>
+
+<div class="geolonia" data-lat="35.681236" data-lng="139.767125" data-zoom="15">
+  <strong>東京駅</strong>
+</div>
+
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+`data-lat` and `data-lng` are the latitude and longitude of the centre and `data-zoom` is the zoom. The HTML inside the `div` becomes the popup of the centre marker. `YOUR-API-KEY` is the demo key; replace it with an issued key when publishing on your own domain. Opening the saved HTML file directly (`file://`) does not render the map; serve it on `localhost` with a port number, such as `http://localhost:8000`.
+
+### Where to go next
+
+- For a new map, the tutorials (https://docs.geolonia.com/tutorials/).
+- For an existing map, the migration guides from Google Maps (https://docs.geolonia.com/howto/migrate-from-google-maps/), Mapbox (https://docs.geolonia.com/howto/migrate-from-mapbox/) and MapLibre GL JS (https://docs.geolonia.com/howto/migrate-from-maplibre/).
+- For finding a place by address, https://docs.geolonia.com/howto/address-search/.
 
 ---
 
@@ -4223,6 +4336,47 @@ The following two are older styles superseded by `geolonia/basic-v2`. They are s
 ### Language
 
 Each style has a Japanese and an English version, changing the language of labels such as place names. Switch with the `data-lang` attribute or the `lang` option.
+
+---
+
+## What a Zoom Level Is
+
+URL: https://docs.geolonia.com/explanation/zoom-level/
+
+A **zoom level** is the number that says how far the map is enlarged. One step up doubles the map in each direction, so the width and height of the area on the screen are halved. `data-zoom` in embed, `zoom` in maps-suite and maps-react, and `minZoom` / `maxZoom` all take this number.
+
+### What fits on the screen
+
+Measured on an 800 × 500 px map centred on Tokyo Station, without pitch or bearing:
+
+| Zoom | Area (width × height) | What is visible | Typical use |
+|---|---|---|---|
+| 5 | about 1,590 km × 990 km | Shikoku to Miyagi | Distribution across regions |
+| 8 | about 200 km × 124 km | The southern half of the Kanto region | A prefecture or the Tokyo metropolitan area |
+| 11 | about 24.8 km × 15.5 km | Central Tokyo (Shinjuku to Edogawa wards) | A whole city |
+| 14 | about 3.1 km × 1.9 km | The area around Tokyo Station; street and station names | Routes from a station, several nearby stores |
+| 16 | about 780 m × 490 m | The station building and nearby buildings; shop names | A store access map |
+| 18 | about 190 m × 120 m | Part of the platforms | Building entrances and on-site guidance |
+
+A narrower map shows less: on a 400 px wide map the width is half of the table. To fit Japan from Hokkaido to Kyushu, centre on 38°N 137.5°E at zoom 4.
+
+### Zoom level versus map scale
+
+The ground distance per pixel is `40,075,016.686 × cos(latitude) ÷ (512 × 2^zoom)` metres, so at zoom 14 it is about 4.29 m in Naha, 3.88 m in Tokyo and 3.49 m in Sapporo. The physical size of a CSS pixel also depends on the display, so a zoom level does not give a fixed scale such as 1:25,000. Show a scale control when the reader needs distances.
+
+### Tiles
+
+At zoom z the world is covered by 4^z tiles: 1 at zoom 0, 1,024 at 5, about 1.05 million at 10, about 268 million at 14. The map loads only the tiles on the screen.
+
+### Why the same number can show a different area
+
+MapLibre GL JS, which draws Geolonia Maps, counts zoom 0 as a 512 px world. Many raster tile services, including the OpenStreetMap standard tiles and GSI tiles, use 256 px tiles and count zoom 0 as a 256 px world, so their number is one higher for the same area. With GSI tiles added as `tileSize: 256`, a map at zoom 10 loads zoom 11 tiles. Subtract one when reusing such numbers, and set `tileSize` to match raster tiles (MapLibre GL JS assumes 512 when it is omitted).
+
+### Setting the zoom level
+
+- embed: `data-zoom`, `data-min-zoom`, `data-max-zoom`
+- maps-suite: the `Map` options `zoom`, `minZoom`, `maxZoom`
+- maps-react: the `Map` props `zoom`, `minZoom`, `maxZoom`
 
 ---
 
