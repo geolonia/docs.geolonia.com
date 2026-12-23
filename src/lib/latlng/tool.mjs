@@ -160,6 +160,8 @@ if (root) {
     gl.on('click', (e) => {
       // マーカーの上のクリックは地図にも届く。そのまま中心にすると、ピンの高さの分だけ地点がずれる
       if (isFromMarker(e.originalEvent?.target)) return;
+      // ダブルクリックの 2 回目は、1 回目の移動の途中の座標になるので使わない
+      if ((e.originalEvent?.detail ?? 1) > 1) return;
       gen.next();
       say('');
       gl.easeTo({ center: e.lngLat });
