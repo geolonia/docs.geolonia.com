@@ -47,6 +47,7 @@ quadrant: Diátaxis / 仕事 × 行動
 - [地図インスタンス（maps-core）に直接アクセスし、MapLibre GL JS の機能を利用するには](/howto/maps-core-access/)
 - [地方から都道府県を選ぶ地図を作るには](/howto/region-select/)
 - [独自のデータソース（ベクトルタイル等）を追加するには](/howto/custom-source/)
+- [地理院タイルを地図に重ねるには](/howto/gsi-tiles/)
 - [ハザードマップを地図に重ねるには](/howto/overlay-hazardmap/)
 - [住所で検索してその場所の地図を表示するには](/howto/address-search/)
 - [JavaScript を使わずに HTML 属性のみで地図を設置するには（maps-suite）](/howto/web-component/)
