@@ -2602,6 +2602,18 @@ map.data.setStyle({ fillColor: "#e4402f", fillOpacity: 0.3, strokeColor: "#e4402
 
 maps-react: pass the URL as `geojson` on `<Map>`, with `center={[139.42, 35.7]}`, `zoom={8.6}` and a `containerStyle` that sets the height.
 
+To show the name of the area under the mouse, listen on the layer that draws the polygons. In embed (create the map with `const map = new geolonia.Map("#map")` on an element without `class="geolonia"`) and in maps-react that layer is `geolonia-simple-style-polygon`:
+
+```js
+const popup = new geolonia.Popup({ closeButton: false, closeOnClick: false });
+map.on("mousemove", "geolonia-simple-style-polygon", (e) => {
+  popup.setLngLat(e.lngLat).setText(e.features[0].properties.name).addTo(map);
+});
+map.on("mouseleave", "geolonia-simple-style-polygon", () => popup.remove());
+```
+
+In maps-react, pass the layer ID in `interactiveLayerIds`, read `e.features[0]` in `onMouseMove`, and render `<Popup lng lat>`. In maps-suite, add the file as your own source and `fill` layer on `map.getGeoloniaMap()`, and use the same events on that layer with `Popup` from `maplibre-gl`.
+
 In `prefectures.json` and `municipalities.json` one area is one feature, and `properties` holds `code` (a string) and `name`, such as `{ "code": "13106", "name": "東京都台東区" }`. Their shapes are simplified, and tiny islands close to larger land are left out. In the files of a single prefecture or municipality, each island or exclave is a separate feature and `properties` holds only `name`. The data is as of 1 January 2026. To colour areas by value, add your own number to each feature's `properties` by `code` and use the choropleth options.
 
 Show this credit near the map: [「国土数値情報（行政区域データ）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)を加工して作成. Check the terms of the source data on that official page.
