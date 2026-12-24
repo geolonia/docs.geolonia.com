@@ -37,6 +37,7 @@ quadrant: Diátaxis / 仕事 × 行動
 ## データの可視化
 
 - [大量の点をクラスタリングするには](/howto/clustering/)
+- [日本の行政区域（都道府県や市区町村）のGeoJSONを取得・表示するには](/howto/admin-boundaries/)
 - [値に応じてエリアを色分けするには（コロプレス）](/howto/choropleth/)
 - [ヒートマップで密度を可視化するには](/howto/heatmap/)
 - [エリアを値に応じた高さで立体的に描くには](/howto/extrusion/)

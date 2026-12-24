@@ -1,0 +1,272 @@
+---
+layout: ../../layouts/DocLayout.astro
+title: 日本の行政区域（都道府県や市区町村）のGeoJSONを取得・表示するには
+description: 都道府県や市区町村の範囲を、配信されている GeoJSON の URL を指定するだけで地図に表示します。
+page: howto
+kicker: データの可視化
+badge: howto
+---
+import Callout from '../../components/Callout.astro'
+import Lens from '../../components/Lens.astro'
+import LiveCode from '../../components/LiveCode.astro'
+
+都道府県や市区町村の範囲は、Geolonia が GeoJSON で配信しています。ファイルを自分で用意しなくても、URL を指定するだけで地図に表示できます。
+
+## GeoJSON の URL
+
+表示したい範囲に合わせて、次の 4 つから選びます。先頭はどれも `https://cdn.geolonia.com/japanese-admins/` です。
+
+| 表示したいもの | URL | 例 |
+|---|---|---|
+| すべての都道府県 | `prefectures.json` | [prefectures.json](https://cdn.geolonia.com/japanese-admins/prefectures.json) |
+| ある都道府県の、すべての市区町村 | `都道府県コード/municipalities.json` | [13/municipalities.json](https://cdn.geolonia.com/japanese-admins/13/municipalities.json)（東京都） |
+| 1 つの都道府県 | `都道府県コード.json` | [13.json](https://cdn.geolonia.com/japanese-admins/13.json)（東京都） |
+| 1 つの市区町村 | `都道府県コード/市区町村コード.json` | [13/13106.json](https://cdn.geolonia.com/japanese-admins/13/13106.json)（東京都台東区） |
+
+都道府県コードは `01`（北海道）から `47`（沖縄県）までの 2 桁、市区町村コードは都道府県コードで始まる 5 桁です。都道府県ごとの URL は[一覧](#都道府県ごとの-url-の一覧)にまとめています。`01` の先頭の `0` は省けません。政令指定都市は市ではなく区ごとに分かれています。コードは総務省の[全国地方公共団体コード](https://www.soumu.go.jp/denshijiti/code.html)で調べられます。総務省の一覧にある 6 桁のコードは、最後の 1 桁（検査数字）を除いた 5 桁を使ってください。
+
+## 都道府県を表示する
+
+<Lens name="embed">
+`data-geojson` に URL を書きます。
+
+<LiveCode title="embed で都道府県を表示する" height={420}>
+
+```html
+<style>
+  .geolonia { width: 100%; height: 100vh; }
+</style>
+
+<div class="geolonia"
+     data-lat="38" data-lng="137" data-zoom="3.8"
+     data-marker="off"
+     data-geojson="https://cdn.geolonia.com/japanese-admins/prefectures.json"></div>
+
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+</LiveCode>
+
+</Lens>
+
+<Lens name="suite">
+URL の GeoJSON を読み込み、`map.data` に渡します。色と線の太さは `setStyle` で指定します。
+
+<LiveCode title="maps-suite で都道府県を表示する" height={420}>
+
+```js
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { geolonia } from "@geolonia/maps-suite";
+
+const map = new geolonia.maps.Map(document.getElementById("map"), {
+  apiKey: "YOUR-API-KEY",
+  center: { lat: 38, lng: 137 },
+  zoom: 3.8,
+});
+
+const res = await fetch("https://cdn.geolonia.com/japanese-admins/prefectures.json");
+map.data.addGeoJson(await res.json());
+map.data.setStyle({ fillColor: "#e4402f", fillOpacity: 0.3, strokeColor: "#e4402f", strokeWeight: 1 });
+```
+
+</LiveCode>
+
+</Lens>
+
+<Lens name="react">
+`<Map>` の `geojson` に URL を渡します。
+
+<LiveCode title="maps-react で都道府県を表示する" height={420}>
+
+```jsx
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { createRoot } from "react-dom/client";
+import { Map } from "@geolonia/maps-react";
+import { setWorkerUrl } from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+
+setWorkerUrl(workerUrl);
+
+createRoot(document.getElementById("root")).render(
+  <Map
+    apiKey="YOUR-API-KEY"
+    center={[137, 38]}
+    zoom={3.8}
+    containerStyle={{ width: "100%", height: "100vh" }}
+    geojson="https://cdn.geolonia.com/japanese-admins/prefectures.json"
+  />,
+);
+```
+
+</LiveCode>
+
+</Lens>
+
+## 市区町村を表示する
+
+変えるのは、URL、地図の中心、ズームの 3 つです。次の例では東京都のすべての市区町村を表示します。
+
+<Lens name="embed">
+
+<LiveCode title="embed で東京都の市区町村を表示する" height={420}>
+
+```html
+<style>
+  .geolonia { width: 100%; height: 100vh; }
+</style>
+
+<div class="geolonia"
+     data-lat="35.7" data-lng="139.42" data-zoom="8.6"
+     data-marker="off"
+     data-geojson="https://cdn.geolonia.com/japanese-admins/13/municipalities.json"></div>
+
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+</LiveCode>
+
+</Lens>
+
+<Lens name="suite">
+
+<LiveCode title="maps-suite で東京都の市区町村を表示する" height={420}>
+
+```js
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { geolonia } from "@geolonia/maps-suite";
+
+const map = new geolonia.maps.Map(document.getElementById("map"), {
+  apiKey: "YOUR-API-KEY",
+  center: { lat: 35.7, lng: 139.42 },
+  zoom: 8.6,
+});
+
+const res = await fetch("https://cdn.geolonia.com/japanese-admins/13/municipalities.json");
+map.data.addGeoJson(await res.json());
+map.data.setStyle({ fillColor: "#e4402f", fillOpacity: 0.3, strokeColor: "#e4402f", strokeWeight: 1 });
+```
+
+</LiveCode>
+
+</Lens>
+
+<Lens name="react">
+
+<LiveCode title="maps-react で東京都の市区町村を表示する" height={420}>
+
+```jsx
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { createRoot } from "react-dom/client";
+import { Map } from "@geolonia/maps-react";
+import { setWorkerUrl } from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+
+setWorkerUrl(workerUrl);
+
+createRoot(document.getElementById("root")).render(
+  <Map
+    apiKey="YOUR-API-KEY"
+    center={[139.42, 35.7]}
+    zoom={8.6}
+    containerStyle={{ width: "100%", height: "100vh" }}
+    geojson="https://cdn.geolonia.com/japanese-admins/13/municipalities.json"
+  />,
+);
+```
+
+</LiveCode>
+
+</Lens>
+
+1 つの都道府県や市区町村だけを表示するときも、同じように URL を差し替え、中心とズームを合わせます。
+
+## 都道府県ごとの URL の一覧
+
+| 都道府県 | 都道府県の範囲 | すべての市区町村 |
+|---|---|---|
+| 北海道 | [01.json](https://cdn.geolonia.com/japanese-admins/01.json) | [01/municipalities.json](https://cdn.geolonia.com/japanese-admins/01/municipalities.json) |
+| 青森県 | [02.json](https://cdn.geolonia.com/japanese-admins/02.json) | [02/municipalities.json](https://cdn.geolonia.com/japanese-admins/02/municipalities.json) |
+| 岩手県 | [03.json](https://cdn.geolonia.com/japanese-admins/03.json) | [03/municipalities.json](https://cdn.geolonia.com/japanese-admins/03/municipalities.json) |
+| 宮城県 | [04.json](https://cdn.geolonia.com/japanese-admins/04.json) | [04/municipalities.json](https://cdn.geolonia.com/japanese-admins/04/municipalities.json) |
+| 秋田県 | [05.json](https://cdn.geolonia.com/japanese-admins/05.json) | [05/municipalities.json](https://cdn.geolonia.com/japanese-admins/05/municipalities.json) |
+| 山形県 | [06.json](https://cdn.geolonia.com/japanese-admins/06.json) | [06/municipalities.json](https://cdn.geolonia.com/japanese-admins/06/municipalities.json) |
+| 福島県 | [07.json](https://cdn.geolonia.com/japanese-admins/07.json) | [07/municipalities.json](https://cdn.geolonia.com/japanese-admins/07/municipalities.json) |
+| 茨城県 | [08.json](https://cdn.geolonia.com/japanese-admins/08.json) | [08/municipalities.json](https://cdn.geolonia.com/japanese-admins/08/municipalities.json) |
+| 栃木県 | [09.json](https://cdn.geolonia.com/japanese-admins/09.json) | [09/municipalities.json](https://cdn.geolonia.com/japanese-admins/09/municipalities.json) |
+| 群馬県 | [10.json](https://cdn.geolonia.com/japanese-admins/10.json) | [10/municipalities.json](https://cdn.geolonia.com/japanese-admins/10/municipalities.json) |
+| 埼玉県 | [11.json](https://cdn.geolonia.com/japanese-admins/11.json) | [11/municipalities.json](https://cdn.geolonia.com/japanese-admins/11/municipalities.json) |
+| 千葉県 | [12.json](https://cdn.geolonia.com/japanese-admins/12.json) | [12/municipalities.json](https://cdn.geolonia.com/japanese-admins/12/municipalities.json) |
+| 東京都 | [13.json](https://cdn.geolonia.com/japanese-admins/13.json) | [13/municipalities.json](https://cdn.geolonia.com/japanese-admins/13/municipalities.json) |
+| 神奈川県 | [14.json](https://cdn.geolonia.com/japanese-admins/14.json) | [14/municipalities.json](https://cdn.geolonia.com/japanese-admins/14/municipalities.json) |
+| 新潟県 | [15.json](https://cdn.geolonia.com/japanese-admins/15.json) | [15/municipalities.json](https://cdn.geolonia.com/japanese-admins/15/municipalities.json) |
+| 富山県 | [16.json](https://cdn.geolonia.com/japanese-admins/16.json) | [16/municipalities.json](https://cdn.geolonia.com/japanese-admins/16/municipalities.json) |
+| 石川県 | [17.json](https://cdn.geolonia.com/japanese-admins/17.json) | [17/municipalities.json](https://cdn.geolonia.com/japanese-admins/17/municipalities.json) |
+| 福井県 | [18.json](https://cdn.geolonia.com/japanese-admins/18.json) | [18/municipalities.json](https://cdn.geolonia.com/japanese-admins/18/municipalities.json) |
+| 山梨県 | [19.json](https://cdn.geolonia.com/japanese-admins/19.json) | [19/municipalities.json](https://cdn.geolonia.com/japanese-admins/19/municipalities.json) |
+| 長野県 | [20.json](https://cdn.geolonia.com/japanese-admins/20.json) | [20/municipalities.json](https://cdn.geolonia.com/japanese-admins/20/municipalities.json) |
+| 岐阜県 | [21.json](https://cdn.geolonia.com/japanese-admins/21.json) | [21/municipalities.json](https://cdn.geolonia.com/japanese-admins/21/municipalities.json) |
+| 静岡県 | [22.json](https://cdn.geolonia.com/japanese-admins/22.json) | [22/municipalities.json](https://cdn.geolonia.com/japanese-admins/22/municipalities.json) |
+| 愛知県 | [23.json](https://cdn.geolonia.com/japanese-admins/23.json) | [23/municipalities.json](https://cdn.geolonia.com/japanese-admins/23/municipalities.json) |
+| 三重県 | [24.json](https://cdn.geolonia.com/japanese-admins/24.json) | [24/municipalities.json](https://cdn.geolonia.com/japanese-admins/24/municipalities.json) |
+| 滋賀県 | [25.json](https://cdn.geolonia.com/japanese-admins/25.json) | [25/municipalities.json](https://cdn.geolonia.com/japanese-admins/25/municipalities.json) |
+| 京都府 | [26.json](https://cdn.geolonia.com/japanese-admins/26.json) | [26/municipalities.json](https://cdn.geolonia.com/japanese-admins/26/municipalities.json) |
+| 大阪府 | [27.json](https://cdn.geolonia.com/japanese-admins/27.json) | [27/municipalities.json](https://cdn.geolonia.com/japanese-admins/27/municipalities.json) |
+| 兵庫県 | [28.json](https://cdn.geolonia.com/japanese-admins/28.json) | [28/municipalities.json](https://cdn.geolonia.com/japanese-admins/28/municipalities.json) |
+| 奈良県 | [29.json](https://cdn.geolonia.com/japanese-admins/29.json) | [29/municipalities.json](https://cdn.geolonia.com/japanese-admins/29/municipalities.json) |
+| 和歌山県 | [30.json](https://cdn.geolonia.com/japanese-admins/30.json) | [30/municipalities.json](https://cdn.geolonia.com/japanese-admins/30/municipalities.json) |
+| 鳥取県 | [31.json](https://cdn.geolonia.com/japanese-admins/31.json) | [31/municipalities.json](https://cdn.geolonia.com/japanese-admins/31/municipalities.json) |
+| 島根県 | [32.json](https://cdn.geolonia.com/japanese-admins/32.json) | [32/municipalities.json](https://cdn.geolonia.com/japanese-admins/32/municipalities.json) |
+| 岡山県 | [33.json](https://cdn.geolonia.com/japanese-admins/33.json) | [33/municipalities.json](https://cdn.geolonia.com/japanese-admins/33/municipalities.json) |
+| 広島県 | [34.json](https://cdn.geolonia.com/japanese-admins/34.json) | [34/municipalities.json](https://cdn.geolonia.com/japanese-admins/34/municipalities.json) |
+| 山口県 | [35.json](https://cdn.geolonia.com/japanese-admins/35.json) | [35/municipalities.json](https://cdn.geolonia.com/japanese-admins/35/municipalities.json) |
+| 徳島県 | [36.json](https://cdn.geolonia.com/japanese-admins/36.json) | [36/municipalities.json](https://cdn.geolonia.com/japanese-admins/36/municipalities.json) |
+| 香川県 | [37.json](https://cdn.geolonia.com/japanese-admins/37.json) | [37/municipalities.json](https://cdn.geolonia.com/japanese-admins/37/municipalities.json) |
+| 愛媛県 | [38.json](https://cdn.geolonia.com/japanese-admins/38.json) | [38/municipalities.json](https://cdn.geolonia.com/japanese-admins/38/municipalities.json) |
+| 高知県 | [39.json](https://cdn.geolonia.com/japanese-admins/39.json) | [39/municipalities.json](https://cdn.geolonia.com/japanese-admins/39/municipalities.json) |
+| 福岡県 | [40.json](https://cdn.geolonia.com/japanese-admins/40.json) | [40/municipalities.json](https://cdn.geolonia.com/japanese-admins/40/municipalities.json) |
+| 佐賀県 | [41.json](https://cdn.geolonia.com/japanese-admins/41.json) | [41/municipalities.json](https://cdn.geolonia.com/japanese-admins/41/municipalities.json) |
+| 長崎県 | [42.json](https://cdn.geolonia.com/japanese-admins/42.json) | [42/municipalities.json](https://cdn.geolonia.com/japanese-admins/42/municipalities.json) |
+| 熊本県 | [43.json](https://cdn.geolonia.com/japanese-admins/43.json) | [43/municipalities.json](https://cdn.geolonia.com/japanese-admins/43/municipalities.json) |
+| 大分県 | [44.json](https://cdn.geolonia.com/japanese-admins/44.json) | [44/municipalities.json](https://cdn.geolonia.com/japanese-admins/44/municipalities.json) |
+| 宮崎県 | [45.json](https://cdn.geolonia.com/japanese-admins/45.json) | [45/municipalities.json](https://cdn.geolonia.com/japanese-admins/45/municipalities.json) |
+| 鹿児島県 | [46.json](https://cdn.geolonia.com/japanese-admins/46.json) | [46/municipalities.json](https://cdn.geolonia.com/japanese-admins/46/municipalities.json) |
+| 沖縄県 | [47.json](https://cdn.geolonia.com/japanese-admins/47.json) | [47/municipalities.json](https://cdn.geolonia.com/japanese-admins/47/municipalities.json) |
+
+## データの中身
+
+`prefectures.json` と `municipalities.json` では、1 つの都道府県や市区町村が 1 つの Feature です。`properties` には、コードと名前が入っています。
+
+```json
+{ "code": "13106", "name": "東京都台東区" }
+```
+
+| | `prefectures.json`、`municipalities.json` | 1 つの都道府県、1 つの市区町村のファイル |
+|---|---|---|
+| `properties` | `code`（文字列）と `name` | `name` だけ |
+| Feature の分け方 | 1 つの地域が 1 つの Feature | 島や飛び地ごとに Feature が分かれる |
+| 形 | 軽くするために間引いてあり、陸地の近くのごく小さな島は省いてある | 都道府県のファイルは間引いてある。市区町村のファイルは間引いていない |
+
+データは 2026 年 1 月 1 日時点のものです。一部の市区町村には境界が決まっていない場所があり、そこは暫定の線で表しています。
+
+値に応じて塗り分けるには、`code` が同じ地域の `properties` に自分の数値を足します。塗り分け方は[コロプレスのページ](/howto/choropleth/)を参照してください。
+
+## 出典を表示する
+
+地図を公開するときは、地図の近くに次の出典を書いてください。
+
+> [「国土数値情報（行政区域データ）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)を加工して作成
+
+元のデータの利用条件は、上のリンク先の公式ページで確認してください。配信しているファイルの作り方は、[GitHub のリポジトリ](https://github.com/geolonia/japanese-admins)に書いてあります。
+
+<Callout kind="warning" title="うまくいかないとき">
+- 何も表示されない → URL のコードを確認してください。`1/municipalities.json` ではなく `01/municipalities.json` です。ファイルが無いコードでは、404 ではなく 403 が返ります。
+- 政令指定都市が表示されない → 市のコード（横浜市の `14100` など）のファイルはありません。区のコード（鶴見区の `14101` など）を使ってください。
+- 表計算ソフトで作ったデータとコードが合わない → `01101` が数値の `1101` に変わっていないか確認してください。コードは文字列として扱います。
+- 地図が海ばかりになる → 東京都のように遠くの島がある地域では、データ全体に合わせると範囲が広くなります。上の例のように、中心とズームを指定してください。
+</Callout>
+
+関連：[値に応じてエリアを色分けするには（コロプレス）](/howto/choropleth/) ／ [範囲の外側を暗くして、地域を目立たせるには](/howto/mask/) ／ [住所を指定して地図を表示するには](/howto/show-address/)
