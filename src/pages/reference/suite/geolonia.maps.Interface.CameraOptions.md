@@ -47,4 +47,4 @@ page: reference
 
 > `optional` **zoom?**: `number`
 
-ズームレベルです。
+ズームレベルです。数え方は [zoom](/reference/suite/geolonia.maps.Interface.MapOptions/#zoom) と同じです。

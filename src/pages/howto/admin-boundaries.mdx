@@ -72,7 +72,7 @@ import { geolonia } from "@geolonia/maps-suite";
 const map = new geolonia.maps.Map(document.getElementById("map"), {
   apiKey: "YOUR-API-KEY",
   center: { lat: 38, lng: 137 },
-  zoom: 3.8,
+  zoom: 4.8,
 });
 
 const res = await fetch("https://cdn.geolonia.com/japanese-admins/prefectures.json");
@@ -157,7 +157,7 @@ import { geolonia } from "@geolonia/maps-suite";
 const map = new geolonia.maps.Map(document.getElementById("map"), {
   apiKey: "YOUR-API-KEY",
   center: { lat: 35.7, lng: 139.42 },
-  zoom: 8.6,
+  zoom: 9.6,
 });
 
 const res = await fetch("https://cdn.geolonia.com/japanese-admins/13/municipalities.json");
@@ -257,7 +257,7 @@ import { geolonia } from "@geolonia/maps-suite";
 const map = new geolonia.maps.Map(document.getElementById("map"), {
   apiKey: "YOUR-API-KEY",
   center: { lat: 35.7, lng: 139.42 },
-  zoom: 8.6,
+  zoom: 9.6,
 });
 
 await map.whenReady();

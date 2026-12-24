@@ -29,13 +29,13 @@ embed と maps-react には対応するものがありません。静的な HTML
     <style>
       geolonia-map { width: 100%; height: 100vh; }
     </style>
-    <script src="https://cdn.geolonia.com/maps-suite/v1/maps-suite.js"></script>
+    <script src="https://cdn.geolonia.com/maps-suite/v3/maps-suite.js"></script>
   </head>
   <body>
     <geolonia-map
       api-key="YOUR-API-KEY"
       center="35.681236,139.767125"
-      zoom="14"></geolonia-map>
+      zoom="15"></geolonia-map>
   </body>
 </html>
 ```
@@ -50,7 +50,7 @@ embed と maps-react には対応するものがありません。静的な HTML
 |---|---|
 | `api-key` | Geolonia の API キー |
 | `center` | 初期の中心。`"緯度,経度"` |
-| `zoom` | 初期のズームレベル |
+| `zoom` | 初期のズームレベル。数値と画面に入る範囲の関係は [地図のズームレベルとは](/explanation/zoom-level/) にあります |
 | `map-style` | スタイルの識別子または URL |
 | `map-id` | 地図インスタンスの識別子 |
 | `tilt-interaction-disabled` | 付けると傾ける操作を無効にします |
@@ -71,7 +71,7 @@ embed と maps-react には対応するものがありません。静的な HTML
       geolonia-map { width: 100%; height: 90vh; }
       button { font-size: 1rem; padding: 0.4rem 0.8rem; }
     </style>
-    <script src="https://cdn.geolonia.com/maps-suite/v1/maps-suite.js"></script>
+    <script src="https://cdn.geolonia.com/maps-suite/v3/maps-suite.js"></script>
   </head>
   <body>
     <button id="tokyo">東京駅</button>
@@ -80,7 +80,7 @@ embed と maps-react には対応するものがありません。静的な HTML
       id="map"
       api-key="YOUR-API-KEY"
       center="35.681236,139.767125"
-      zoom="13"></geolonia-map>
+      zoom="14"></geolonia-map>
 
     <script>
       const el = document.getElementById("map");
@@ -134,10 +134,10 @@ app.get("/", (c) =>
       <head>
         <meta charset="UTF-8" />
         <style>{"geolonia-map { width: 100%; height: 100vh; }"}</style>
-        <script src="https://cdn.geolonia.com/maps-suite/v1/maps-suite.js"></script>
+        <script src="https://cdn.geolonia.com/maps-suite/v3/maps-suite.js"></script>
       </head>
       <body>
-        <geolonia-map api-key="YOUR-API-KEY" center="35.681236,139.767125" zoom="14" />
+        <geolonia-map api-key="YOUR-API-KEY" center="35.681236,139.767125" zoom="15" />
       </body>
     </html>,
   ),

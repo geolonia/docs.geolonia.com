@@ -24,7 +24,7 @@ page: reference
 | 属性 | 説明 |
 | --------- | ----------- |
 | `center` | `"lat,lng"` 形式の初期中心 |
-| `zoom` | 初期ズームレベル |
+| `zoom` | 初期ズームレベル（数え方は [MapOptions.zoom](/reference/suite/geolonia.maps.Interface.MapOptions/#zoom) と同じ） |
 | `map-id` | 地図インスタンスの識別子 |
 | `map-style` | 地図のスタイル識別子または URL |
 | `api-key` | Geolonia の API キー |

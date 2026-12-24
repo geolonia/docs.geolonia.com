@@ -156,11 +156,12 @@ Geolonia のタイルは OpenMapTiles と同じ形式で、Mapbox Streets とは
 
 ## 変わらないこと
 
-次のクラスとメソッドは、読み込む場所を変えるだけで同じように書けます。
+次のクラス、メソッド、値は、読み込む場所を変えるだけで同じように書けます。
 
 - `Marker`、`Popup`、`NavigationControl`、`ScaleControl` などのクラス
 - `addSource`、`addLayer`、`setPaintProperty`、`setFilter` などのスタイルの操作
 - `on("load")`、`on("click", layerId, ...)` などのイベント
+- `zoom`、`minZoom`、`maxZoom` の数値。同じ値で同じ範囲が表示されます
 - `flyTo`、`easeTo`、`fitBounds` などのカメラの操作
 - `queryRenderedFeatures` と、データで見た目を変える式（expressions）
 - 自前の GeoJSON、ベクトルタイル、ラスタタイルのソース

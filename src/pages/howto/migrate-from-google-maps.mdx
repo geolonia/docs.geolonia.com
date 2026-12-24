@@ -19,7 +19,7 @@ Geolonia Maps には、Google Maps JavaScript API と同じ名前のクラスを
 | 今の読み込み方 | 移行先 |
 | --- | --- |
 | npm の `@googlemaps/js-api-loader` などで読み込み、バンドラーでビルドしている | npm の `@geolonia/maps-suite` |
-| `<script src="https://maps.googleapis.com/maps/api/js?...">` で読み込んでいる | CDN の maps-suite（`https://cdn.geolonia.com/maps-suite/v2/maps-suite.js`） |
+| `<script src="https://maps.googleapis.com/maps/api/js?...">` で読み込んでいる | CDN の maps-suite（`https://cdn.geolonia.com/maps-suite/v3/maps-suite.js`） |
 | React で `@vis.gl/react-google-maps` などを使っている | `@geolonia/maps-react`。ただし API は互換ではないので、[maps-react のチュートリアル](/tutorials/maps-react/)を見ながら書き直します |
 
 npm 版と CDN 版は同じライブラリで、使えるクラスも同じです。違うのは読み込み方だけです。
@@ -104,7 +104,7 @@ marker.addListener("click", () => infoWindow.open({ map, anchor: marker }));
 
 ```html
 <div id="map" style="height: 400px"></div>
-<script src="https://cdn.geolonia.com/maps-suite/v2/maps-suite.js?key=YOUR-API-KEY"></script>
+<script src="https://cdn.geolonia.com/maps-suite/v3/maps-suite.js?key=YOUR-API-KEY"></script>
 <script>
   const { geolonia } = GeoloniaMapsSuite;
 
@@ -146,12 +146,13 @@ Google Cloud の API キーの代わりに、Geolonia の API キーを使いま
 
 ## 変わらないこと
 
-次のクラスとメソッドは、名前空間を `geolonia.maps` に変えるだけで同じように書けます。
+次のクラス、メソッド、値は、名前空間を `geolonia.maps` に変えるだけで同じように書けます。
 
 - `Map`、`Marker`、`InfoWindow`、`MarkerClusterer`、`AdvancedMarkerElement`
 - 図形の `Polyline`、`Polygon`、`Rectangle`、`Circle`（クリックのイベントと `zIndex` も使えます）
 - 座標と範囲の `LatLng`、`LatLngBounds`、`Point`、`Size`
 - マーカーの `label`、`zIndex`、画像やベクターの記号（`SymbolPath`）のアイコン
+- `zoom`、`minZoom`、`maxZoom` の数値。同じ値で同じ範囲が表示されます（maps-suite 3.0.0 以降。2 から上げるときは[地図のズームレベルとは](/explanation/zoom-level/#maps-suite-を-2-から-3-に上げる)を参照してください）
 - `addListener` によるイベントの登録、`panTo`、`setZoom`、`fitBounds` などのカメラの操作
 - GeoJSON のレイヤー（`map.data` の `addGeoJson`、`setStyle`）
 - 日本の住所から位置を求める `Geocoder`（`geocode({ address })`）
@@ -179,7 +180,7 @@ Google Cloud の API キーの代わりに、Geolonia の API キーを使いま
 
 ## 確かめた版
 
-このページのコードは、`@geolonia/maps-suite` 2.2.3 と `maplibre-gl` 6.23.1 の組み合わせと、CDN の `maps-suite/v2` で動くことを確かめています。
+このページのコードは、`@geolonia/maps-suite` 3.0.0 と `maplibre-gl` 6.23.1 の組み合わせと、CDN の `maps-suite/v3` で動くことを確かめています。
 
 ## 関連
 
