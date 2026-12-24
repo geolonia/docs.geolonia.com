@@ -47,18 +47,21 @@ page: reference
 
 ### gestureHandling?
 
-> `optional` **gestureHandling?**: `"auto"` \| `"none"` \| `"cooperative"` \| `"greedy"`
+> `optional` **gestureHandling?**: `"auto"` \| `"cooperative"` \| `"greedy"` \| `"none"`
 
 地図の操作に対するジェスチャーの扱いです。互換対象の地図 SDK の
 `gestureHandling` に相当します。
 
-- `"cooperative"` / `"auto"`: ページがスクロール可能な場合、スクロールや
-  1 本指のドラッグでは地図が反応せず、Ctrl キー（macOS では ⌘）を押しながらの
-  スクロールや 2 本指の操作で地図を操作します。これが既定の挙動です
+- `"cooperative"`: スクロールや 1 本指のスワイプはページをスクロールし、地図は
+  動きません。地図は 2 本指の操作や、Ctrl キー（macOS では ⌘）を押しながらの
+  スクロールで操作します
 - `"greedy"`: すべてのスクロールやドラッグに地図が直接反応します
 - `"none"`: 地図へのユーザー操作をすべて無効にします
+- `"auto"`: ページがスクロール可能な場合と、地図が iframe の中にある場合は
+  `"cooperative"`、それ以外は `"greedy"` と同じ挙動です
 
-デフォルトは `"auto"` と同じ挙動です。
+デフォルトは `"auto"` です。`"cooperative"` の挙動は、地図を全画面表示にしている
+あいだは `"greedy"` と同じになります。
 
 ***
 
