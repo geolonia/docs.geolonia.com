@@ -175,7 +175,7 @@ Geolonia のタイルは OpenMapTiles と同じ形式で、Mapbox Streets とは
 | Mapbox Standard スタイルの設定（`setConfigProperty`、style imports、レイヤーの `slot`） | 見た目はスタイルの切り替え（`map.setStyle()`）や `setPaintProperty` で個別に書く。重なり順は `addLayer(layer, beforeId)` の `beforeId` で決める |
 | 3D モデルのレイヤー（`type: "model"`） | カスタムレイヤー（`type: "custom"`）に three.js などを組み合わせる。建物を立体で見せるだけなら、`fill-extrusion` のレイヤーか、`GeoloniaMap` の `3d: true` で足りる |
 | `getFreeCameraOptions()` | カメラの位置を返す API は無い。`getCenter()`、`getZoom()`、`getPitch()`、`getBearing()` で扱うように書き直す |
-| Geocoding API と `@mapbox/mapbox-gl-geocoder` | 日本の住所なら、Geolonia の住所の検索を使う（[住所で検索してその場所の地図を表示するには](/howto/address-search/)）。日本以外の住所や施設名の検索は、別のサービスを組み合わせる |
+| Geocoding API と `@mapbox/mapbox-gl-geocoder` | 日本の住所なら、Geolonia の住所の検索を使う（[住所から緯度経度を求めて地図に表示するには（ジオコーディング）](/howto/address-search/)）。日本以外の住所や施設名の検索は、別のサービスを組み合わせる |
 | Directions、Search Box、Isochrone などの API | 別のサービスを組み合わせる。道順は OSRM や Valhalla などで求め、結果の線を GeoJSON のレイヤーとして描く |
 
 `@mapbox/mapbox-gl-draw` などのプラグインには、MapLibre GL JS でもそのまま動くものがあります。ただし、版によっては表示が崩れます。MapLibre GL JS 向けの代わりを先に探し、無ければ実際に動かして確かめてください。
