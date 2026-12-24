@@ -131,7 +131,7 @@ Geolonia Maps の地図は MapLibre GL JS という地図ライブラリで描�
 
 256 px で数えた資料のズームレベルは、maps-suite ではそのまま使えます。embed と maps-react で使うときは、1 を引くと同じ範囲になります。
 
-maps-suite の `map.getGeoloniaMap()` で取り出した地図は、MapLibre GL JS の数え方のままです。`map.getZoom()` が 12 を返すとき、`map.getGeoloniaMap().getZoom()` は 11 を返します。取り出した地図の `flyTo()` などに渡すズームレベルと、足すレイヤーの `minzoom`、`maxzoom`、式の `["zoom"]` は、MapLibre GL JS の数え方で書きます。ソースの `minzoom` と `maxzoom` は地図のズームレベルではなく、配信されているタイルのズームの範囲です。ズーム 14 から 18 で配信されている地理院タイルなら、そのまま 14 と 18 を書きます。
+maps-suite の `map.getGeoloniaMap()` で取り出した地図は、MapLibre GL JS の数え方のままです。`map.getZoom()` が 12 を返すとき、`map.getGeoloniaMap().getZoom()` は 11 を返します。取り出した地図に足すレイヤーの `minzoom`、`maxzoom`、式の `["zoom"]` も、MapLibre GL JS の数え方で書きます。ソースの `minzoom` と `maxzoom` は地図のズームレベルではなく、配信されているタイルのズームの範囲です。ズーム 14 から 18 で配信されている地理院タイルなら、そのまま 14 と 18 を書きます。
 
 地図にラスタータイルを重ねるときは、タイルの大きさに合わせて `tileSize` を指定してください。MapLibre GL JS は `tileSize` を省くとタイルを 512 px として扱うため、256 px のタイルを重ねると、タイルが引き伸ばされてぼやけます。重ね方は [ハザードマップを地図に重ねるには](/howto/overlay-hazardmap/) を参照してください。
 
@@ -226,6 +226,6 @@ maps-suite 2 までは、ズームレベル 0 の世界全体を 512 px 四方�
 - `getZoom()` の戻り値と比べている数値
 - `<geolonia-map>` の `zoom` 属性
 
-`fitBounds()` に渡す範囲と、`map.getGeoloniaMap()` で取り出した地図に渡す値は変えません。`zoom` を省いた地図の見た目も変わりませんが、`getZoom()` が返す値は 0 から 1 になります。
+`fitBounds()` に渡す範囲と、`map.getGeoloniaMap()` で取り出した地図に足したソースとレイヤーの値は変えません。`zoom` を省いた地図の見た目も変わりませんが、`getZoom()` が返す値は 0 から 1 になります。
 
 CDN で読み込んでいるページは、URL の `/maps-suite/v2/` を `/maps-suite/v3/` に変えるまで、2 のまま動きます。

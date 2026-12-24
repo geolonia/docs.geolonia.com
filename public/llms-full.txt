@@ -2376,7 +2376,7 @@ impl.on("move", show);
 show();
 ```
 
-The readout shows zoom 11, not the 12 passed as `zoom`: the underlying map counts zoom levels as MapLibre GL JS does, one lower than maps-suite for the same area. Zoom levels passed to the underlying map, such as in `flyTo()`, use that count too.
+The readout shows zoom 11, not the 12 passed as `zoom`: the underlying map counts zoom levels as MapLibre GL JS does, one lower than maps-suite for the same area. To change the zoom, use `setZoom()` or `moveCamera()` of maps-suite.
 
 The maps-suite `Map` has `getZoom()` and `getCenter()` of its own, so this particular example does not need to descend to the underlying map. The real use is for **things maps-suite does not offer**, such as adding sources and layers, changing the projection, or attaching and detaching controls.
 
@@ -4560,7 +4560,7 @@ MapLibre GL JS, which draws Geolonia Maps, counts zoom 0 as a 512 px world. Many
 - 512 px world at zoom 0: embed, maps-react, maps-core, MapLibre GL JS, Mapbox GL JS
 - 256 px world at zoom 0: maps-suite, Google Maps JavaScript API
 
-Numbers counted with a 256 px world can be used as they are in maps-suite; subtract one for embed and maps-react. The map returned by `map.getGeoloniaMap()` in maps-suite keeps the MapLibre GL JS count: when `map.getZoom()` returns 12, `map.getGeoloniaMap().getZoom()` returns 11. Zoom levels passed to that map (such as in `flyTo()`), layer `minzoom` / `maxzoom` and the `["zoom"]` expression use the MapLibre GL JS count. `minzoom` / `maxzoom` on a source are not map zoom levels but the zoom range in which the tiles are served: for GSI tiles served at zoom 14 to 18, write 14 and 18 as they are.
+Numbers counted with a 256 px world can be used as they are in maps-suite; subtract one for embed and maps-react. The map returned by `map.getGeoloniaMap()` in maps-suite keeps the MapLibre GL JS count: when `map.getZoom()` returns 12, `map.getGeoloniaMap().getZoom()` returns 11. Layer `minzoom` / `maxzoom` and the `["zoom"]` expression use the MapLibre GL JS count. `minzoom` / `maxzoom` on a source are not map zoom levels but the zoom range in which the tiles are served: for GSI tiles served at zoom 14 to 18, write 14 and 18 as they are.
 
 ### Setting the zoom level
 
@@ -4570,7 +4570,7 @@ Numbers counted with a 256 px world can be used as they are in maps-suite; subtr
 
 ### Upgrading maps-suite from 2 to 3
 
-maps-suite 2 counted zoom 0 as a 512 px world; 3 counts it as a 256 px world, so unchanged code shows the map one level further out. To keep the same view, add 1 to the `Map` options `zoom`, `minZoom` and `maxZoom`, to zoom levels passed to `setZoom()` and `moveCamera()`, to numbers compared with `getZoom()`, and to the `zoom` attribute of `<geolonia-map>`. Do not change the ranges passed to `fitBounds()` or values passed to the map from `map.getGeoloniaMap()`. A map without `zoom` looks the same, but `getZoom()` returns 1 instead of 0. Pages that load the CDN stay on 2 until the URL changes from `/maps-suite/v2/` to `/maps-suite/v3/`.
+maps-suite 2 counted zoom 0 as a 512 px world; 3 counts it as a 256 px world, so unchanged code shows the map one level further out. To keep the same view, add 1 to the `Map` options `zoom`, `minZoom` and `maxZoom`, to zoom levels passed to `setZoom()` and `moveCamera()`, to numbers compared with `getZoom()`, and to the `zoom` attribute of `<geolonia-map>`. Do not change the ranges passed to `fitBounds()` or the values in sources and layers added to the map from `map.getGeoloniaMap()`. A map without `zoom` looks the same, but `getZoom()` returns 1 instead of 0. Pages that load the CDN stay on 2 until the URL changes from `/maps-suite/v2/` to `/maps-suite/v3/`.
 
 ---
 
