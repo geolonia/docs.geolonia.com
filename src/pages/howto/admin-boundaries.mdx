@@ -23,7 +23,7 @@ import LiveCode from '../../components/LiveCode.astro'
 | 1 つの都道府県 | `都道府県コード.json` | [13.json](https://cdn.geolonia.com/japanese-admins/13.json)（東京都） |
 | 1 つの市区町村 | `都道府県コード/市区町村コード.json` | [13/13106.json](https://cdn.geolonia.com/japanese-admins/13/13106.json)（東京都台東区） |
 
-都道府県コードは `01`（北海道）から `47`（沖縄県）までの 2 桁、市区町村コードは都道府県コードで始まる 5 桁です。`01` の先頭の `0` は省けません。政令指定都市は市ではなく区ごとに分かれています。コードは総務省の[全国地方公共団体コード](https://www.soumu.go.jp/denshijiti/code.html)で調べられます。総務省の一覧にある 6 桁のコードは、最後の 1 桁（検査数字）を除いた 5 桁を使ってください。
+都道府県コードは `01`（北海道）から `47`（沖縄県）までの 2 桁、市区町村コードは都道府県コードで始まる 5 桁です。都道府県ごとの URL は[一覧](#都道府県ごとの-url-の一覧)にまとめています。`01` の先頭の `0` は省けません。政令指定都市は市ではなく区ごとに分かれています。コードは総務省の[全国地方公共団体コード](https://www.soumu.go.jp/denshijiti/code.html)で調べられます。総務省の一覧にある 6 桁のコードは、最後の 1 桁（検査数字）を除いた 5 桁を使ってください。
 
 ## 都道府県を表示する
 
@@ -183,6 +183,58 @@ createRoot(document.getElementById("root")).render(
 </Lens>
 
 1 つの都道府県や市区町村だけを表示するときも、同じように URL を差し替え、中心とズームを合わせます。
+
+## 都道府県ごとの URL の一覧
+
+| 都道府県 | 都道府県の範囲 | すべての市区町村 |
+|---|---|---|
+| 北海道 | [01.json](https://cdn.geolonia.com/japanese-admins/01.json) | [01/municipalities.json](https://cdn.geolonia.com/japanese-admins/01/municipalities.json) |
+| 青森県 | [02.json](https://cdn.geolonia.com/japanese-admins/02.json) | [02/municipalities.json](https://cdn.geolonia.com/japanese-admins/02/municipalities.json) |
+| 岩手県 | [03.json](https://cdn.geolonia.com/japanese-admins/03.json) | [03/municipalities.json](https://cdn.geolonia.com/japanese-admins/03/municipalities.json) |
+| 宮城県 | [04.json](https://cdn.geolonia.com/japanese-admins/04.json) | [04/municipalities.json](https://cdn.geolonia.com/japanese-admins/04/municipalities.json) |
+| 秋田県 | [05.json](https://cdn.geolonia.com/japanese-admins/05.json) | [05/municipalities.json](https://cdn.geolonia.com/japanese-admins/05/municipalities.json) |
+| 山形県 | [06.json](https://cdn.geolonia.com/japanese-admins/06.json) | [06/municipalities.json](https://cdn.geolonia.com/japanese-admins/06/municipalities.json) |
+| 福島県 | [07.json](https://cdn.geolonia.com/japanese-admins/07.json) | [07/municipalities.json](https://cdn.geolonia.com/japanese-admins/07/municipalities.json) |
+| 茨城県 | [08.json](https://cdn.geolonia.com/japanese-admins/08.json) | [08/municipalities.json](https://cdn.geolonia.com/japanese-admins/08/municipalities.json) |
+| 栃木県 | [09.json](https://cdn.geolonia.com/japanese-admins/09.json) | [09/municipalities.json](https://cdn.geolonia.com/japanese-admins/09/municipalities.json) |
+| 群馬県 | [10.json](https://cdn.geolonia.com/japanese-admins/10.json) | [10/municipalities.json](https://cdn.geolonia.com/japanese-admins/10/municipalities.json) |
+| 埼玉県 | [11.json](https://cdn.geolonia.com/japanese-admins/11.json) | [11/municipalities.json](https://cdn.geolonia.com/japanese-admins/11/municipalities.json) |
+| 千葉県 | [12.json](https://cdn.geolonia.com/japanese-admins/12.json) | [12/municipalities.json](https://cdn.geolonia.com/japanese-admins/12/municipalities.json) |
+| 東京都 | [13.json](https://cdn.geolonia.com/japanese-admins/13.json) | [13/municipalities.json](https://cdn.geolonia.com/japanese-admins/13/municipalities.json) |
+| 神奈川県 | [14.json](https://cdn.geolonia.com/japanese-admins/14.json) | [14/municipalities.json](https://cdn.geolonia.com/japanese-admins/14/municipalities.json) |
+| 新潟県 | [15.json](https://cdn.geolonia.com/japanese-admins/15.json) | [15/municipalities.json](https://cdn.geolonia.com/japanese-admins/15/municipalities.json) |
+| 富山県 | [16.json](https://cdn.geolonia.com/japanese-admins/16.json) | [16/municipalities.json](https://cdn.geolonia.com/japanese-admins/16/municipalities.json) |
+| 石川県 | [17.json](https://cdn.geolonia.com/japanese-admins/17.json) | [17/municipalities.json](https://cdn.geolonia.com/japanese-admins/17/municipalities.json) |
+| 福井県 | [18.json](https://cdn.geolonia.com/japanese-admins/18.json) | [18/municipalities.json](https://cdn.geolonia.com/japanese-admins/18/municipalities.json) |
+| 山梨県 | [19.json](https://cdn.geolonia.com/japanese-admins/19.json) | [19/municipalities.json](https://cdn.geolonia.com/japanese-admins/19/municipalities.json) |
+| 長野県 | [20.json](https://cdn.geolonia.com/japanese-admins/20.json) | [20/municipalities.json](https://cdn.geolonia.com/japanese-admins/20/municipalities.json) |
+| 岐阜県 | [21.json](https://cdn.geolonia.com/japanese-admins/21.json) | [21/municipalities.json](https://cdn.geolonia.com/japanese-admins/21/municipalities.json) |
+| 静岡県 | [22.json](https://cdn.geolonia.com/japanese-admins/22.json) | [22/municipalities.json](https://cdn.geolonia.com/japanese-admins/22/municipalities.json) |
+| 愛知県 | [23.json](https://cdn.geolonia.com/japanese-admins/23.json) | [23/municipalities.json](https://cdn.geolonia.com/japanese-admins/23/municipalities.json) |
+| 三重県 | [24.json](https://cdn.geolonia.com/japanese-admins/24.json) | [24/municipalities.json](https://cdn.geolonia.com/japanese-admins/24/municipalities.json) |
+| 滋賀県 | [25.json](https://cdn.geolonia.com/japanese-admins/25.json) | [25/municipalities.json](https://cdn.geolonia.com/japanese-admins/25/municipalities.json) |
+| 京都府 | [26.json](https://cdn.geolonia.com/japanese-admins/26.json) | [26/municipalities.json](https://cdn.geolonia.com/japanese-admins/26/municipalities.json) |
+| 大阪府 | [27.json](https://cdn.geolonia.com/japanese-admins/27.json) | [27/municipalities.json](https://cdn.geolonia.com/japanese-admins/27/municipalities.json) |
+| 兵庫県 | [28.json](https://cdn.geolonia.com/japanese-admins/28.json) | [28/municipalities.json](https://cdn.geolonia.com/japanese-admins/28/municipalities.json) |
+| 奈良県 | [29.json](https://cdn.geolonia.com/japanese-admins/29.json) | [29/municipalities.json](https://cdn.geolonia.com/japanese-admins/29/municipalities.json) |
+| 和歌山県 | [30.json](https://cdn.geolonia.com/japanese-admins/30.json) | [30/municipalities.json](https://cdn.geolonia.com/japanese-admins/30/municipalities.json) |
+| 鳥取県 | [31.json](https://cdn.geolonia.com/japanese-admins/31.json) | [31/municipalities.json](https://cdn.geolonia.com/japanese-admins/31/municipalities.json) |
+| 島根県 | [32.json](https://cdn.geolonia.com/japanese-admins/32.json) | [32/municipalities.json](https://cdn.geolonia.com/japanese-admins/32/municipalities.json) |
+| 岡山県 | [33.json](https://cdn.geolonia.com/japanese-admins/33.json) | [33/municipalities.json](https://cdn.geolonia.com/japanese-admins/33/municipalities.json) |
+| 広島県 | [34.json](https://cdn.geolonia.com/japanese-admins/34.json) | [34/municipalities.json](https://cdn.geolonia.com/japanese-admins/34/municipalities.json) |
+| 山口県 | [35.json](https://cdn.geolonia.com/japanese-admins/35.json) | [35/municipalities.json](https://cdn.geolonia.com/japanese-admins/35/municipalities.json) |
+| 徳島県 | [36.json](https://cdn.geolonia.com/japanese-admins/36.json) | [36/municipalities.json](https://cdn.geolonia.com/japanese-admins/36/municipalities.json) |
+| 香川県 | [37.json](https://cdn.geolonia.com/japanese-admins/37.json) | [37/municipalities.json](https://cdn.geolonia.com/japanese-admins/37/municipalities.json) |
+| 愛媛県 | [38.json](https://cdn.geolonia.com/japanese-admins/38.json) | [38/municipalities.json](https://cdn.geolonia.com/japanese-admins/38/municipalities.json) |
+| 高知県 | [39.json](https://cdn.geolonia.com/japanese-admins/39.json) | [39/municipalities.json](https://cdn.geolonia.com/japanese-admins/39/municipalities.json) |
+| 福岡県 | [40.json](https://cdn.geolonia.com/japanese-admins/40.json) | [40/municipalities.json](https://cdn.geolonia.com/japanese-admins/40/municipalities.json) |
+| 佐賀県 | [41.json](https://cdn.geolonia.com/japanese-admins/41.json) | [41/municipalities.json](https://cdn.geolonia.com/japanese-admins/41/municipalities.json) |
+| 長崎県 | [42.json](https://cdn.geolonia.com/japanese-admins/42.json) | [42/municipalities.json](https://cdn.geolonia.com/japanese-admins/42/municipalities.json) |
+| 熊本県 | [43.json](https://cdn.geolonia.com/japanese-admins/43.json) | [43/municipalities.json](https://cdn.geolonia.com/japanese-admins/43/municipalities.json) |
+| 大分県 | [44.json](https://cdn.geolonia.com/japanese-admins/44.json) | [44/municipalities.json](https://cdn.geolonia.com/japanese-admins/44/municipalities.json) |
+| 宮崎県 | [45.json](https://cdn.geolonia.com/japanese-admins/45.json) | [45/municipalities.json](https://cdn.geolonia.com/japanese-admins/45/municipalities.json) |
+| 鹿児島県 | [46.json](https://cdn.geolonia.com/japanese-admins/46.json) | [46/municipalities.json](https://cdn.geolonia.com/japanese-admins/46/municipalities.json) |
+| 沖縄県 | [47.json](https://cdn.geolonia.com/japanese-admins/47.json) | [47/municipalities.json](https://cdn.geolonia.com/japanese-admins/47/municipalities.json) |
 
 ## データの中身
 
