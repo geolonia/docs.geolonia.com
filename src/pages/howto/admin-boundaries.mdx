@@ -25,6 +25,14 @@ import LiveCode from '../../components/LiveCode.astro'
 
 都道府県コードは `01`（北海道）から `47`（沖縄県）までの 2 桁、市区町村コードは都道府県コードで始まる 5 桁です。都道府県ごとの URL は[一覧](#都道府県ごとの-url-の一覧)にまとめています。`01` の先頭の `0` は省けません。政令指定都市は市ではなく区ごとに分かれています。コードは総務省の[全国地方公共団体コード](https://www.soumu.go.jp/denshijiti/code.html)で調べられます。総務省の一覧にある 6 桁のコードは、最後の 1 桁（検査数字）を除いた 5 桁を使ってください。
 
+## 出典を表示する
+
+このデータを使った地図を公開するときは、必ず地図のすぐ近くに次の出典を書いてください。出典は自動では表示されません。このページの例でも、地図のすぐ下に書いています。
+
+> [「国土数値情報（行政区域データ）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)を加工して作成
+
+元のデータの利用条件は、上のリンク先の公式ページで確認してください。配信しているファイルの作り方は、[GitHub のリポジトリ](https://github.com/geolonia/japanese-admins)に書いてあります。
+
 ## 都道府県を表示する
 
 <Lens name="embed">
@@ -46,6 +54,8 @@ import LiveCode from '../../components/LiveCode.astro'
 ```
 
 </LiveCode>
+
+出典：[「国土数値情報（行政区域データ）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)を加工して作成
 
 </Lens>
 
@@ -71,6 +81,8 @@ map.data.setStyle({ fillColor: "#e4402f", fillOpacity: 0.3, strokeColor: "#e4402
 ```
 
 </LiveCode>
+
+出典：[「国土数値情報（行政区域データ）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)を加工して作成
 
 </Lens>
 
@@ -102,6 +114,8 @@ createRoot(document.getElementById("root")).render(
 
 </LiveCode>
 
+出典：[「国土数値情報（行政区域データ）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)を加工して作成
+
 </Lens>
 
 ## 市区町村を表示する
@@ -127,6 +141,8 @@ createRoot(document.getElementById("root")).render(
 
 </LiveCode>
 
+出典：[「国土数値情報（行政区域データ）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)を加工して作成
+
 </Lens>
 
 <Lens name="suite">
@@ -150,6 +166,8 @@ map.data.setStyle({ fillColor: "#e4402f", fillOpacity: 0.3, strokeColor: "#e4402
 ```
 
 </LiveCode>
+
+出典：[「国土数値情報（行政区域データ）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)を加工して作成
 
 </Lens>
 
@@ -179,6 +197,8 @@ createRoot(document.getElementById("root")).render(
 ```
 
 </LiveCode>
+
+出典：[「国土数値情報（行政区域データ）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)を加工して作成
 
 </Lens>
 
@@ -216,6 +236,8 @@ createRoot(document.getElementById("root")).render(
 ```
 
 </LiveCode>
+
+出典：[「国土数値情報（行政区域データ）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)を加工して作成
 
 `geolonia-simple-style-polygon` は、`data-geojson` の面を描いているレイヤの ID です。
 
@@ -256,6 +278,8 @@ impl.on("mouseleave", "areas", () => popup.remove());
 ```
 
 </LiveCode>
+
+出典：[「国土数値情報（行政区域データ）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)を加工して作成
 
 </Lens>
 
@@ -301,6 +325,8 @@ createRoot(document.getElementById("root")).render(<App />);
 ```
 
 </LiveCode>
+
+出典：[「国土数値情報（行政区域データ）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)を加工して作成
 
 `geolonia-simple-style-polygon` は、`geojson` の面を描いているレイヤの ID です。
 
@@ -377,14 +403,6 @@ createRoot(document.getElementById("root")).render(<App />);
 データは 2026 年 1 月 1 日時点のものです。一部の市区町村には境界が決まっていない場所があり、そこは暫定の線で表しています。
 
 値に応じて塗り分けるには、`code` が同じ地域の `properties` に自分の数値を足します。塗り分け方は[コロプレスのページ](/howto/choropleth/)を参照してください。
-
-## 出典を表示する
-
-地図を公開するときは、地図の近くに次の出典を書いてください。
-
-> [「国土数値情報（行政区域データ）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)を加工して作成
-
-元のデータの利用条件は、上のリンク先の公式ページで確認してください。配信しているファイルの作り方は、[GitHub のリポジトリ](https://github.com/geolonia/japanese-admins)に書いてあります。
 
 <Callout kind="warning" title="うまくいかないとき">
 - 何も表示されない → URL のコードを確認してください。`1/municipalities.json` ではなく `01/municipalities.json` です。ファイルが無いコードでは、404 ではなく 403 が返ります。
