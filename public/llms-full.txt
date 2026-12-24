@@ -38,6 +38,8 @@ Paste this into an HTML page to show the area around Tokyo Station. The step-by-
 - Move from another map service: from Google Maps, https://docs.geolonia.com/howto/migrate-from-google-maps/, or from Mapbox, https://docs.geolonia.com/howto/migrate-from-mapbox/
 - Examples by goal: https://docs.geolonia.com/howto/
 
+Sites that load `https://cdn.geolonia.com/v1/embed` should move to v5 or v6: https://docs.geolonia.com/explanation/embed-migration/
+
 ---
 
 ## Geolonia Maps Tutorials
@@ -80,8 +82,6 @@ This tutorial is made up of six steps. Each step is self-contained and produces 
 6. Step 5, Set the API Key and Publish: obtain an API key and go to production
 
 Every step ends with a "when it does not work" checklist.
-
-Sites that load `https://cdn.geolonia.com/v1/embed` should move to v5 or v6: https://docs.geolonia.com/explanation/embed-migration/
 
 ---
 

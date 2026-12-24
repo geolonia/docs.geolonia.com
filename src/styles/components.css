@@ -344,6 +344,7 @@ body[data-page="home"] h1 { font-size: var(--font-size-display); margin-top: 28p
 .home-list { padding: 12px 24px 0; }
 .home-list ul { list-style: none; padding: 0; }
 .home-list li { padding: 4px 0; }
+.home-grid + .callout { margin-top: 32px; }
 
 /* コードと、そのコードが描く地図を左右に並べる。長い URL は折り返して全体を見せる。 */
 .home-card .livecode { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

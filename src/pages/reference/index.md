@@ -15,8 +15,6 @@ sidebar: api
 
 - [embed のリファレンス](/reference/embed/)
 
-`https://cdn.geolonia.com/v1/embed` を読み込んでいるサイトは、[Embed v1 からの移行](/explanation/embed-migration/)を参照して v5 か v6 に移ってください。
-
 `EmbedAttributes` に `data-*` 属性の一覧と既定値があります。プラグインの属性（住所の `data-address` など）は載っていないので、[住所を指定して地図を表示するには](/howto/show-address/)を参照してください。プラグインを書く場合は `EmbedPlugin` を参照してください。
 
 ## @geolonia/maps-suite
