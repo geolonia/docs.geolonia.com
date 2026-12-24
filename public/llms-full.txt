@@ -1261,7 +1261,7 @@ A collection of recipes that answer "how do I ..." as directly as possible, orga
 - Pick a Region, Then a Prefecture: https://docs.geolonia.com/howto/region-select/
 - Add a Custom Data Source (Vector Tiles and More): https://docs.geolonia.com/howto/custom-source/
 - Overlay GSI Tiles (地理院タイル) on a Map: https://docs.geolonia.com/howto/gsi-tiles/
-- Search by Address and Show That Place: https://docs.geolonia.com/howto/address-search/
+- Geocode an Address and Show It on the Map: https://docs.geolonia.com/howto/address-search/
 - Place a Map with HTML Tags Only (maps-suite): https://docs.geolonia.com/howto/web-component/
 
 ### Migrating from Other Map Services
@@ -1324,7 +1324,7 @@ For a shop or company site that only needs an access map on one page. No JavaScr
 
 URL: https://docs.geolonia.com/howto/show-address/
 
-The place of a map can be a Japanese address instead of latitude and longitude. In embed, write it in the `data-address` attribute; in maps-react, pass it as `address` on `<Map>`. There is no need to look up coordinates. The address is shown as finely as it could be read: for a prefecture or municipality the map fills that area and fits to it; when the address was read down to the town (町丁・字), the map fills the area and also places a marker; when the position of the house number is known, the marker is at that position and the map goes there; without it, the town's representative point is used. To move the map to an address typed by the user, see "Search by Address and Show That Place" (https://docs.geolonia.com/howto/address-search/).
+The place of a map can be a Japanese address instead of latitude and longitude. In embed, write it in the `data-address` attribute; in maps-react, pass it as `address` on `<Map>`. There is no need to look up coordinates. The address is shown as finely as it could be read: for a prefecture or municipality the map fills that area and fits to it; when the address was read down to the town (町丁・字), the map fills the area and also places a marker; when the position of the house number is known, the marker is at that position and the map goes there; without it, the town's representative point is used. To move the map to an address typed by the user, see "Geocode an Address and Show It on the Map" (https://docs.geolonia.com/howto/address-search/).
 
 ### embed
 
@@ -3357,7 +3357,7 @@ For a base map that looks like 地理院地図, set the style `geolonia/gsi` (`d
 
 ---
 
-## Search by Address and Show That Place
+## Geocode an Address and Show It on the Map
 
 URL: https://docs.geolonia.com/howto/address-search/
 
