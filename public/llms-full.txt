@@ -32,8 +32,6 @@ Paste this into an HTML page to show the area around Tokyo Station. The step-by-
 <script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
 ```
 
-With npm, use maps-suite (https://docs.geolonia.com/tutorials/maps-suite/). With React, use maps-react (https://docs.geolonia.com/tutorials/maps-react/).
-
 ### Where to go next
 
 - Put a map on your homepage by replacing an address: https://docs.geolonia.com/howto/embed-on-website/
