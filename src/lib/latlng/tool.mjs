@@ -135,8 +135,8 @@ if (root) {
 
     // 拡大と縮小は地図の中心を軸にする。既定のようにカーソルや指の位置を軸にすると、
     // 拡大しただけで中心（選んだ地点）がずれてしまう。
-    // スクロールで地図を動かさない仕組み（@geolonia/maplibre-gesture-handling）が
-    // scrollZoom.enable() を引数なしで呼び直すと軸の指定が消えるので、enable() の側で毎回付ける。
+    // 地図のライブラリが enable() を引数なしで呼び直すと軸の指定が消えるので、enable() の側で毎回付ける
+    // （maps-suite 2.2 までのスクロールの扱いは scrollZoom.enable() を引数なしで呼び直していた）。
     for (const handler of [gl.scrollZoom, gl.touchZoomRotate]) {
       const enable = handler.enable.bind(handler);
       handler.enable = (options) => enable({ ...options, around: 'center' });
