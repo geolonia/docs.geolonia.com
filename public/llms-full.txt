@@ -2612,7 +2612,49 @@ map.on("mousemove", "geolonia-simple-style-polygon", (e) => {
 map.on("mouseleave", "geolonia-simple-style-polygon", () => popup.remove());
 ```
 
-In maps-react, pass the layer ID in `interactiveLayerIds`, read `e.features[0]` in `onMouseMove`, render `<Popup lng lat>`, and clear the popup state in `onMouseOut`, which fires when the pointer leaves the map. In maps-suite, add the file as your own source and `fill` layer on `map.getGeoloniaMap()`, and use the same events on that layer with `Popup` from `maplibre-gl`.
+maps-react (`Map` and `Popup` from `@geolonia/maps-react`, `useState` from `react`):
+
+```jsx
+function App() {
+  const [area, setArea] = useState(null);
+  return (
+    <Map
+      apiKey="YOUR-API-KEY"
+      center={[139.42, 35.7]}
+      zoom={8.6}
+      containerStyle={{ width: "100%", height: "100vh" }}
+      geojson="https://cdn.geolonia.com/japanese-admins/13/municipalities.json"
+      interactiveLayerIds={["geolonia-simple-style-polygon"]}
+      onMouseMove={(e) => setArea(e.features[0] && { ...e.lngLat, name: e.features[0].properties.name })}
+      onMouseOut={() => setArea(null)}
+    >
+      {area && (
+        <Popup lng={area.lng} lat={area.lat} closeButton={false} closeOnClick={false}>
+          {area.name}
+        </Popup>
+      )}
+    </Map>
+  );
+}
+```
+
+maps-suite, where `impl` is `map.getGeoloniaMap()` after `await map.whenReady()` and `Popup` comes from `maplibre-gl`:
+
+```js
+impl.addSource("areas", { type: "geojson", data: "https://cdn.geolonia.com/japanese-admins/13/municipalities.json" });
+impl.addLayer({
+  id: "areas",
+  type: "fill",
+  source: "areas",
+  paint: { "fill-color": "#e4402f", "fill-opacity": 0.3, "fill-outline-color": "#e4402f" },
+});
+
+const popup = new Popup({ closeButton: false, closeOnClick: false });
+impl.on("mousemove", "areas", (e) => {
+  popup.setLngLat(e.lngLat).setText(e.features[0].properties.name).addTo(impl);
+});
+impl.on("mouseleave", "areas", () => popup.remove());
+```
 
 In `prefectures.json` and `municipalities.json` one area is one feature, and `properties` holds `code` (a string) and `name`, such as `{ "code": "13106", "name": "東京都台東区" }`. Their shapes are simplified, and tiny islands close to larger land are left out. In the files of a single prefecture or municipality, each island or exclave is a separate feature and `properties` holds only `name`. The data is as of 1 January 2026. To colour areas by value, add your own number to each feature's `properties` by `code` and use the choropleth options.
 
