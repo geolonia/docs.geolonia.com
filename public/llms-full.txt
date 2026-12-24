@@ -16,13 +16,29 @@ The generated API reference is not reproduced here. See https://docs.geolonia.co
 
 URL: https://docs.geolonia.com/
 
-Geolonia Maps is a library set that gives you access to the maps Geolonia provides.
+Geolonia Maps puts a map into a website or an app with a few lines of code.
 
-### Three libraries
+### Show a map
 
-Geolonia Maps offers three libraries on top of maps-core, ranging from one that needs only HTML to one that plugs into React. The tutorials provide three separate tracks, one per library, so you can pick the one that matches your environment and the libraries you already use.
+Paste this into an HTML page to show the area around Tokyo Station. The step-by-step tutorial is https://docs.geolonia.com/tutorials/embed/first-map/.
 
-Pages that carry more than one implementation have tabs above the sample for switching between embed, maps-suite and maps-react. Some features are not available in every library; where that is the case the tab says so.
+```html
+<div class="geolonia"
+     style="height: 260px"
+     data-lat="35.6812"
+     data-lng="139.7671"
+     data-zoom="15"></div>
+
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+### Where to go next
+
+- Put a map on your homepage by replacing an address: https://docs.geolonia.com/howto/embed-on-website/
+- Move from another map service: from Google Maps, https://docs.geolonia.com/howto/migrate-from-google-maps/, or from Mapbox, https://docs.geolonia.com/howto/migrate-from-mapbox/
+- Examples by goal: https://docs.geolonia.com/howto/
+
+Sites that load `https://cdn.geolonia.com/v1/embed` should move to v5 or v6: https://docs.geolonia.com/explanation/embed-migration/
 
 ---
 

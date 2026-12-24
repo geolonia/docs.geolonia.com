@@ -21,17 +21,6 @@
 .tag.suite { background: var(--lens-suite); }
 .tag.react { background: var(--lens-react); }
 
-/* 象限カード（トップのセクション案内） */
-.quad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 16px 0; }
-.quad { display: block; border: 1px solid var(--border); border-top: 4px solid var(--border); border-radius: var(--radius); padding: 18px; background: var(--bg); transition: box-shadow .15s, transform .15s; }
-.quad:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-2px); text-decoration: none; }
-.quad h3 { margin: 8px 0 4px; }
-.quad p { margin: 0; font-size: 13px; color: var(--text-soft); }
-.quad.tutorial    { border-top-color: var(--q-tutorial); }
-.quad.howto       { border-top-color: var(--q-howto); }
-.quad.reference   { border-top-color: var(--q-reference); }
-.quad.explanation { border-top-color: var(--q-explanation); }
-
 /* callout */
 .callout { border: 1px solid var(--border); background: var(--bg-soft); border-radius: var(--radius); padding: 14px 18px; margin: 16px 0; }
 .callout .ttl { display: block; font-weight: 800; font-size: 13px; margin-bottom: 6px; }
@@ -338,4 +327,42 @@
 @media (max-width: 700px) {
   /* 狭い画面では地図を低くして、地図の外を指でなぞってページをスクロールできる幅を残す */
   .ll-map.map-box.tall { height: 320px; }
+}
+
+/* ── トップページ（/） ─────────────────────────────────────────
+   塗りは主役のボタン（.cr-cta）だけにし、残りは枠と文字の無彩色で組む。
+   ほかの色が出るのは地図の中だけ。 */
+body[data-page="home"] h1 { font-size: var(--font-size-display); margin-top: 28px; }
+.home-lead { font-size: 18px; color: var(--text-soft); }
+.home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 24px 0 44px; }
+.home-more { font-weight: 700; }
+.home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.home-grid h2 { margin: 0 0 8px; font-size: 18px; }
+.home-card { padding: 24px; border: 1px solid var(--border); border-radius: var(--radius); }
+.home-card > :last-child { margin-bottom: 0; }
+.home-card--wide { grid-column: 1 / -1; }
+.home-list { padding: 12px 24px 0; }
+.home-list ul { list-style: none; padding: 0; }
+.home-list li { padding: 4px 0; }
+.home-grid + .callout { margin-top: 32px; }
+
+/* コードと、そのコードが描く地図を左右に並べる。長い URL は折り返して全体を見せる。 */
+.home-card .livecode { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-card .livecode[data-has-demo="true"] pre {
+  margin: 0; border-radius: var(--radius-card) 0 0 var(--radius-card);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.home-card .livecode__demo {
+  border: 1px solid var(--border); border-left: 0;
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+}
+
+@media (max-width: 700px) {
+  body[data-page="home"] h1 { margin-top: 8px; }
+  .home-actions { margin-bottom: 32px; }
+  .home-grid, .home-card .livecode { grid-template-columns: minmax(0, 1fr); }
+  .home-card { padding: 18px; }
+  .home-list { padding: 8px 18px 0; }
+  .home-card .livecode[data-has-demo="true"] pre { border-radius: var(--radius-card) var(--radius-card) 0 0; }
+  .home-card .livecode__demo { border: 1px solid var(--border); border-top: 0; border-radius: 0 0 var(--radius-card) var(--radius-card); }
 }
