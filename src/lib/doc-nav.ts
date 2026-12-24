@@ -111,6 +111,7 @@ const HOWTO_GROUPS: { label: string; slugs: [string, string][] }[] = [
     label: 'データの可視化',
     slugs: [
       ['clustering', '大量の点をクラスタリングするには'],
+      ['admin-boundaries', '日本の行政区域（都道府県や市区町村）のGeoJSONを取得・表示するには'],
       ['choropleth', '値に応じてエリアを色分けするには（コロプレス）'],
       ['heatmap', 'ヒートマップで密度を可視化するには'],
       ['extrusion', 'エリアを値に応じた高さで立体的に描くには'],

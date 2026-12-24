@@ -1250,6 +1250,7 @@ A collection of recipes that answer "how do I ..." as directly as possible, orga
 ### Data Visualisation
 
 - Cluster a Large Number of Points: https://docs.geolonia.com/howto/clustering/
+- Get and Show GeoJSON of Japanese Prefectures and Municipalities: https://docs.geolonia.com/howto/admin-boundaries/
 - Colour Areas by Value (Choropleth): https://docs.geolonia.com/howto/choropleth/
 - Visualise Density with a Heatmap: https://docs.geolonia.com/howto/heatmap/
 - Colour Areas in 3D by Value (Extrusion): https://docs.geolonia.com/howto/extrusion/
@@ -2558,6 +2559,52 @@ Adding `cluster` to `Source` makes maplibre build the clusters. You decide the d
 
 - Nothing clusters in embed: check that `data-cluster` is not set to a value other than `"on"`, such as `"off"` or `"true"`.
 - Nothing appears: check the `data-geojson` path. The file must exist on the server and be reachable.
+
+---
+
+## Get and Show GeoJSON of Japanese Prefectures and Municipalities
+
+URL: https://docs.geolonia.com/howto/admin-boundaries/
+
+Geolonia serves the areas of Japanese prefectures and municipalities as GeoJSON. Put the URL of a file in the map; there is no need to prepare a file. Every URL starts with `https://cdn.geolonia.com/japanese-admins/`.
+
+| Area | Path | Example |
+|---|---|---|
+| All prefectures | `prefectures.json` | `prefectures.json` |
+| All municipalities of one prefecture | `<prefecture code>/municipalities.json` | `13/municipalities.json` (Tokyo) |
+| One prefecture | `<prefecture code>.json` | `13.json` (Tokyo) |
+| One municipality | `<prefecture code>/<municipality code>.json` | `13/13106.json` (Taito, Tokyo) |
+
+Prefecture codes are two digits, `01` (Hokkaido) to `47` (Okinawa); keep the leading zero. Municipality codes are five digits and start with the prefecture code. Designated cities are split into wards: there is no file for the city itself (such as `14100`, Yokohama). In the six-digit codes published by the Ministry of Internal Affairs and Communications (https://www.soumu.go.jp/denshijiti/code.html) the last digit is a check digit; drop it. A code with no file returns 403, not 404.
+
+embed:
+
+```html
+<style>
+  .geolonia { width: 100%; height: 100vh; }
+</style>
+
+<div class="geolonia"
+     data-lat="35.7" data-lng="139.42" data-zoom="8.6"
+     data-marker="off"
+     data-geojson="https://cdn.geolonia.com/japanese-admins/13/municipalities.json"></div>
+
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+maps-suite, after creating `map`:
+
+```js
+const res = await fetch("https://cdn.geolonia.com/japanese-admins/13/municipalities.json");
+map.data.addGeoJson(await res.json());
+map.data.setStyle({ fillColor: "#e4402f", fillOpacity: 0.3, strokeColor: "#e4402f", strokeWeight: 1 });
+```
+
+maps-react: pass the URL as `geojson` on `<Map>`, with `center={[139.42, 35.7]}`, `zoom={8.6}` and a `containerStyle` that sets the height.
+
+In `prefectures.json` and `municipalities.json` one area is one feature, and `properties` holds `code` (a string) and `name`, such as `{ "code": "13106", "name": "東京都台東区" }`. Their shapes are simplified, and tiny islands close to larger land are left out. In the files of a single prefecture or municipality, each island or exclave is a separate feature and `properties` holds only `name`. The data is as of 1 January 2026. To colour areas by value, add your own number to each feature's `properties` by `code` and use the choropleth options.
+
+Show this credit near the map: [「国土数値情報（行政区域データ）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)を加工して作成. Check the terms of the source data on that official page.
 
 ---
 

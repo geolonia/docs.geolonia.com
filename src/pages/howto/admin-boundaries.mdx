@@ -1,0 +1,220 @@
+---
+layout: ../../layouts/DocLayout.astro
+title: 日本の行政区域（都道府県や市区町村）のGeoJSONを取得・表示するには
+description: 都道府県や市区町村の範囲を、配信されている GeoJSON の URL を指定するだけで地図に表示します。
+page: howto
+kicker: データの可視化
+badge: howto
+---
+import Callout from '../../components/Callout.astro'
+import Lens from '../../components/Lens.astro'
+import LiveCode from '../../components/LiveCode.astro'
+
+都道府県や市区町村の範囲は、Geolonia が GeoJSON で配信しています。ファイルを自分で用意しなくても、URL を指定するだけで地図に表示できます。
+
+## GeoJSON の URL
+
+表示したい範囲に合わせて、次の 4 つから選びます。先頭はどれも `https://cdn.geolonia.com/japanese-admins/` です。
+
+| 表示したいもの | URL | 例 |
+|---|---|---|
+| すべての都道府県 | `prefectures.json` | [prefectures.json](https://cdn.geolonia.com/japanese-admins/prefectures.json) |
+| ある都道府県の、すべての市区町村 | `都道府県コード/municipalities.json` | [13/municipalities.json](https://cdn.geolonia.com/japanese-admins/13/municipalities.json)（東京都） |
+| 1 つの都道府県 | `都道府県コード.json` | [13.json](https://cdn.geolonia.com/japanese-admins/13.json)（東京都） |
+| 1 つの市区町村 | `都道府県コード/市区町村コード.json` | [13/13106.json](https://cdn.geolonia.com/japanese-admins/13/13106.json)（東京都台東区） |
+
+都道府県コードは `01`（北海道）から `47`（沖縄県）までの 2 桁、市区町村コードは都道府県コードで始まる 5 桁です。`01` の先頭の `0` は省けません。政令指定都市は市ではなく区ごとに分かれています。コードは総務省の[全国地方公共団体コード](https://www.soumu.go.jp/denshijiti/code.html)で調べられます。総務省の一覧にある 6 桁のコードは、最後の 1 桁（検査数字）を除いた 5 桁を使ってください。
+
+## 都道府県を表示する
+
+<Lens name="embed">
+`data-geojson` に URL を書きます。
+
+<LiveCode title="embed で都道府県を表示する" height={420}>
+
+```html
+<style>
+  .geolonia { width: 100%; height: 100vh; }
+</style>
+
+<div class="geolonia"
+     data-lat="38" data-lng="137" data-zoom="3.8"
+     data-marker="off"
+     data-geojson="https://cdn.geolonia.com/japanese-admins/prefectures.json"></div>
+
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+</LiveCode>
+
+</Lens>
+
+<Lens name="suite">
+URL の GeoJSON を読み込み、`map.data` に渡します。色と線の太さは `setStyle` で指定します。
+
+<LiveCode title="maps-suite で都道府県を表示する" height={420}>
+
+```js
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { geolonia } from "@geolonia/maps-suite";
+
+const map = new geolonia.maps.Map(document.getElementById("map"), {
+  apiKey: "YOUR-API-KEY",
+  center: { lat: 38, lng: 137 },
+  zoom: 3.8,
+});
+
+const res = await fetch("https://cdn.geolonia.com/japanese-admins/prefectures.json");
+map.data.addGeoJson(await res.json());
+map.data.setStyle({ fillColor: "#e4402f", fillOpacity: 0.3, strokeColor: "#e4402f", strokeWeight: 1 });
+```
+
+</LiveCode>
+
+</Lens>
+
+<Lens name="react">
+`<Map>` の `geojson` に URL を渡します。
+
+<LiveCode title="maps-react で都道府県を表示する" height={420}>
+
+```jsx
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { createRoot } from "react-dom/client";
+import { Map } from "@geolonia/maps-react";
+import { setWorkerUrl } from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+
+setWorkerUrl(workerUrl);
+
+createRoot(document.getElementById("root")).render(
+  <Map
+    apiKey="YOUR-API-KEY"
+    center={[137, 38]}
+    zoom={3.8}
+    containerStyle={{ width: "100%", height: "100vh" }}
+    geojson="https://cdn.geolonia.com/japanese-admins/prefectures.json"
+  />,
+);
+```
+
+</LiveCode>
+
+</Lens>
+
+## 市区町村を表示する
+
+変えるのは、URL、地図の中心、ズームの 3 つです。次の例では東京都のすべての市区町村を表示します。
+
+<Lens name="embed">
+
+<LiveCode title="embed で東京都の市区町村を表示する" height={420}>
+
+```html
+<style>
+  .geolonia { width: 100%; height: 100vh; }
+</style>
+
+<div class="geolonia"
+     data-lat="35.7" data-lng="139.42" data-zoom="8.6"
+     data-marker="off"
+     data-geojson="https://cdn.geolonia.com/japanese-admins/13/municipalities.json"></div>
+
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+</LiveCode>
+
+</Lens>
+
+<Lens name="suite">
+
+<LiveCode title="maps-suite で東京都の市区町村を表示する" height={420}>
+
+```js
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { geolonia } from "@geolonia/maps-suite";
+
+const map = new geolonia.maps.Map(document.getElementById("map"), {
+  apiKey: "YOUR-API-KEY",
+  center: { lat: 35.7, lng: 139.42 },
+  zoom: 8.6,
+});
+
+const res = await fetch("https://cdn.geolonia.com/japanese-admins/13/municipalities.json");
+map.data.addGeoJson(await res.json());
+map.data.setStyle({ fillColor: "#e4402f", fillOpacity: 0.3, strokeColor: "#e4402f", strokeWeight: 1 });
+```
+
+</LiveCode>
+
+</Lens>
+
+<Lens name="react">
+
+<LiveCode title="maps-react で東京都の市区町村を表示する" height={420}>
+
+```jsx
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@geolonia/maps-core/css";
+import { createRoot } from "react-dom/client";
+import { Map } from "@geolonia/maps-react";
+import { setWorkerUrl } from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+
+setWorkerUrl(workerUrl);
+
+createRoot(document.getElementById("root")).render(
+  <Map
+    apiKey="YOUR-API-KEY"
+    center={[139.42, 35.7]}
+    zoom={8.6}
+    containerStyle={{ width: "100%", height: "100vh" }}
+    geojson="https://cdn.geolonia.com/japanese-admins/13/municipalities.json"
+  />,
+);
+```
+
+</LiveCode>
+
+</Lens>
+
+1 つの都道府県や市区町村だけを表示するときも、同じように URL を差し替え、中心とズームを合わせます。
+
+## データの中身
+
+`prefectures.json` と `municipalities.json` では、1 つの都道府県や市区町村が 1 つの Feature です。`properties` には、コードと名前が入っています。
+
+```json
+{ "code": "13106", "name": "東京都台東区" }
+```
+
+| | `prefectures.json`、`municipalities.json` | 1 つの都道府県、1 つの市区町村のファイル |
+|---|---|---|
+| `properties` | `code`（文字列）と `name` | `name` だけ |
+| Feature の分け方 | 1 つの地域が 1 つの Feature | 島や飛び地ごとに Feature が分かれる |
+| 形 | 軽くするために間引いてあり、陸地の近くのごく小さな島は省いてある | 都道府県のファイルは間引いてある。市区町村のファイルは間引いていない |
+
+データは 2026 年 1 月 1 日時点のものです。一部の市区町村には境界が決まっていない場所があり、そこは暫定の線で表しています。
+
+値に応じて塗り分けるには、`code` が同じ地域の `properties` に自分の数値を足します。塗り分け方は[コロプレスのページ](/howto/choropleth/)を参照してください。
+
+## 出典を表示する
+
+地図を公開するときは、地図の近くに次の出典を書いてください。
+
+> [「国土数値情報（行政区域データ）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)を加工して作成
+
+元のデータの利用条件は、上のリンク先の公式ページで確認してください。配信しているファイルの作り方は、[GitHub のリポジトリ](https://github.com/geolonia/japanese-admins)に書いてあります。
+
+<Callout kind="warning" title="うまくいかないとき">
+- 何も表示されない → URL のコードを確認してください。`1/municipalities.json` ではなく `01/municipalities.json` です。ファイルが無いコードでは、404 ではなく 403 が返ります。
+- 政令指定都市が表示されない → 市のコード（横浜市の `14100` など）のファイルはありません。区のコード（鶴見区の `14101` など）を使ってください。
+- 表計算ソフトで作ったデータとコードが合わない → `01101` が数値の `1101` に変わっていないか確認してください。コードは文字列として扱います。
+- 地図が海ばかりになる → 東京都のように遠くの島がある地域では、データ全体に合わせると範囲が広くなります。上の例のように、中心とズームを指定してください。
+</Callout>
+
+関連：[値に応じてエリアを色分けするには（コロプレス）](/howto/choropleth/) ／ [範囲の外側を暗くして、地域を目立たせるには](/howto/mask/) ／ [住所を指定して地図を表示するには](/howto/show-address/)
