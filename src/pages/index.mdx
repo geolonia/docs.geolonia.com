@@ -1,35 +1,85 @@
 ---
 layout: ../layouts/DocLayout.astro
-title: はじめに
-description: Geolonia Maps は地図を Web サイトやアプリに組み込むためのライブラリです。
+title: Geolonia Maps
+description: Geolonia Maps は、Web サイトやアプリに地図を組み込むためのライブラリです。数行のコードで地図を表示できます。
 htmlTitle: Geolonia Maps ドキュメント
 page: home
-kicker: はじめての方へ
-embed: true
 ---
-import GeoloniaMap from '../components/GeoloniaMap.astro'
-import Callout from '../components/Callout.astro'
-import QuadGrid from '../components/QuadGrid.astro'
-import Tag from '../components/Tag.astro'
+import LiveCode from '../components/LiveCode.astro'
 
-Geolonia Maps は、Geolonia が提供する地図を Web サイトとアプリケーションに組み込むためのライブラリです。次の地図は、Geolonia Maps で描画した例です。
+<p class="home-lead">Web サイトやアプリに、数行のコードで地図を組み込めます。</p>
 
-<GeoloniaMap lat={35.68} lng={139.75} zoom={11} marker="off" geojson="/data/sample-spots.geojson" cluster="on" tall={true} caption="開発環境とプレビュー環境（localhost、GitHub Pages など）で描画した地図。東京の5地点を表示しています。" />
+<div class="home-actions">
+  <a class="cr-cta" href="/tutorials/embed/first-map/">地図を表示してみる</a>
+  <a class="home-more" href="/howto/">作り方の例を見る</a>
+</div>
 
-他の実装例は[ハウツー](/howto/)に掲載しています。
+<div class="home-grid">
 
-## 3つのライブラリ
+<section class="home-card">
 
-Geolonia Maps は、コアとなる maps-core に加えて3つのライブラリを提供しています。HTML だけで完結する方式から、React に組み込む方式まで選択できます。チュートリアルは、導入先の環境と使用中のライブラリに応じて3系統を用意しています。
+## ホームページに地図を載せる
 
-[チュートリアル](/tutorials/)
+お店や会社の住所を書き換えるだけで、案内図を作れます。
 
-<QuadGrid />
+[ホームページに地図を埋め込む](/howto/embed-on-website/)
 
-<Callout kind="info" title="実装方式の切り替え">
-同じ地図を <Tag k="embed" /> <Tag k="suite" /> <Tag k="react" /> の3つの実装方式で記述できます。複数の実装方式を掲載しているページでは、コード例の上にある **タブ** で切り替えて表示します。機能によっては対応していない実装方式があり、その場合はタブにその旨を表示します。
-</Callout>
+</section>
 
-<Callout kind="info" title="Embed v1 を使っている場合">
-`https://cdn.geolonia.com/v1/embed` を読み込んでいるサイトは、v5 か v6 に移ってください。手順は [Embed v1 からの移行](/explanation/embed-migration/) にあります。
-</Callout>
+<section class="home-card">
+
+## 他の地図サービスから移行する
+
+いま使っているコードを、Geolonia Maps に置き換える手順です。
+
+[Google Maps から移行する](/howto/migrate-from-google-maps/)
+
+[Mapbox から移行する](/howto/migrate-from-mapbox/)
+
+</section>
+
+<section class="home-card home-card--wide">
+
+## 数行のコードで地図を出す
+
+HTML に貼り付けると、次のような地図になります。npm を使う場合は [maps-suite](/tutorials/maps-suite/)、React を使う場合は [maps-react](/tutorials/maps-react/) のチュートリアルへ進んでください。
+
+<LiveCode title="東京駅の周辺を表示する地図" height={260}>
+
+```html
+<div class="geolonia"
+     style="height: 260px"
+     data-lat="35.6812"
+     data-lng="139.7671"
+     data-zoom="15"></div>
+
+<script src="https://cdn.geolonia.com/embed/v6/embed?geolonia-api-key=YOUR-API-KEY"></script>
+```
+
+</LiveCode>
+
+</section>
+
+<section class="home-list">
+
+## 作る
+
+- [マーカーを複数置く](/howto/multiple-markers/)
+- [住所から場所を検索する](/howto/address-search/)
+- [値に応じて地域を色分けする](/howto/choropleth/)
+- [ハザードマップを重ねる](/howto/overlay-hazardmap/)
+
+</section>
+
+<section class="home-list">
+
+## 知る
+
+- [地図 API とは](/explanation/map-api/)
+- [地図のスタイル一覧](/explanation/styles/)
+- [緯度経度とは](/explanation/latlng/)
+- [GeoJSON とは](/explanation/geojson/)
+
+</section>
+
+</div>
