@@ -22,7 +22,9 @@ import {
 import { centerMoved, centerWasClamped, createGeneration, isFromMarker, loadWithDeadline } from './state.mjs';
 
 const INITIAL = { lat: 35.681236, lng: 139.767125 }; // 東京駅
-const INITIAL_ZOOM = 15;
+// maps-suite の Map に渡す値。maps-suite 3 は、同じ範囲を MapLibre GL JS より 1 大きい数で表す
+const INITIAL_ZOOM = 16;
+// 基盤の地図（MapLibre GL JS）に渡す値
 const LOCATE_ZOOM = 17;
 // 地図の読み込みを待って「読み込めませんでした」と伝えるまでの時間。maps-suite の whenReady() は
 // 失敗しても reject しないため。読み込みそのものは打ち切らず、あとで読み込めたら通常の動作に戻す。

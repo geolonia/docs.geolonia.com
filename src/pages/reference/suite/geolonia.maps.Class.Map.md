@@ -326,6 +326,7 @@ SDK が管理するプロパティ（center / zoom / tilt / heading 等）を
 > **getZoom**(): `number`
 
 現在のズームレベルを返します。
+数え方は [zoom](/reference/suite/geolonia.maps.Interface.MapOptions/#zoom) と同じです。
 
 #### Returns
 
@@ -559,7 +560,8 @@ map.moveCamera({
 
 `number`
 
-新しいズームレベルです。
+新しいズームレベルです。数え方は [zoom](/reference/suite/geolonia.maps.Interface.MapOptions/#zoom) と
+  同じです。
 
 #### Returns
 

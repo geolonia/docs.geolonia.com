@@ -21,14 +21,14 @@ Step 0 を終えて、Web ページに地図が表示できる状態から始め
 const map = new geolonia.maps.Map(document.getElementById("map"), {
   apiKey: "YOUR-API-KEY",
   center: { lat: 35.658581, lng: 139.745438 },
-  zoom: 16,
+  zoom: 17,
 });
 ```
 
 - **`center`**：地図の中心。`{ lat: 緯度, lng: 経度 }` のオブジェクトで渡します。上の値は東京タワーの座標です。任意の地点の緯度と経度は、[緯度経度とは（調べ方とコピー）](/explanation/latlng/)のツールで調べて、`{ lat, lng }` の形のままコピーできます。
-- **`zoom`**：拡大率。数字が大きいほど寄ります。目安は、**11** で都市の全体、**14** で街区、**16** で建物が見えるくらいです。数値の意味と選び方は [地図のズームレベルとは](/explanation/zoom-level/) を参照してください。
+- **`zoom`**：拡大率。数字が大きいほど寄ります。目安は、**12** で都市の全体、**15** で街区、**17** で建物が見えるくらいです。数値の意味と選び方は [地図のズームレベルとは](/explanation/zoom-level/) を参照してください。
 
-生成後に変更する場合は、`map.setCenter({ lat, lng })` で移動、`map.panTo({ lat, lng })` でアニメーション付きの移動、`map.setZoom(14)` で拡大率の変更を行います。
+生成後に変更する場合は、`map.setCenter({ lat, lng })` で移動、`map.panTo({ lat, lng })` でアニメーション付きの移動、`map.setZoom(15)` で拡大率の変更を行います。
 
 ## 視点を傾けて回す
 
@@ -46,7 +46,7 @@ import { geolonia } from "@geolonia/maps-suite";
 const map = new geolonia.maps.Map(document.getElementById("map"), {
   apiKey: "YOUR-API-KEY",
   center: { lat: 35.658581, lng: 139.745438 },
-  zoom: 16,
+  zoom: 17,
   tilt: 45,     // 地図を手前に倒す角度（度）。0 が真上からの平面図
   heading: 20,  // 地図を回す角度（度）。0 が北が上
 });
