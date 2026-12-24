@@ -2376,7 +2376,7 @@ impl.on("move", show);
 show();
 ```
 
-The readout shows zoom 11, not the 12 passed as `zoom`: the underlying map counts zoom levels as MapLibre GL JS does, one lower than maps-suite for the same area. Values passed to the underlying map, such as in `flyTo()` or a source's `minzoom`, use that count too.
+The readout shows zoom 11, not the 12 passed as `zoom`: the underlying map counts zoom levels as MapLibre GL JS does, one lower than maps-suite for the same area. Zoom levels passed to the underlying map, such as in `flyTo()`, use that count too.
 
 The maps-suite `Map` has `getZoom()` and `getCenter()` of its own, so this particular example does not need to descend to the underlying map. The real use is for **things maps-suite does not offer**, such as adding sources and layers, changing the projection, or attaching and detaching controls.
 
@@ -4560,7 +4560,7 @@ MapLibre GL JS, which draws Geolonia Maps, counts zoom 0 as a 512 px world. Many
 - 512 px world at zoom 0: embed, maps-react, maps-core, MapLibre GL JS, Mapbox GL JS
 - 256 px world at zoom 0: maps-suite, Google Maps JavaScript API
 
-Numbers counted with a 256 px world can be used as they are in maps-suite; subtract one for embed and maps-react. The map returned by `map.getGeoloniaMap()` in maps-suite keeps the MapLibre GL JS count: when `map.getZoom()` returns 12, `map.getGeoloniaMap().getZoom()` returns 11. Source `minzoom` / `maxzoom` and the `["zoom"]` expression use the MapLibre GL JS count.
+Numbers counted with a 256 px world can be used as they are in maps-suite; subtract one for embed and maps-react. The map returned by `map.getGeoloniaMap()` in maps-suite keeps the MapLibre GL JS count: when `map.getZoom()` returns 12, `map.getGeoloniaMap().getZoom()` returns 11. Zoom levels passed to that map (such as in `flyTo()`), layer `minzoom` / `maxzoom` and the `["zoom"]` expression use the MapLibre GL JS count. `minzoom` / `maxzoom` on a source are not map zoom levels but the zoom range in which the tiles are served: for GSI tiles served at zoom 14 to 18, write 14 and 18 as they are.
 
 ### Setting the zoom level
 
